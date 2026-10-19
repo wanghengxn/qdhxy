@@ -1,0 +1,198 @@
+<svg
+  class="viz viz--geo"
+  viewBox="0 0 440 300"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-label="GEO 示意图：生成式查询从多个来源中选取并引用可信内容"
+>
+  <g class="cap-row">
+    <text x="0" y="10">GENERATIVE QUERY</text>
+    <text x="440" y="10" text-anchor="end">SOURCE SELECTION</text>
+  </g>
+
+  <g class="query">
+    <rect x="0" y="22" width="300" height="36" />
+    <text x="14" y="44">how to structure pages at scale</text>
+    <rect x="245" y="37" width="1.5" height="12" class="caret" />
+    <path d="M316 40H360" class="hair-dash" />
+    <path d="M354 36 360 40 354 44" class="hair-dash" />
+  </g>
+
+  <g class="answer">
+    <rect x="24" y="84" width="392" height="92" />
+    <rect x="24" y="84" width="3" height="92" class="answer-rail" />
+    <text x="44" y="106" class="answer-label">SYNTHESIZED ANSWER</text>
+    <rect x="44" y="118" width="300" height="5" rx="2.5" class="answer-bar" />
+    <rect x="44" y="130" width="248" height="5" rx="2.5" class="answer-bar" />
+    <g class="cite">
+      <rect x="44" y="148" width="18" height="16" />
+      <text x="53" y="159" text-anchor="middle">1</text>
+    </g>
+    <g class="cite">
+      <rect x="68" y="148" width="18" height="16" />
+      <text x="77" y="159" text-anchor="middle">2</text>
+    </g>
+    <text x="96" y="159" class="cite-note">CITED SOURCES</text>
+  </g>
+
+  <path d="M68 176V218" class="link-cited" />
+  <path d="M220 176V218" class="link-cited" />
+  <path d="M372 176V218" class="link-gap" />
+
+  <g class="source source--cited">
+    <rect x="0" y="218" width="136" height="58" />
+    <text x="12" y="238">OWNED CONTENT</text>
+    <text x="12" y="258" class="status">CITED</text>
+    <circle cx="122" cy="234" r="2" class="dot" />
+  </g>
+  <g class="source source--cited">
+    <rect x="152" y="218" width="136" height="58" />
+    <text x="164" y="238">ENTITY GRAPH</text>
+    <text x="164" y="258" class="status">CITED</text>
+    <circle cx="274" cy="234" r="2" class="dot" />
+  </g>
+  <g class="source source--gap">
+    <rect x="304" y="218" width="136" height="58" />
+    <text x="316" y="238">UNSTRUCTURED</text>
+    <text x="316" y="258" class="status">NOT CITED</text>
+    <circle cx="426" cy="234" r="2" class="dot" />
+  </g>
+
+  <line x1="0" y1="288" x2="440" y2="288" class="hair" />
+  <text x="0" y="299" class="micro-note">UNDERSTOOD × RETRIEVABLE × CITABLE</text>
+  <text x="440" y="299" class="micro-note" text-anchor="end">GEO</text>
+</svg>
+
+<style>
+  .viz {
+    width: 100%;
+    height: auto;
+  }
+
+  text {
+    font-family: var(--font-mono);
+  }
+
+  .cap-row text {
+    font-size: 8px;
+    letter-spacing: 0.14em;
+    fill: var(--c-muted);
+  }
+
+  .query rect:first-child {
+    fill: var(--c-white);
+    stroke: var(--c-line-strong);
+    stroke-width: 1;
+  }
+
+  .query text {
+    font-size: 9px;
+    letter-spacing: 0.04em;
+    fill: var(--c-ink-soft);
+  }
+
+  .caret {
+    fill: var(--c-accent-deep);
+  }
+
+  .hair {
+    stroke: var(--c-line);
+    stroke-width: 1;
+  }
+
+  .hair-dash {
+    stroke: var(--c-line-strong);
+    stroke-width: 1;
+    stroke-dasharray: 3 4;
+  }
+
+  .answer rect:first-child {
+    fill: var(--c-white);
+    stroke: var(--c-line-strong);
+    stroke-width: 1;
+  }
+
+  .answer-rail {
+    fill: var(--c-accent);
+  }
+
+  .answer-label {
+    font-size: 8px;
+    letter-spacing: 0.14em;
+    fill: var(--c-muted);
+  }
+
+  .answer-bar {
+    fill: rgba(23, 32, 51, 0.16);
+  }
+
+  .cite rect {
+    fill: rgba(85, 214, 210, 0.18);
+    stroke: rgba(31, 168, 164, 0.5);
+    stroke-width: 1;
+  }
+
+  .cite text {
+    font-size: 7.5px;
+    fill: var(--c-accent-deep);
+  }
+
+  .cite-note {
+    font-size: 7px;
+    letter-spacing: 0.12em;
+    fill: var(--c-muted);
+  }
+
+  .link-cited {
+    stroke: rgba(31, 168, 164, 0.55);
+    stroke-width: 1;
+  }
+
+  .link-gap {
+    stroke: var(--c-line-strong);
+    stroke-width: 1;
+    stroke-dasharray: 3 4;
+  }
+
+  .source rect {
+    fill: var(--c-white);
+    stroke: var(--c-line);
+    stroke-width: 1;
+  }
+
+  .source text {
+    font-size: 8px;
+    letter-spacing: 0.08em;
+    fill: var(--c-ink-soft);
+  }
+
+  .source .status {
+    font-size: 7px;
+    letter-spacing: 0.14em;
+    fill: var(--c-accent-deep);
+  }
+
+  .source .dot {
+    fill: var(--c-accent);
+  }
+
+  .source--gap rect {
+    stroke-dasharray: 4 4;
+    fill: transparent;
+  }
+
+  .source--gap .status {
+    fill: var(--c-muted);
+  }
+
+  .source--gap .dot {
+    fill: var(--c-line-strong);
+  }
+
+  .micro-note {
+    font-size: 7px;
+    letter-spacing: 0.1em;
+    fill: var(--c-muted);
+  }
+</style>

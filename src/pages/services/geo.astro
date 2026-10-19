@@ -1,0 +1,1056 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import PageMeta from '../../components/PageMeta.astro';
+import PageCTA from '../../components/PageCTA.astro';
+import FaqList from '../../components/FaqList.astro';
+import ArrowUpRight from '../../components/ArrowUpRight.astro';
+import GeoVisual from '../../components/visuals/GeoVisual.astro';
+import { site } from '../../config/site';
+
+const description =
+  'GEO / 生成式引擎优化服务：通过实体一致性、可引用的内容结构与持续监测，提高品牌与内容被生成式引擎理解、检索和引用的概率。不承诺任何平台引用。';
+
+const pageUrl = new URL('/services/geo/', site.siteUrl).toString();
+
+const heroMeta = [
+  { label: '适用对象', value: '已有内容基础、希望在 AI 搜索中建立认知的品牌' },
+  { label: '核心输入', value: '品牌与实体资料、主题内容、竞品观察' },
+  { label: '主要交付', value: '实体规范、内容结构优化、监测问题集' },
+  { label: '关联服务', value: '程序化 SEO / 独立站建设', href: '/services/' },
+];
+
+const notList = [
+  '不是保证被任何生成式引擎引用。',
+  '不是研究某个平台的“隐藏算法”。',
+  '不是脱离 SEO 的独立技巧。',
+  '不是一次上线就结束的项目。',
+];
+
+const comparison = [
+  {
+    dimension: '目标',
+    seo: '在搜索结果中获得可见性与点击。',
+    geo: '增加内容被生成式引擎理解、检索、采用与正确描述的机会。',
+  },
+  {
+    dimension: '基本单位',
+    seo: '页面与查询。',
+    geo: '段落、事实、实体与关系。',
+  },
+  {
+    dimension: '关键条件',
+    seo: '相关性、权威度、页面体验与外链。',
+    geo: '可抓取、可理解、可核对、可独立引用。',
+  },
+  {
+    dimension: '评估方式',
+    seo: '排名、曝光、点击与转化。',
+    geo: '提及、引用、描述准确性，以及竞品在同一问题中的出现情况。',
+  },
+  {
+    dimension: '共同基础',
+    seo: '抓取、索引、内容质量与主题权威。',
+    geo: '与 SEO 相同，并额外强调实体一致性与信息结构。',
+  },
+];
+
+const entityFields = [
+  { field: '品牌名称', rule: '全站统一，包含中文名、英文名与必要简称。' },
+  { field: '业务定义', rule: '用一句可核对的话说明做什么、服务谁、不做什么。' },
+  { field: '专业领域', rule: '列出核心主题，并与实际内容覆盖保持一致。' },
+  { field: '关键实体', rule: '组织、人物、产品与地点的稳定描述与关系。' },
+  { field: '外部资料', rule: '官网、公开资料与第三方页面中的信息不冲突。' },
+  { field: '更新责任', rule: '明确谁维护实体信息，以及变更时的同步流程。' },
+];
+
+const citationRules = [
+  {
+    index: '01',
+    title: '先给结论',
+    body: '每个重要小节先用一两句话回答核心问题，再展开依据。让读者与机器都能快速定位观点。',
+  },
+  {
+    index: '02',
+    title: '定义边界',
+    body: '说明概念是什么、适用于什么范围、不适用于什么情况。边界清晰的表述比笼统的宣传更可靠。',
+  },
+  {
+    index: '03',
+    title: '提供证据',
+    body: '标明作者、更新时间、数据口径与方法来源。无法验证的判断，应明确说明其局限。',
+  },
+  {
+    index: '04',
+    title: '保持自足',
+    body: '重要段落脱离上下文也能被读懂。避免只靠代词与页面其他部分才能理解结论。',
+  },
+];
+
+const metrics = [
+  {
+    metric: '提及率',
+    meaning: '目标问题中出现品牌或产品的频率。',
+    method: '固定问题集定期抽样，记录平台与时间。',
+  },
+  {
+    metric: '引用率',
+    meaning: '回答中链接到品牌自有内容的频率。',
+    method: '按页面与主题归类，区分直接引用与提及。',
+  },
+  {
+    metric: '描述准确性',
+    meaning: '回答对业务、产品与定位的描述是否正确。',
+    method: '人工逐条核对，记录错误类型。',
+  },
+  {
+    metric: '来源多样性',
+    meaning: '被引用的页面与主题是否分散，而非集中于单一页面。',
+    method: '统计被引用 URL 与主题的分布。',
+  },
+  {
+    metric: '竞品出现',
+    meaning: '同一问题中竞品被提及与引用的情况。',
+    method: '与自身数据使用同一问题集对比。',
+  },
+];
+
+const process = [
+  {
+    index: '01',
+    title: '基线与问题集',
+    body: '确定与业务相关的真实用户问题，记录当前在主要生成式产品中的提及、引用与描述情况。',
+  },
+  {
+    index: '02',
+    title: '实体与信息核对',
+    body: '梳理品牌、产品、人物与主题描述，找出站内与外部资料之间的矛盾与缺口。',
+  },
+  {
+    index: '03',
+    title: '内容结构调整',
+    body: '优先处理高价值主题：补充定义、结论、证据与边界，让关键信息可以被独立理解与引用。',
+  },
+  {
+    index: '04',
+    title: '技术与主题基础',
+    body: '确保内容可被抓取、渲染与索引，并通过内容集群建立稳定的主题相关性。',
+  },
+  {
+    index: '05',
+    title: '持续观察与调整',
+    body: '按固定周期复查问题集，记录变化，区分内容调整、平台变化与外部因素的影响。',
+  },
+];
+
+const faqs = [
+  {
+    q: 'GEO 和 SEO 是两套完全不同的工作吗？',
+    a: '不是。两者共享抓取、索引、内容质量与主题权威等基础。区别在于目标与优化单位：SEO 更关注页面在搜索结果中的位置，GEO 更关注段落、事实与实体能否被生成式引擎正确理解与采用。基础不牢时，单独做 GEO 的效果通常有限。',
+  },
+  {
+    q: '能否保证品牌出现在 ChatGPT、Google AI 或其他 AI 搜索的回答中？',
+    a: '不能。生成式引擎的检索范围、排序与生成机制并不透明，且会随产品更新而变化。任何机构都无法保证被引用。我们能做的是提高内容被理解、被检索与被采用的概率，并建立可重复的观察方法。',
+  },
+  {
+    q: '需要监测哪些平台？',
+    a: '取决于你的目标市场与用户实际使用的产品。通常会选择与业务最相关的几个生成式搜索入口，建立统一的问题集，分别记录结果。不同平台的结果不应合并计算，也不宜用单次抽样下结论。',
+  },
+  {
+    q: '多久能看到变化？',
+    a: '没有固定周期。实体一致性与技术基础可能需要先修复，内容被检索与采用也受平台更新、竞争与查询分布影响。我们建议以季度为单位观察趋势，而不是用短周期内的单次结果判断成败。',
+  },
+  {
+    q: '已经有很多内容，为什么品牌还是没有被提及？',
+    a: '常见原因包括：内容缺少明确结论、品牌实体信息不一致、主题覆盖分散、页面无法被稳定抓取，或者关键事实只存在于营销语言中。我们通常会先做一次基线核对，找出最可能的阻塞点，而不是直接增加内容数量。',
+  },
+  {
+    q: 'GEO 是否需要持续投入？',
+    a: '需要。生成式产品、竞争内容与用户问题都会变化，实体信息也需要随业务更新。持续投入的重点不是不断发布新文章，而是维护关键主题的准确性、结构质量与观察机制。',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: '生成式引擎优化（GEO）',
+    serviceType: 'Generative Engine Optimization',
+    description,
+    url: pageUrl,
+    provider: {
+      '@type': 'Organization',
+      name: site.brandName,
+      url: site.siteUrl,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout title="GEO / 生成式引擎优化服务" description={description} jsonLd={jsonLd}>
+  <PageHero
+    eyebrow="SERVICE 02 / GENERATIVE ENGINE OPTIMIZATION"
+    title="生成式引擎优化"
+    lede="用户正在从 AI 回答中直接获得结论。GEO 的目标，是让品牌与内容在这个新的信息链路中更容易被理解、检索、引用，并被正确描述——而不是承诺某一次具体引用。"
+    crumbs={[
+      { label: '首页', href: '/' },
+      { label: '服务', href: '/services/' },
+      { label: 'GEO' },
+    ]}
+  >
+    <Fragment slot="title">
+      让品牌成为 AI 回答中，<br />被正确引用的来源。
+    </Fragment>
+    <Fragment slot="aside">
+      <PageMeta items={heroMeta} />
+    </Fragment>
+  </PageHero>
+
+  <section class="section concept">
+    <div class="shell concept__grid">
+      <div class="concept__copy reveal">
+        <p class="eyebrow">WHAT IT IS / 概念</p>
+        <h2>优化的是引用链路，<br />不是某个平台的算法。</h2>
+        <p>
+          生成式引擎通常会先检索候选材料，再由模型组织回答。内容要成为答案的一部分，
+          需要先被找到，再被读懂，最后被认为值得采用。
+        </p>
+        <p>
+          GEO 的工作，就是围绕这条链路减少失分：统一品牌与实体信息，改善内容的结构与证据，
+          确保页面可被稳定抓取，并建立持续的观察方式。
+        </p>
+        <p class="concept__disclaimer">
+          我们不会承诺被任何生成式引擎引用，也不会以“AI 排名”作为交付目标。
+        </p>
+      </div>
+
+      <div class="concept__panel reveal">
+        <p class="concept__panel-label">GEO IS NOT / 需要澄清</p>
+        <ul>
+          {notList.map((item) => (
+            <li>
+              <span aria-hidden="true">×</span>
+              {item}
+            </li>
+          ))}
+        </ul>
+        <div class="concept__figure">
+          <GeoVisual />
+          <p>图 01 / 检索 → 组织 → 引用</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section compare-section">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">SEO vs GEO / 关系</p>
+        <h2>同一条基础，<br />不同的观察单位。</h2>
+        <p class="section-lede">
+          GEO 不是 SEO 的替代品。它继承了抓取、索引、内容质量与主题权威的要求，
+          但更关注段落、事实与实体能否被正确使用。
+        </p>
+      </div>
+
+      <p class="table-scroll-hint">表格可左右滑动查看。</p>
+      <div class="compare__table-wrap reveal">
+        <table class="compare__table">
+          <thead>
+            <tr>
+              <th scope="col">维度</th>
+              <th scope="col">SEO</th>
+              <th scope="col">GEO</th>
+            </tr>
+          </thead>
+          <tbody>
+            {comparison.map((row) => (
+              <tr>
+                <th scope="row">{row.dimension}</th>
+                <td>{row.seo}</td>
+                <td>{row.geo}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section entity">
+    <div class="shell">
+      <div class="entity__grid">
+        <div class="entity__copy reveal">
+          <p class="eyebrow">ENTITY / 品牌与实体</p>
+          <h2>先说清楚“你是谁”，<br />再讨论“为什么信你”。</h2>
+          <p>
+            生成式引擎需要把问题中的对象与一个稳定的实体对应起来。如果品牌名称、业务描述、
+            专业领域与外部资料彼此冲突，模型就很难形成清晰认知。
+          </p>
+          <p>
+            实体一致性不是改一处文案，而是一套需要维护的信息规范：谁负责、何时更新、
+            在不同页面与平台上如何保持同一口径。
+          </p>
+        </div>
+
+        <div class="entity__sheet reveal">
+          <div class="entity__sheet-top">
+            <span>ENTITY CONSISTENCY / 实体一致性检查表</span>
+            <span>框架示例</span>
+          </div>
+          <dl>
+            {entityFields.map((item) => (
+              <div>
+                <dt>{item.field}</dt>
+                <dd>{item.rule}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section citation">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">CONTENT / 可引用内容</p>
+        <h2>让关键段落，<br />可以脱离上下文被使用。</h2>
+        <p class="section-lede">
+          生成式回答通常抽取段落而不是整页。可引用的内容需要在有限的篇幅内，
+          同时说明结论、依据与适用边界。
+        </p>
+      </div>
+
+      <div class="citation__grid">
+        {citationRules.map((rule) => (
+          <article class="citation__card reveal">
+            <span class="citation__index">/ {rule.index}</span>
+            <h3>{rule.title}</h3>
+            <p>{rule.body}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="citation__example reveal">
+        <div class="citation__example-side">
+          <p class="citation__example-label">ANATOMY / 一个可引用的段落</p>
+          <ol class="citation__anatomy">
+            <li>
+              <span>结论</span>
+              这项服务适用于什么情况。
+            </li>
+            <li>
+              <span>依据</span>
+              为什么成立，基于什么条件。
+            </li>
+            <li>
+              <span>边界</span>
+              什么情况下不适用。
+            </li>
+            <li>
+              <span>信息</span>
+              作者、更新时间与适用范围。
+            </li>
+          </ol>
+        </div>
+        <div class="citation__example-body">
+          <p class="citation__mock-label">示例结构 · 非真实业务结论</p>
+          <p class="citation__mock">
+            <strong>结论：</strong>当业务拥有稳定、可核对的实体信息与主题内容时，
+            GEO 的投入通常更有意义。
+            <strong>依据：</strong>生成式回答需要先检索到相关材料，并判断实体与观点的边界。
+            <strong>边界：</strong>如果页面无法被抓取，或品牌信息在站内外互相矛盾，
+            优先修复基础问题，而不是继续增加内容。
+          </p>
+          <p class="citation__mock-meta">
+            王恒先 · 更新于 2026 年 10 月 · 适用于品牌内容策略讨论
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section monitoring">
+    <div class="shell">
+      <div class="monitoring__head reveal">
+        <div>
+          <p class="eyebrow">MEASUREMENT / 监测</p>
+          <h2>没有排名榜，<br />就自己建立观察基线。</h2>
+        </div>
+        <div class="monitoring__head-aside">
+          <p class="section-lede">
+            GEO 的效果无法用单一分数衡量。更合理的方式，是用固定问题集观察品牌被提及、
+            引用与描述的长期变化。
+          </p>
+          <p class="monitoring__warning">
+            单次抽样不能证明因果。任何“保证出现在 AI 回答中”的承诺都不可信。
+          </p>
+        </div>
+      </div>
+
+      <p class="table-scroll-hint table-scroll-hint--dark">表格可左右滑动查看。</p>
+      <div class="monitoring__table-wrap reveal">
+        <table class="monitoring__table">
+          <thead>
+            <tr>
+              <th scope="col">观察指标</th>
+              <th scope="col">含义</th>
+              <th scope="col">记录方式</th>
+            </tr>
+          </thead>
+          <tbody>
+            {metrics.map((row) => (
+              <tr>
+                <th scope="row">{row.metric}</th>
+                <td>{row.meaning}</td>
+                <td>{row.method}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section process">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">PROCESS / 实施流程</p>
+        <h2>从基线开始，<br />用证据判断下一步。</h2>
+      </div>
+
+      <div class="process__grid">
+        {process.map((step) => (
+          <article class="process__step reveal">
+            <span class="process__index">{step.index}</span>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section faq-section">
+    <div class="shell faq-section__inner">
+      <div class="faq-section__aside reveal">
+        <p class="eyebrow">FAQ / 常见问题</p>
+        <h2>关于 GEO 的边界。</h2>
+        <a class="link-arrow faq-section__link" href="/insights/geo-citation-logic/">
+          阅读：理解生成式搜索的引用逻辑
+          <ArrowUpRight />
+        </a>
+      </div>
+      <div class="reveal">
+        <FaqList items={faqs} />
+      </div>
+    </div>
+  </section>
+
+  <section class="related">
+    <div class="shell related__inner">
+      <p class="related__label">RELATED / 关联服务</p>
+      <div class="related__links">
+        <a href="/services/programmatic-seo/">
+          <span>程序化 SEO</span>
+          <span class="related__sub">用结构化页面覆盖真实长尾需求</span>
+          <ArrowUpRight />
+        </a>
+        <a href="/services/website-development/">
+          <span>独立站建设</span>
+          <span class="related__sub">让内容可抓取、可渲染、可持续演进</span>
+          <ArrowUpRight />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <PageCTA
+    title="想知道品牌在 AI 回答中处于什么位置？"
+    body="先建立一组真实问题与观察基线。我们可以一起判断：问题出在实体、内容结构，还是网站基础。"
+    secondaryLabel="查看全部服务"
+    secondaryHref="/services/"
+  />
+</BaseLayout>
+
+<style>
+  .concept {
+    background: var(--c-light);
+  }
+
+  .concept__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(36px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .concept__copy h2 {
+    margin-top: 22px;
+    font-size: var(--text-h2);
+  }
+
+  .concept__copy p {
+    max-width: 40em;
+    margin-top: 18px;
+    font-size: 0.9375rem;
+    line-height: 1.9;
+    color: var(--c-muted);
+  }
+
+  .concept__disclaimer {
+    padding-left: 16px;
+    border-left: 1px solid var(--c-accent-deep);
+    color: var(--c-ink) !important;
+    font-weight: 500;
+  }
+
+  .concept__panel {
+    padding: clamp(22px, 3vw, 34px);
+    border: 1px solid var(--c-line);
+    background: var(--c-white);
+  }
+
+  .concept__panel-label {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    color: var(--c-muted);
+  }
+
+  .concept__panel ul {
+    margin-top: 18px;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .concept__panel li {
+    display: flex;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--c-line);
+    font-size: 0.875rem;
+    line-height: 1.8;
+    color: var(--c-ink-soft);
+  }
+
+  .concept__panel li span {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.9;
+    color: var(--c-muted);
+  }
+
+  .concept__figure {
+    margin-top: 24px;
+    padding-top: 22px;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .concept__figure p {
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.1em;
+    color: var(--c-muted);
+  }
+
+  .compare-section {
+    background: var(--c-white);
+  }
+
+  .compare__table-wrap {
+    margin-top: clamp(32px, 4.5vw, 56px);
+    overflow-x: auto;
+    border-top: 1px solid var(--c-line-strong);
+  }
+
+  .compare__table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    line-height: 1.8;
+  }
+
+  .compare__table th,
+  .compare__table td {
+    padding: 16px 20px 16px 0;
+    border-bottom: 1px solid var(--c-line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .compare__table thead th {
+    padding-block: 11px;
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--c-muted);
+  }
+
+  .compare__table tbody th {
+    width: 140px;
+    font-weight: 500;
+    color: var(--c-ink);
+    white-space: nowrap;
+  }
+
+  .compare__table tbody td {
+    width: 42%;
+    color: var(--c-muted);
+  }
+
+  .compare__table tbody td:last-child {
+    color: var(--c-ink-soft);
+  }
+
+  .entity {
+    background: var(--c-light);
+  }
+
+  .entity__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(36px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .entity__copy h2 {
+    margin-top: 22px;
+    font-size: var(--text-h2);
+  }
+
+  .entity__copy p {
+    max-width: 36em;
+    margin-top: 18px;
+    font-size: 0.9375rem;
+    line-height: 1.9;
+    color: var(--c-muted);
+  }
+
+  .entity__sheet {
+    border: 1px solid var(--c-line-strong);
+    background: var(--c-white);
+  }
+
+  .entity__sheet-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 13px 18px;
+    background: var(--c-deep);
+    color: var(--c-on-dark-soft);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.09em;
+  }
+
+  .entity__sheet dd {
+    margin: 0;
+  }
+
+  .entity__sheet dl div {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 14px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .entity__sheet dl div:last-child {
+    border-bottom: 0;
+  }
+
+  .entity__sheet dt {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.08em;
+    line-height: 2;
+    color: var(--c-accent-deep);
+  }
+
+  .entity__sheet dd {
+    font-size: 0.8125rem;
+    line-height: 1.8;
+    color: var(--c-ink-soft);
+  }
+
+  .citation {
+    background: var(--c-white);
+  }
+
+  .citation__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: clamp(32px, 4.5vw, 56px);
+    background: var(--c-line);
+    border: 1px solid var(--c-line);
+  }
+
+  .citation__card {
+    padding: clamp(22px, 2.6vw, 32px);
+    background: var(--c-white);
+  }
+
+  .citation__index {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    color: var(--c-accent-deep);
+  }
+
+  .citation__card h3 {
+    margin-top: 30px;
+    font-size: 1.0625rem;
+    font-weight: 500;
+  }
+
+  .citation__card p {
+    margin-top: 10px;
+    font-size: 0.8125rem;
+    line-height: 1.9;
+    color: var(--c-muted);
+  }
+
+  .citation__example {
+    display: grid;
+    grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
+    gap: clamp(28px, 5vw, 72px);
+    margin-top: clamp(32px, 4.5vw, 56px);
+    padding-top: 28px;
+    border-top: 1px solid var(--c-line-strong);
+  }
+
+  .citation__example-label,
+  .citation__mock-label {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.12em;
+    color: var(--c-muted);
+  }
+
+  .citation__anatomy {
+    margin-top: 18px;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .citation__anatomy li {
+    display: grid;
+    grid-template-columns: 62px minmax(0, 1fr);
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--c-line);
+    font-size: 0.8125rem;
+    line-height: 1.8;
+    color: var(--c-muted);
+  }
+
+  .citation__anatomy span {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.08em;
+    line-height: 1.9;
+    color: var(--c-ink-soft);
+  }
+
+  .citation__example-body {
+    padding: clamp(22px, 3vw, 34px);
+    border: 1px solid var(--c-line);
+    background: var(--c-light);
+  }
+
+  .citation__mock {
+    max-width: 44em;
+    margin-top: 16px;
+    font-size: 0.9375rem;
+    line-height: 1.95;
+    color: var(--c-ink-soft);
+  }
+
+  .citation__mock strong {
+    font-weight: 500;
+    color: var(--c-ink);
+  }
+
+  .citation__mock-meta {
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid var(--c-line);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.06em;
+    line-height: 1.8;
+    color: var(--c-muted);
+  }
+
+  .monitoring {
+    background: var(--c-deep);
+    color: var(--c-on-dark);
+  }
+
+  .monitoring .eyebrow {
+    color: var(--c-on-dark-muted);
+  }
+
+  .monitoring__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: clamp(24px, 6vw, 96px);
+    align-items: end;
+  }
+
+  .monitoring__head h2 {
+    margin-top: 22px;
+    font-size: var(--text-h2);
+  }
+
+  .monitoring__head-aside .section-lede {
+    color: var(--c-on-dark-soft);
+    font-size: var(--text-base);
+  }
+
+  .monitoring__warning {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--c-line-dark);
+    font-size: 0.8125rem;
+    line-height: 1.8;
+    color: var(--c-accent);
+  }
+
+  .monitoring__table-wrap {
+    margin-top: clamp(32px, 4.5vw, 56px);
+    overflow-x: auto;
+    border-top: 1px solid var(--c-line-dark-strong);
+  }
+
+  .monitoring__table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    line-height: 1.8;
+  }
+
+  .monitoring__table th,
+  .monitoring__table td {
+    padding: 15px 20px 15px 0;
+    border-bottom: 1px solid var(--c-line-dark);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .monitoring__table thead th {
+    padding-block: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--c-on-dark-muted);
+  }
+
+  .monitoring__table tbody th {
+    width: 140px;
+    font-weight: 500;
+    color: var(--c-on-dark);
+    white-space: nowrap;
+  }
+
+  .monitoring__table tbody td {
+    color: var(--c-on-dark-soft);
+  }
+
+  .process {
+    background: var(--c-light);
+  }
+
+  .process__grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: clamp(32px, 4.5vw, 56px);
+    background: var(--c-line);
+    border: 1px solid var(--c-line);
+  }
+
+  .process__step {
+    padding: clamp(20px, 2.4vw, 28px);
+    background: var(--c-white);
+  }
+
+  .process__index {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    color: var(--c-accent-deep);
+  }
+
+  .process__step h3 {
+    margin-top: 28px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .process__step p {
+    margin-top: 10px;
+    font-size: 0.78125rem;
+    line-height: 1.9;
+    color: var(--c-muted);
+  }
+
+  .faq-section {
+    background: var(--c-white);
+  }
+
+  .faq-section__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: clamp(32px, 6vw, 100px);
+    align-items: start;
+  }
+
+  .faq-section__aside {
+    position: sticky;
+    top: calc(var(--header-h) + 40px);
+  }
+
+  .faq-section__aside h2 {
+    margin-top: 22px;
+    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.1rem);
+  }
+
+  .faq-section__link {
+    margin-top: 22px;
+  }
+
+  .related {
+    background: var(--c-light);
+    border-top: 1px solid var(--c-line);
+  }
+
+  .related__inner {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 24px clamp(24px, 5vw, 64px);
+    padding-block: clamp(32px, 4vw, 48px);
+  }
+
+  .related__label {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.12em;
+    color: var(--c-muted);
+  }
+
+  .related__links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--c-line);
+    border: 1px solid var(--c-line);
+  }
+
+  .related__links a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 16px;
+    padding: 20px 22px;
+    background: var(--c-white);
+    transition: background-color 0.2s var(--ease);
+  }
+
+  .related__links a:hover {
+    background: var(--c-light);
+  }
+
+  .related__links span:first-child {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--c-ink);
+  }
+
+  .related__links svg {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    align-self: center;
+    color: var(--c-muted);
+  }
+
+  .related__sub {
+    font-size: 0.75rem;
+    line-height: 1.7;
+    color: var(--c-muted);
+  }
+
+  @media (max-width: 1000px) {
+    .citation__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .process__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 900px) {
+    .concept__grid,
+    .entity__grid,
+    .monitoring__head,
+    .citation__example {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+
+    .concept__figure {
+      max-width: 480px;
+    }
+
+    .faq-section__inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+
+    .faq-section__aside {
+      position: static;
+    }
+
+    .related__inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .citation__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .process__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .entity__sheet dl div {
+      grid-template-columns: 78px minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .related__links {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,606 @@
+---
+/**
+ * 首屏原创「搜索增长架构」图。
+ * 四层结构：搜索需求 → 内容体系 → 网站技术 → 持续增长。
+ * 桌面端与移动端使用不同构图，避免简单缩放。
+ */
+---
+
+<div class="diagram">
+  <!-- Desktop -->
+  <svg
+    class="arch arch--desktop"
+    viewBox="0 0 560 620"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-labelledby="arch-title arch-desc"
+  >
+    <title id="arch-title">搜索增长架构图</title>
+    <desc id="arch-desc">
+      搜索需求通过内容集群与页面系统，在可靠的技术底座上形成持续增长的搜索流量。
+    </desc>
+
+    <defs>
+      <linearGradient id="growth-fill" x1="280" y1="486" x2="280" y2="596" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#55D6D2" stop-opacity="0.16" />
+        <stop offset="1" stop-color="#55D6D2" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+
+    <!-- Meta -->
+    <g class="a-fade">
+      <text x="0" y="10" class="lbl">GROWTH ARCHITECTURE</text>
+      <text x="560" y="10" class="micro" text-anchor="end">FIG. 01 / 04 LAYERS</text>
+    </g>
+
+    <!-- Layer 01 -->
+    <g class="a-fade" style="animation-delay:.08s">
+      <text x="0" y="44" class="idx">01</text>
+      <text x="27" y="44" class="cap">SEARCH DEMAND</text>
+      <text x="560" y="44" class="micro" text-anchor="end">INTENT · FACET · LOCALE</text>
+      <line x1="0" y1="54" x2="560" y2="54" class="hair" />
+
+      <g class="token">
+        <rect x="0" y="70" width="106" height="34" />
+        <circle cx="13" cy="87" r="1.6" class="dot" />
+        <text x="23" y="90.5">INTENT</text>
+      </g>
+      <g class="token">
+        <rect x="118" y="70" width="106" height="34" />
+        <circle cx="131" cy="87" r="1.6" class="dot" />
+        <text x="141" y="90.5">FACET</text>
+      </g>
+      <g class="token">
+        <rect x="236" y="70" width="106" height="34" />
+        <circle cx="249" cy="87" r="1.6" class="dot" />
+        <text x="259" y="90.5">LONG-TAIL</text>
+      </g>
+      <g class="token token--plus">
+        <rect x="354" y="70" width="48" height="34" />
+        <text x="378" y="91" text-anchor="middle" class="accent">+</text>
+      </g>
+    </g>
+
+    <!-- Demand to content -->
+    <g class="a-fade" style="animation-delay:.3s">
+      <path d="M53 104V128M171 104V128M289 104V128M378 104V128" class="hair-dash" />
+      <path d="M53 128H378" class="hair-dash" />
+      <circle cx="280" cy="128" r="2" class="dot" />
+      <path d="M280 128V180" class="flow a-draw" pathLength="1" />
+    </g>
+
+    <!-- Layer 02 — content system -->
+    <g class="a-fade" style="animation-delay:.42s">
+      <text x="0" y="156" class="idx">02</text>
+      <text x="27" y="156" class="cap">CONTENT SYSTEM</text>
+      <text x="560" y="156" class="micro" text-anchor="end">INTENT → ENTITY → PAGE</text>
+      <line x1="0" y1="166" x2="560" y2="166" class="hair" />
+
+      <g class="hub">
+        <rect x="204" y="180" width="152" height="44" />
+        <text x="280" y="198" text-anchor="middle" class="hub-title">TOPIC CLUSTER</text>
+        <text x="280" y="212" text-anchor="middle" class="hub-sub">pillar · support · long-tail</text>
+      </g>
+
+      <path d="M280 224V242" class="flow" />
+      <path d="M144 242H416" class="hair-dash" />
+      <path d="M144 242V262M280 242V262M416 242V262" class="hair-dash" />
+      <circle cx="144" cy="242" r="1.8" class="dot" />
+      <circle cx="416" cy="242" r="1.8" class="dot" />
+
+      <g class="sat">
+        <rect x="82" y="262" width="124" height="36" />
+        <text x="94" y="284" class="sat-idx">A</text>
+        <text x="112" y="284">PILLAR PAGE</text>
+      </g>
+      <g class="sat sat--accent">
+        <rect x="218" y="262" width="124" height="36" />
+        <text x="230" y="284" class="sat-idx">B</text>
+        <text x="248" y="284">SUPPORT PAGE</text>
+      </g>
+      <g class="sat">
+        <rect x="354" y="262" width="124" height="36" />
+        <text x="366" y="284" class="sat-idx">C</text>
+        <text x="384" y="284">COMPARISON</text>
+      </g>
+    </g>
+
+    <!-- Layer 03 — engineering -->
+    <g class="a-fade" style="animation-delay:.54s">
+      <text x="0" y="326" class="idx">03</text>
+      <text x="27" y="326" class="cap">ENGINEERING</text>
+      <text x="560" y="326" class="micro" text-anchor="end">CRAWL · RENDER · INDEX</text>
+      <line x1="0" y1="338" x2="560" y2="338" class="hair" />
+
+      <path d="M144 298V352M280 298V352M416 298V352" class="hair-dash" />
+
+      <g class="panel">
+        <rect x="0" y="352" width="560" height="96" />
+        <line x1="0" y1="376" x2="560" y2="376" class="hair" />
+        <circle cx="13" cy="364" r="1.8" class="dot dim" />
+        <circle cx="23" cy="364" r="1.8" class="dot dim" />
+        <circle cx="33" cy="364" r="1.8" class="dot dim" />
+        <text x="44" y="368" class="micro-bright">PAGE SYSTEM</text>
+        <text x="548" y="368" class="micro" text-anchor="end">TEMPLATE · SCHEMA · LINKS</text>
+
+        <line x1="0" y1="400" x2="560" y2="400" class="hair-faint" />
+        <line x1="0" y1="424" x2="560" y2="424" class="hair-faint" />
+
+        <text x="14" y="392" class="row-label">TEMPLATE</text>
+        <rect x="150" y="382" width="64" height="16" class="bar" />
+        <rect x="222" y="382" width="86" height="16" class="bar bar--violet" />
+        <rect x="316" y="382" width="52" height="16" class="bar" />
+        <rect x="376" y="382" width="68" height="16" class="bar" />
+
+        <text x="14" y="416" class="row-label">SCHEMA</text>
+        <path d="M156 412H262" class="micro-link" />
+        <rect x="150" y="406" width="12" height="12" class="chip" />
+        <rect x="178" y="406" width="12" height="12" class="chip" />
+        <rect x="206" y="406" width="12" height="12" class="chip chip--accent" />
+        <rect x="234" y="406" width="12" height="12" class="chip" />
+
+        <text x="14" y="440" class="row-label">INTERNAL LINKS</text>
+        <path d="M156 436 176 430 196 438 216 428 236 434" class="micro-link" />
+        <circle cx="156" cy="436" r="2" class="dot" />
+        <circle cx="196" cy="438" r="2" class="dot" />
+        <circle cx="236" cy="434" r="2" class="dot dot--violet" />
+      </g>
+    </g>
+
+    <!-- Layer 04 — growth -->
+    <g class="a-fade" style="animation-delay:.66s">
+      <text x="0" y="478" class="idx">04</text>
+      <text x="27" y="478" class="cap">COMPOUND GROWTH</text>
+      <text x="560" y="478" class="micro" text-anchor="end">ORGANIC · ANSWER SURFACE · BRAND</text>
+
+      <path d="M280 448V498" class="hair-dash" />
+      <path d="M276 492 280 498 284 492" class="flow" />
+
+      <line x1="0" y1="524" x2="560" y2="524" class="hair-faint" />
+      <line x1="0" y1="552" x2="560" y2="552" class="hair-faint" />
+      <line x1="0" y1="580" x2="560" y2="580" class="hair-faint" />
+      <line x1="0" y1="596" x2="560" y2="596" class="axis" />
+
+      <path
+        d="M0 584C60 581 93 570 140 566S212 552 280 544 385 521 430 512 493 489 528 486V596H0Z"
+        fill="url(#growth-fill)"
+      />
+      <path
+        d="M0 584C60 581 93 570 140 566S212 552 280 544 385 521 430 512 493 489 528 486"
+        class="growth a-draw"
+        pathLength="1"
+      />
+      <circle cx="0" cy="584" r="2.4" class="growth-dot" />
+      <circle cx="140" cy="566" r="2.4" class="growth-dot" />
+      <circle cx="280" cy="544" r="2.4" class="growth-dot" />
+      <circle cx="430" cy="512" r="2.4" class="growth-dot" />
+      <circle cx="528" cy="486" r="2.6" class="growth-dot growth-dot--final" />
+      <circle cx="528" cy="486" r="6" class="growth-ring" />
+      <path d="M528 486V596" class="hair-dash" />
+      <text x="560" y="612" class="micro" text-anchor="end">TIME →</text>
+    </g>
+  </svg>
+
+  <!-- Mobile: different composition, larger labels -->
+  <svg
+    class="arch arch--mobile"
+    viewBox="0 0 360 384"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-labelledby="arch-title-m arch-desc-m"
+  >
+    <title id="arch-title-m">搜索增长架构图</title>
+    <desc id="arch-desc-m">
+      搜索需求形成内容集群与页面系统，并通过技术底座转化为持续增长。
+    </desc>
+
+    <defs>
+      <linearGradient id="growth-fill-m" x1="168" y1="320" x2="168" y2="370" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#55D6D2" stop-opacity="0.15" />
+        <stop offset="1" stop-color="#55D6D2" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+
+    <g class="a-fade">
+      <text x="0" y="10" class="lbl">GROWTH ARCHITECTURE</text>
+      <text x="336" y="10" class="micro" text-anchor="end">FIG. 01</text>
+    </g>
+
+    <g class="a-fade" style="animation-delay:.08s">
+      <text x="0" y="32" class="idx">01</text>
+      <text x="24" y="32" class="cap">SEARCH DEMAND</text>
+      <g class="token">
+        <rect x="0" y="42" width="104" height="26" />
+        <circle cx="10" cy="55" r="1.4" class="dot" />
+        <text x="18" y="58" class="token-text-sm">INTENT</text>
+      </g>
+      <g class="token">
+        <rect x="116" y="42" width="104" height="26" />
+        <circle cx="126" cy="55" r="1.4" class="dot" />
+        <text x="134" y="58" class="token-text-sm">FACET</text>
+      </g>
+      <g class="token">
+        <rect x="232" y="42" width="104" height="26" />
+        <circle cx="242" cy="55" r="1.4" class="dot" />
+        <text x="250" y="58" class="token-text-sm">LONG-TAIL</text>
+      </g>
+    </g>
+
+    <g class="a-fade" style="animation-delay:.24s">
+      <path d="M52 68V80M168 68V80M284 68V80" class="hair-dash" />
+      <path d="M52 80H284" class="hair-dash" />
+      <circle cx="168" cy="80" r="1.8" class="dot" />
+      <path d="M168 80V104" class="flow a-draw" pathLength="1" />
+
+      <text x="0" y="96" class="idx">02</text>
+      <text x="24" y="96" class="cap">CONTENT SYSTEM</text>
+
+      <g class="hub">
+        <rect x="88" y="104" width="160" height="40" />
+        <text x="168" y="121" text-anchor="middle" class="hub-title">TOPIC CLUSTER</text>
+        <text x="168" y="134" text-anchor="middle" class="hub-sub">pillar · support · long-tail</text>
+      </g>
+
+      <path d="M168 144V156" class="flow" />
+      <path d="M50 156H286" class="hair-dash" />
+      <path d="M50 156V168M168 156V168M286 156V168" class="hair-dash" />
+
+      <g class="sat">
+        <rect x="0" y="168" width="100" height="32" />
+        <text x="50" y="188" text-anchor="middle" class="sat-text-sm">PILLAR</text>
+      </g>
+      <g class="sat sat--accent">
+        <rect x="118" y="168" width="100" height="32" />
+        <text x="168" y="188" text-anchor="middle" class="sat-text-sm">SUPPORT</text>
+      </g>
+      <g class="sat">
+        <rect x="236" y="168" width="100" height="32" />
+        <text x="286" y="188" text-anchor="middle" class="sat-text-sm">COMPARE</text>
+      </g>
+
+      <path d="M50 200V212M168 200V212M286 200V212" class="hair-dash" />
+      <path d="M50 212H286" class="hair-dash" />
+      <path d="M168 212V236" class="hair-dash" />
+    </g>
+
+    <g class="a-fade" style="animation-delay:.4s">
+      <text x="0" y="228" class="idx">03</text>
+      <text x="24" y="228" class="cap">ENGINEERING</text>
+
+      <g class="panel">
+        <rect x="0" y="236" width="336" height="70" />
+        <line x1="0" y1="256" x2="336" y2="256" class="hair" />
+        <circle cx="12" cy="246" r="1.5" class="dot dim" />
+        <circle cx="21" cy="246" r="1.5" class="dot dim" />
+        <text x="32" y="250" class="micro-bright">PAGE SYSTEM</text>
+        <text x="324" y="250" class="micro" text-anchor="end">CRAWL · RENDER</text>
+
+        <line x1="0" y1="280" x2="336" y2="280" class="hair-faint" />
+        <line x1="0" y1="300" x2="336" y2="300" class="hair-faint" />
+        <text x="10" y="271" class="row-label">TEMPLATE</text>
+        <rect x="110" y="262" width="44" height="12" class="bar" />
+        <rect x="160" y="262" width="62" height="12" class="bar bar--violet" />
+        <rect x="228" y="262" width="40" height="12" class="bar" />
+        <text x="10" y="293" class="row-label">SCHEMA</text>
+        <path d="M116 290H210" class="micro-link" />
+        <rect x="110" y="284" width="11" height="11" class="chip" />
+        <rect x="136" y="284" width="11" height="11" class="chip chip--accent" />
+        <rect x="162" y="284" width="11" height="11" class="chip" />
+        <rect x="188" y="284" width="11" height="11" class="chip" />
+      </g>
+    </g>
+
+    <g class="a-fade" style="animation-delay:.56s">
+      <text x="0" y="326" class="idx">04</text>
+      <text x="24" y="326" class="cap">COMPOUND GROWTH</text>
+      <path d="M168 306V318" class="hair-dash" />
+
+      <line x1="0" y1="340" x2="336" y2="340" class="hair-faint" />
+      <line x1="0" y1="356" x2="336" y2="356" class="hair-faint" />
+      <line x1="0" y1="368" x2="336" y2="368" class="axis" />
+      <path
+        d="M0 362C42 360 74 354 112 352S174 346 224 342 292 334 316 330V368H0Z"
+        fill="url(#growth-fill-m)"
+      />
+      <path
+        d="M0 362C42 360 74 354 112 352S174 346 224 342 292 334 316 330"
+        class="growth a-draw"
+        pathLength="1"
+      />
+      <circle cx="224" cy="342" r="2" class="growth-dot" />
+      <circle cx="316" cy="330" r="2.4" class="growth-dot growth-dot--final" />
+      <circle cx="316" cy="330" r="5" class="growth-ring" />
+      <text x="336" y="382" class="micro" text-anchor="end">TIME →</text>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .diagram {
+    width: 100%;
+  }
+
+  .arch {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .arch--mobile {
+    display: none;
+  }
+
+  /* Text system */
+  .lbl,
+  .cap,
+  .idx,
+  .micro,
+  .micro-bright,
+  .hub-title,
+  .hub-sub,
+  .token text,
+  .sat text,
+  .row-label,
+  .token-text-sm,
+  .sat-text-sm {
+    font-family: var(--font-mono);
+  }
+
+  .lbl {
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+    fill: rgba(237, 241, 247, 0.72);
+  }
+
+  .micro {
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    fill: rgba(134, 147, 171, 0.9);
+  }
+
+  .micro-bright {
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    fill: rgba(237, 241, 247, 0.72);
+  }
+
+  .idx {
+    font-size: 8.5px;
+    letter-spacing: 0.1em;
+    fill: var(--c-accent);
+  }
+
+  .cap {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    fill: rgba(237, 241, 247, 0.88);
+  }
+
+  .token text {
+    font-size: 8.5px;
+    letter-spacing: 0.08em;
+    fill: var(--c-on-dark-soft);
+  }
+
+  .token--plus text {
+    font-size: 13px;
+    fill: var(--c-accent);
+  }
+
+  .token-text-sm {
+    font-size: 8px;
+    letter-spacing: 0.06em;
+    fill: var(--c-on-dark-soft);
+  }
+
+  .hub-title {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    fill: #edf1f7;
+  }
+
+  .hub-sub {
+    font-size: 7px;
+    letter-spacing: 0.04em;
+    fill: rgba(134, 147, 171, 0.95);
+  }
+
+  .sat text {
+    font-size: 8px;
+    letter-spacing: 0.08em;
+    fill: var(--c-on-dark-soft);
+  }
+
+  .sat-text-sm {
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    fill: var(--c-on-dark-soft);
+  }
+
+  .row-label {
+    font-size: 7.5px;
+    letter-spacing: 0.12em;
+    fill: rgba(134, 147, 171, 0.95);
+  }
+
+  /* Shapes */
+  .token rect {
+    fill: rgba(255, 255, 255, 0.025);
+    stroke: rgba(255, 255, 255, 0.17);
+    stroke-width: 1;
+  }
+
+  .hub rect {
+    fill: rgba(85, 214, 210, 0.06);
+    stroke: rgba(85, 214, 210, 0.5);
+    stroke-width: 1;
+  }
+
+  .sat rect {
+    fill: rgba(255, 255, 255, 0.018);
+    stroke: rgba(255, 255, 255, 0.14);
+    stroke-width: 1;
+  }
+
+  .sat--accent rect {
+    fill: rgba(85, 214, 210, 0.04);
+    stroke: rgba(85, 214, 210, 0.36);
+  }
+
+  .panel rect {
+    fill: rgba(255, 255, 255, 0.022);
+    stroke: rgba(255, 255, 255, 0.13);
+    stroke-width: 1;
+  }
+
+  .bar {
+    fill: rgba(139, 156, 255, 0.18);
+    stroke: rgba(139, 156, 255, 0.3);
+    stroke-width: 0.75;
+  }
+
+  .bar--violet {
+    fill: rgba(139, 156, 255, 0.3);
+  }
+
+  .chip {
+    fill: rgba(255, 255, 255, 0.04);
+    stroke: rgba(255, 255, 255, 0.22);
+    stroke-width: 0.75;
+  }
+
+  .chip--accent {
+    fill: rgba(85, 214, 210, 0.16);
+    stroke: rgba(85, 214, 210, 0.55);
+  }
+
+  .sat-idx {
+    fill: var(--c-accent) !important;
+    font-size: 7px !important;
+  }
+
+  .dot {
+    fill: var(--c-accent);
+  }
+
+  .dot.dim {
+    fill: rgba(255, 255, 255, 0.28);
+  }
+
+  .dot--violet {
+    fill: var(--c-violet);
+  }
+
+  .hair {
+    stroke: rgba(255, 255, 255, 0.09);
+    stroke-width: 1;
+  }
+
+  .hair-faint {
+    stroke: rgba(255, 255, 255, 0.055);
+    stroke-width: 1;
+  }
+
+  .axis {
+    stroke: rgba(255, 255, 255, 0.16);
+    stroke-width: 1;
+  }
+
+  .hair-dash {
+    stroke: rgba(255, 255, 255, 0.16);
+    stroke-width: 1;
+    stroke-dasharray: 2 5;
+  }
+
+  .flow {
+    stroke: rgba(85, 214, 210, 0.45);
+    stroke-width: 1;
+  }
+
+  .micro-link {
+    stroke: rgba(255, 255, 255, 0.18);
+    stroke-width: 1;
+  }
+
+  .growth {
+    stroke: var(--c-accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+
+  .growth-dot {
+    fill: var(--c-deep);
+    stroke: var(--c-accent);
+    stroke-width: 1.2;
+  }
+
+  .growth-dot--final {
+    fill: var(--c-accent);
+    stroke: var(--c-deep);
+    stroke-width: 1.5;
+  }
+
+  .growth-ring {
+    stroke: rgba(85, 214, 210, 0.5);
+    stroke-width: 1;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ring-pulse 3.4s var(--ease-out) 1.8s infinite;
+  }
+
+  /* Motion */
+  .a-fade {
+    opacity: 0;
+    animation: fade-up 0.7s var(--ease-out) forwards;
+  }
+
+  .a-draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 1.3s var(--ease-out) 0.35s forwards;
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(7px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes ring-pulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    55% {
+      transform: scale(2.1);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(2.1);
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .arch--desktop {
+      display: none;
+    }
+
+    .arch--mobile {
+      display: block;
+    }
+  }
+</style>

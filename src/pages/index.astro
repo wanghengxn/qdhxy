@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import Method from '../components/Method.astro';
+import Capability from '../components/Capability.astro';
+import Cases from '../components/Cases.astro';
+import Insights from '../components/Insights.astro';
+import FAQ from '../components/FAQ.astro';
+import FinalCTA from '../components/FinalCTA.astro';
+import { site } from '../config/site';
+---
+
+<BaseLayout title={site.seo.title} description={site.seo.description}>
+  <Hero />
+  <Services />
+  <Method />
+  <Capability />
+  <Cases />
+  <Insights />
+  <FAQ />
+  <FinalCTA />
+</BaseLayout>

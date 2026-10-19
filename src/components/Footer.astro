@@ -1,0 +1,293 @@
+---
+import { site } from '../config/site';
+import LogoMark from './LogoMark.astro';
+
+const year = new Date().getFullYear();
+const contactHref = site.contact.bookingUrl || '/contact/';
+
+const serviceLinks = [
+  { label: 'Programmatic SEO', href: '/services/programmatic-seo/' },
+  { label: 'GEO / 生成式引擎优化', href: '/services/geo/' },
+  { label: '独立站建设', href: '/services/website-development/' },
+];
+
+const exploreLinks = [
+  { label: '成功案例', href: '/work/' },
+  { label: '洞察文章', href: '/insights/' },
+  { label: '关于我们', href: '/about/' },
+  { label: '常见问题', href: '/#faq' },
+];
+---
+
+<footer class="footer" id="footer">
+  <div class="shell footer__intro" id="about">
+    <div class="footer__brand-block">
+      <a class="footer__brand" href="/" aria-label={`${site.brandName} — 返回首页`}>
+        <LogoMark size={30} />
+        <span class="footer__word">{site.wordmark}</span>
+      </a>
+      <p class="footer__descriptor">{site.descriptor}</p>
+    </div>
+
+    <p class="footer__statement">
+      我们是一家专注于程序化 SEO、生成式引擎优化与独立站建设的数字增长工作室。我们相信，可持续的增长来自对搜索需求的准确理解，以及内容与工程的协同。
+    </p>
+  </div>
+
+  <div class="shell footer__grid">
+    <div class="footer__contact" id="contact">
+      <p class="footer__label">CONTACT / 联系</p>
+
+      <ul class="contact-list">
+        <li>
+          <span class="contact-list__key">EMAIL</span>
+          {site.contact.email ? (
+            <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+          ) : (
+            <span class="contact-list__empty">待配置</span>
+          )}
+        </li>
+        <li>
+          <span class="contact-list__key">PHONE</span>
+          {site.contact.phone ? (
+            <a href={`tel:${site.contact.phone}`}>{site.contact.phone}</a>
+          ) : (
+            <span class="contact-list__empty">待配置</span>
+          )}
+        </li>
+        <li>
+          <span class="contact-list__key">LOCATION</span>
+          {site.contact.location ? (
+            <span>{site.contact.location}</span>
+          ) : (
+            <span class="contact-list__empty">待配置</span>
+          )}
+        </li>
+      </ul>
+
+      <a class="btn btn--accent btn--sm footer__cta" href={contactHref}>{site.cta.nav}</a>
+    </div>
+
+    <nav class="footer__nav" aria-label="服务导航">
+      <p class="footer__label">SERVICES / 服务</p>
+      <ul>
+        {serviceLinks.map((link) => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav class="footer__nav" aria-label="更多导航">
+      <p class="footer__label">EXPLORE / 探索</p>
+      <ul>
+        {exploreLinks.map((link) => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+
+  <div class="shell footer__bottom">
+    <p>© {year} {site.brandName}. All rights reserved.</p>
+    <p class="footer__legal">
+      <a href="/privacy/">隐私政策</a>
+      <span aria-hidden="true">·</span>
+      <a href="/contact/">联系我们</a>
+    </p>
+    <p class="footer__meta">SEARCH GROWTH STUDIO · {site.siteUrl.replace('https://', '')}</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: #080d19;
+    color: var(--c-on-dark);
+    padding-top: clamp(56px, 8vw, 96px);
+  }
+
+  .footer__intro {
+    display: grid;
+    grid-template-columns: minmax(240px, 0.7fr) minmax(0, 1.3fr);
+    gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+    padding-bottom: clamp(40px, 5vw, 64px);
+    border-bottom: 1px solid var(--c-line-dark);
+  }
+
+  .footer__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .footer__word {
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    line-height: 1;
+    padding-top: 2px;
+  }
+
+  .footer__descriptor {
+    margin-top: 16px;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--c-on-dark-muted);
+  }
+
+  .footer__statement {
+    max-width: 36em;
+    justify-self: end;
+    font-size: clamp(0.9375rem, 0.9rem + 0.3vw, 1.0625rem);
+    line-height: 1.95;
+    color: var(--c-on-dark-soft);
+  }
+
+  .footer__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 0.8fr);
+    gap: clamp(32px, 5vw, 80px);
+    padding-block: clamp(40px, 5vw, 64px);
+  }
+
+  .footer__label {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.16em;
+    color: var(--c-on-dark-muted);
+  }
+
+  .contact-list {
+    margin-top: 18px;
+    border-top: 1px solid var(--c-line-dark);
+  }
+
+  .contact-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--c-line-dark);
+    font-size: 0.875rem;
+  }
+
+  .contact-list__key {
+    width: 68px;
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.14em;
+    color: var(--c-on-dark-muted);
+  }
+
+  .contact-list a {
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+
+  .contact-list a:hover {
+    color: var(--c-accent);
+    border-color: var(--c-accent);
+  }
+
+  .contact-list__empty {
+    color: var(--c-on-dark-muted);
+  }
+
+  .footer__cta {
+    margin-top: 22px;
+  }
+
+  .footer__cta-note {
+    margin-top: 22px;
+    font-size: 0.75rem;
+    color: var(--c-on-dark-muted);
+  }
+
+  .footer__nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .footer__nav a {
+    font-size: 0.875rem;
+    color: var(--c-on-dark-soft);
+    transition: color 0.2s var(--ease);
+  }
+
+  .footer__nav a:hover {
+    color: var(--c-accent);
+  }
+
+  .footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 24px;
+    padding-block: 22px;
+    border-top: 1px solid var(--c-line-dark);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.1em;
+    color: var(--c-on-dark-muted);
+  }
+
+  .footer__legal {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .footer__legal a {
+    color: var(--c-on-dark-muted);
+    transition: color 0.2s var(--ease);
+  }
+
+  .footer__legal a:hover {
+    color: var(--c-accent);
+  }
+
+  .footer__meta {
+    text-align: right;
+  }
+
+  @media (max-width: 900px) {
+    .footer__intro {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .footer__statement {
+      justify-self: start;
+    }
+
+    .footer__grid {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    }
+
+    .footer__contact {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .footer__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+    }
+
+    .footer__nav ul {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 20px;
+    }
+
+    .footer__meta {
+      text-align: left;
+    }
+  }
+</style>

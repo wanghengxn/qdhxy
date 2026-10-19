@@ -1,0 +1,684 @@
+---
+const principles = [
+  { index: '01', en: 'Semantic Structure', zh: '语义化的内容与页面结构' },
+  { index: '02', en: 'Internal Link Graph', zh: '可扩展的内部链接图谱' },
+  { index: '03', en: 'Technical Foundation', zh: '稳定、可抓取的技术底座' },
+];
+---
+
+<section class="section capability" id="capability">
+  <div class="shell">
+    <div class="capability__head reveal">
+      <div class="capability__title">
+        <p class="eyebrow">CAPABILITY / 技术能力与增长架构</p>
+        <h2>每个页面，<br />都是网络中的一个节点。</h2>
+      </div>
+
+      <div class="capability__aside">
+        <p class="section-lede">
+          关键词决定需求入口，内容集群建立主题权威，内链传递相关性，技术底座保证抓取与渲染。四者必须被放在同一张图上设计。
+        </p>
+        <ul class="capability__principles">
+          {principles.map((item) => (
+            <li>
+              <span class="capability__p-index">{item.index}</span>
+              <span class="capability__p-text">
+                <strong>{item.en}</strong>
+                {item.zh}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <figure class="network reveal">
+      <!-- Desktop network -->
+      <svg
+        class="net net--desktop"
+        viewBox="0 0 840 580"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        role="img"
+        aria-labelledby="net-title net-desc"
+      >
+        <title id="net-title">内容网络与网站架构</title>
+        <desc id="net-desc">
+          搜索需求汇入主题集群，由页面系统承载，再通过内部链接相互关联，并建立在可抓取、可渲染的技术底座上。
+        </desc>
+
+        <g class="fade">
+          <text x="0" y="10" class="lbl">CONTENT NETWORK</text>
+          <text x="840" y="10" class="micro" text-anchor="end">FIG. 02 / SITE GRAPH</text>
+        </g>
+
+        <g class="fade" style="animation-delay:.08s">
+          <text x="0" y="42" class="idx">01</text>
+          <text x="28" y="42" class="cap">SEARCH DEMAND</text>
+          <text x="840" y="42" class="micro" text-anchor="end">QUERY LAYER</text>
+
+          <g class="q-token">
+            <rect x="11" y="56" width="154" height="32" />
+            <circle cx="25" cy="72" r="1.6" class="dot" />
+            <text x="36" y="75.5">INTENT</text>
+          </g>
+          <g class="q-token">
+            <rect x="177" y="56" width="154" height="32" />
+            <circle cx="191" cy="72" r="1.6" class="dot" />
+            <text x="202" y="75.5">ENTITY</text>
+          </g>
+          <g class="q-token">
+            <rect x="343" y="56" width="154" height="32" />
+            <circle cx="357" cy="72" r="1.6" class="dot" />
+            <text x="368" y="75.5">SCENARIO</text>
+          </g>
+          <g class="q-token">
+            <rect x="509" y="56" width="154" height="32" />
+            <circle cx="523" cy="72" r="1.6" class="dot" />
+            <text x="534" y="75.5">COMPARISON</text>
+          </g>
+          <g class="q-token">
+            <rect x="675" y="56" width="154" height="32" />
+            <circle cx="689" cy="72" r="1.6" class="dot" />
+            <text x="700" y="75.5">QUESTION</text>
+          </g>
+        </g>
+
+        <g class="fade" style="animation-delay:.24s">
+          <path d="M88 88C88 132 130 130 150 164" class="link-dash" />
+          <path d="M254 88C254 130 196 132 150 164" class="link-dash" />
+          <path d="M420 88V164" class="link-dash" />
+          <path d="M586 88C586 130 644 132 690 164" class="link-dash" />
+          <path d="M752 88C752 132 710 130 690 164" class="link-dash" />
+
+          <g class="cluster">
+            <circle cx="150" cy="210" r="46" class="ring" />
+            <circle cx="150" cy="210" r="34" class="ring-inner" />
+            <circle cx="150" cy="164" r="2.2" class="dot" />
+            <text x="150" y="208" text-anchor="middle" class="cluster-idx">01</text>
+            <text x="150" y="222" text-anchor="middle" class="cluster-word">CLUSTER</text>
+            <text x="150" y="280" text-anchor="middle" class="cluster-name">SOLUTIONS</text>
+            <text x="150" y="296" text-anchor="middle" class="cluster-zh">方案与场景</text>
+          </g>
+
+          <g class="cluster">
+            <circle cx="420" cy="210" r="46" class="ring" />
+            <circle cx="420" cy="210" r="34" class="ring-inner" />
+            <circle cx="420" cy="164" r="2.2" class="dot" />
+            <text x="420" y="208" text-anchor="middle" class="cluster-idx">02</text>
+            <text x="420" y="222" text-anchor="middle" class="cluster-word">CLUSTER</text>
+            <text x="420" y="280" text-anchor="middle" class="cluster-name">GUIDES</text>
+            <text x="420" y="296" text-anchor="middle" class="cluster-zh">指南与问题</text>
+          </g>
+
+          <g class="cluster">
+            <circle cx="690" cy="210" r="46" class="ring" />
+            <circle cx="690" cy="210" r="34" class="ring-inner" />
+            <circle cx="690" cy="164" r="2.2" class="dot" />
+            <text x="690" y="208" text-anchor="middle" class="cluster-idx">03</text>
+            <text x="690" y="222" text-anchor="middle" class="cluster-word">CLUSTER</text>
+            <text x="690" y="280" text-anchor="middle" class="cluster-name">COMPARISONS</text>
+            <text x="690" y="296" text-anchor="middle" class="cluster-zh">对比与选型</text>
+          </g>
+        </g>
+
+        <g class="fade" style="animation-delay:.38s">
+          <path d="M150 256V302M420 256V302M690 256V302" class="link" />
+          <path d="M86 302H214M356 302H484M626 302H754" class="link-dash" />
+          <path
+            d="M86 302V330M214 302V330M356 302V330M484 302V330M626 302V330M754 302V330"
+            class="link-dash"
+          />
+
+          <g class="page">
+            <rect x="26" y="330" width="120" height="42" />
+            <text x="38" y="349" class="page-zh">方案总览</text>
+            <text x="38" y="362" class="page-en">SERVICE OVERVIEW</text>
+          </g>
+          <g class="page">
+            <rect x="154" y="330" width="120" height="42" />
+            <text x="166" y="349" class="page-zh">场景细分</text>
+            <text x="166" y="362" class="page-en">SCENARIO PAGE</text>
+          </g>
+          <g class="page">
+            <rect x="296" y="330" width="120" height="42" />
+            <text x="308" y="349" class="page-zh">操作指南</text>
+            <text x="308" y="362" class="page-en">HOW-TO GUIDE</text>
+          </g>
+          <g class="page">
+            <rect x="424" y="330" width="120" height="42" />
+            <text x="436" y="349" class="page-zh">问题解答</text>
+            <text x="436" y="362" class="page-en">ANSWER PAGE</text>
+          </g>
+          <g class="page">
+            <rect x="566" y="330" width="120" height="42" />
+            <text x="578" y="349" class="page-zh">对比评测</text>
+            <text x="578" y="362" class="page-en">COMPARISON</text>
+          </g>
+          <g class="page">
+            <rect x="694" y="330" width="120" height="42" />
+            <text x="706" y="349" class="page-zh">选型清单</text>
+            <text x="706" y="362" class="page-en">CHECKLIST</text>
+          </g>
+        </g>
+
+        <g class="fade" style="animation-delay:.5s">
+          <path d="M214 372C262 398 310 398 356 372" class="link-violet" />
+          <path d="M484 372C532 398 580 398 626 372" class="link-violet" />
+          <text x="285" y="410" text-anchor="middle" class="violet-label">INTERNAL LINK</text>
+          <text x="555" y="410" text-anchor="middle" class="violet-label">INTERNAL LINK</text>
+
+          <path d="M150 372V470M420 372V470M690 372V470" class="link-dash" />
+          <circle cx="150" cy="470" r="1.8" class="dot" />
+          <circle cx="420" cy="470" r="1.8" class="dot" />
+          <circle cx="690" cy="470" r="1.8" class="dot" />
+
+          <g class="foundation">
+            <rect x="0" y="470" width="840" height="52" />
+            <line x1="0" y1="470" x2="840" y2="470" class="accent-line" />
+            <text x="18" y="492" class="foundation-title">TECHNICAL FOUNDATION</text>
+            <text x="18" y="507" class="foundation-zh">技术底座</text>
+            <text x="822" y="497" text-anchor="end" class="foundation-note">
+              CRAWLABILITY · RENDERING · CORE WEB VITALS · STRUCTURED DATA
+            </text>
+          </g>
+        </g>
+
+        <g class="fade" style="animation-delay:.6s">
+          <line x1="0" y1="545" x2="840" y2="545" class="hair" />
+          <text x="0" y="566" class="micro">EVERY PAGE IS A NODE.</text>
+          <text x="420" y="566" text-anchor="middle" class="micro">DEMAND → CLUSTER → PAGE → LINK → ENGINE</text>
+          <text x="840" y="566" text-anchor="end" class="micro">EVERY LINK IS A SIGNAL.</text>
+        </g>
+      </svg>
+
+      <!-- Mobile network -->
+      <svg
+        class="net net--mobile"
+        viewBox="0 0 360 360"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        role="img"
+        aria-labelledby="net-title-m net-desc-m"
+      >
+        <title id="net-title-m">内容网络与网站架构</title>
+        <desc id="net-desc-m">
+          搜索需求进入三组主题集群，形成页面图谱，并由技术底座支撑。
+        </desc>
+
+        <g class="fade">
+          <text x="0" y="10" class="lbl">CONTENT NETWORK</text>
+          <text x="360" y="10" class="micro" text-anchor="end">FIG. 02</text>
+        </g>
+
+        <g class="fade" style="animation-delay:.08s">
+          <text x="0" y="32" class="idx">01</text>
+          <text x="26" y="32" class="cap">SEARCH DEMAND</text>
+
+          <g class="q-token">
+            <rect x="0" y="42" width="104" height="26" />
+            <circle cx="10" cy="55" r="1.4" class="dot" />
+            <text x="18" y="58" class="q-text-sm">INTENT</text>
+          </g>
+          <g class="q-token">
+            <rect x="116" y="42" width="104" height="26" />
+            <circle cx="126" cy="55" r="1.4" class="dot" />
+            <text x="134" y="58" class="q-text-sm">ENTITY</text>
+          </g>
+          <g class="q-token">
+            <rect x="232" y="42" width="104" height="26" />
+            <circle cx="242" cy="55" r="1.4" class="dot" />
+            <text x="250" y="58" class="q-text-sm">SCENARIO</text>
+          </g>
+
+          <path d="M52 68V80M168 68V80M284 68V80" class="link-dash" />
+          <path d="M52 80H284" class="link-dash" />
+          <path d="M52 80V91M168 80V91M284 80V91" class="link" />
+
+          <g class="cluster">
+            <circle cx="52" cy="108" r="17" class="ring" />
+            <text x="52" y="111.5" text-anchor="middle" class="cluster-idx-sm">01</text>
+            <text x="52" y="142" text-anchor="middle" class="cluster-name-sm">SOLUTIONS</text>
+            <text x="52" y="153" text-anchor="middle" class="cluster-zh-sm">方案</text>
+          </g>
+          <g class="cluster">
+            <circle cx="168" cy="108" r="17" class="ring" />
+            <text x="168" y="111.5" text-anchor="middle" class="cluster-idx-sm">02</text>
+            <text x="168" y="142" text-anchor="middle" class="cluster-name-sm">GUIDES</text>
+            <text x="168" y="153" text-anchor="middle" class="cluster-zh-sm">指南</text>
+          </g>
+          <g class="cluster">
+            <circle cx="284" cy="108" r="17" class="ring" />
+            <text x="284" y="111.5" text-anchor="middle" class="cluster-idx-sm">03</text>
+            <text x="284" y="142" text-anchor="middle" class="cluster-name-sm">COMPARE</text>
+            <text x="284" y="153" text-anchor="middle" class="cluster-zh-sm">对比</text>
+          </g>
+
+          <text x="0" y="172" class="idx">03</text>
+          <text x="26" y="172" class="cap">PAGE GRAPH</text>
+
+          <path d="M52 125V186M168 125V186M284 125V186" class="link-dash" />
+
+          <g class="page">
+            <rect x="0" y="186" width="100" height="32" />
+            <text x="50" y="206" text-anchor="middle" class="page-zh-sm">方案总览</text>
+          </g>
+          <g class="page">
+            <rect x="118" y="186" width="100" height="32" />
+            <text x="168" y="206" text-anchor="middle" class="page-zh-sm">操作指南</text>
+          </g>
+          <g class="page">
+            <rect x="236" y="186" width="100" height="32" />
+            <text x="286" y="206" text-anchor="middle" class="page-zh-sm">对比评测</text>
+          </g>
+          <g class="page">
+            <rect x="0" y="226" width="100" height="32" />
+            <text x="50" y="246" text-anchor="middle" class="page-zh-sm">场景页</text>
+          </g>
+          <g class="page">
+            <rect x="118" y="226" width="100" height="32" />
+            <text x="168" y="246" text-anchor="middle" class="page-zh-sm">问题解答</text>
+          </g>
+          <g class="page">
+            <rect x="236" y="226" width="100" height="32" />
+            <text x="286" y="246" text-anchor="middle" class="page-zh-sm">选型清单</text>
+          </g>
+
+          <path d="M50 218V226M168 218V226M286 218V226" class="link-violet" />
+          <path d="M50 258H286" class="link-violet" />
+          <text x="168" y="272" text-anchor="middle" class="violet-label">INTERNAL LINK GRAPH</text>
+          <path d="M50 258V282M168 258V282M286 258V282" class="link-dash" />
+
+          <g class="foundation">
+            <rect x="0" y="282" width="360" height="44" />
+            <line x1="0" y1="282" x2="360" y2="282" class="accent-line" />
+            <text x="10" y="301" class="foundation-title">TECHNICAL FOUNDATION</text>
+            <text x="350" y="301" text-anchor="end" class="foundation-zh">技术底座</text>
+            <text x="10" y="315" class="foundation-note">CRAWL · RENDER · SPEED · SCHEMA</text>
+          </g>
+
+          <line x1="0" y1="340" x2="360" y2="340" class="hair" />
+          <text x="0" y="354" class="micro">EVERY PAGE IS A NODE.</text>
+          <text x="360" y="354" text-anchor="end" class="micro">EVERY LINK IS A SIGNAL.</text>
+        </g>
+      </svg>
+
+      <figcaption class="network__caption">
+        <span>图 02 / 内容网络与页面图谱</span>
+        <span>DEMAND → CLUSTER → PAGE → LINK → ENGINE</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .capability {
+    background: var(--c-deep-2);
+    color: var(--c-on-dark);
+  }
+
+  .capability__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .capability__title h2 {
+    margin-top: 22px;
+    font-size: var(--text-h2);
+  }
+
+  .capability__aside {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding-top: 8px;
+  }
+
+  .capability__principles {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--c-line-dark);
+  }
+
+  .capability__principles li {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--c-line-dark);
+  }
+
+  .capability__p-index {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    color: var(--c-accent);
+  }
+
+  .capability__p-text {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    font-size: 0.8125rem;
+    color: var(--c-on-dark-muted);
+  }
+
+  .capability__p-text strong {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-on-dark-soft);
+  }
+
+  .network {
+    position: relative;
+    margin-top: clamp(44px, 6vw, 76px);
+    padding: clamp(14px, 3.4vw, 40px);
+    border: 1px solid var(--c-line-dark);
+    background: rgba(255, 255, 255, 0.012);
+  }
+
+  .network::before,
+  .network::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-color: var(--c-accent);
+    border-style: solid;
+    opacity: 0.55;
+  }
+
+  .network::before {
+    top: -1px;
+    left: -1px;
+    border-width: 1px 0 0 1px;
+  }
+
+  .network::after {
+    bottom: -1px;
+    right: -1px;
+    border-width: 0 1px 1px 0;
+  }
+
+  .net {
+    width: 100%;
+    height: auto;
+  }
+
+  .net--mobile {
+    display: none;
+    max-width: 460px;
+    margin-inline: auto;
+  }
+
+  .network__caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 22px;
+    padding-top: 12px;
+    border-top: 1px solid var(--c-line-dark);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--c-on-dark-muted);
+  }
+
+  .network__caption span:last-child {
+    text-align: right;
+  }
+
+  /* SVG typography */
+  .net text {
+    font-family: var(--font-mono);
+  }
+
+  .lbl {
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+    fill: rgba(237, 241, 247, 0.72);
+  }
+
+  .micro {
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    fill: rgba(134, 147, 171, 0.85);
+  }
+
+  .idx {
+    font-size: 8.5px;
+    letter-spacing: 0.1em;
+    fill: var(--c-accent);
+  }
+
+  .cap {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    fill: rgba(237, 241, 247, 0.88);
+  }
+
+  .q-token rect {
+    fill: rgba(255, 255, 255, 0.022);
+    stroke: rgba(255, 255, 255, 0.15);
+    stroke-width: 1;
+  }
+
+  .q-token text {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    fill: var(--c-on-dark-soft);
+  }
+
+  .q-text-sm {
+    font-size: 8px !important;
+    letter-spacing: 0.06em !important;
+  }
+
+  .dot {
+    fill: var(--c-accent);
+  }
+
+  .link,
+  .link-dash {
+    stroke: rgba(255, 255, 255, 0.17);
+    stroke-width: 1;
+  }
+
+  .link-dash {
+    stroke-dasharray: 2 5;
+  }
+
+  .link-violet {
+    stroke: rgba(139, 156, 255, 0.55);
+    stroke-width: 1;
+    stroke-dasharray: 3 4;
+  }
+
+  .violet-label {
+    font-size: 7px;
+    letter-spacing: 0.16em;
+    fill: rgba(139, 156, 255, 0.9);
+  }
+
+  .cluster .ring {
+    fill: rgba(255, 255, 255, 0.015);
+    stroke: rgba(255, 255, 255, 0.2);
+    stroke-width: 1;
+  }
+
+  .cluster .ring-inner {
+    stroke: rgba(255, 255, 255, 0.08);
+    stroke-width: 1;
+    stroke-dasharray: 2 5;
+  }
+
+  .cluster-idx {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    fill: var(--c-accent);
+  }
+
+  .cluster-word {
+    font-size: 6.5px;
+    letter-spacing: 0.16em;
+    fill: rgba(134, 147, 171, 0.9);
+  }
+
+  .cluster-name {
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    fill: var(--c-on-dark-soft);
+  }
+
+  .cluster-zh {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    fill: rgba(134, 147, 171, 0.9);
+    font-family: var(--font-sans) !important;
+  }
+
+  .cluster-idx-sm {
+    font-size: 8px;
+    letter-spacing: 0.05em;
+    fill: var(--c-accent);
+  }
+
+  .cluster-name-sm {
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    fill: var(--c-on-dark-soft);
+  }
+
+  .cluster-zh-sm {
+    font-size: 8px;
+    fill: rgba(134, 147, 171, 0.9);
+    font-family: var(--font-sans) !important;
+  }
+
+  .page rect {
+    fill: rgba(255, 255, 255, 0.022);
+    stroke: rgba(255, 255, 255, 0.13);
+    stroke-width: 1;
+    transition: fill 0.3s var(--ease), stroke 0.3s var(--ease);
+  }
+
+  .page:hover rect {
+    fill: rgba(85, 214, 210, 0.05);
+    stroke: rgba(85, 214, 210, 0.4);
+  }
+
+  .page-zh {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    fill: rgba(237, 241, 247, 0.88);
+    font-family: var(--font-sans) !important;
+  }
+
+  .page-en {
+    font-size: 6.5px;
+    letter-spacing: 0.1em;
+    fill: rgba(134, 147, 171, 0.85);
+  }
+
+  .page-zh-sm {
+    font-size: 9px;
+    letter-spacing: 0.04em;
+    fill: rgba(237, 241, 247, 0.88);
+    font-family: var(--font-sans) !important;
+  }
+
+  .foundation rect {
+    fill: rgba(255, 255, 255, 0.025);
+    stroke: rgba(255, 255, 255, 0.13);
+    stroke-width: 1;
+  }
+
+  .accent-line {
+    stroke: rgba(85, 214, 210, 0.6);
+    stroke-width: 1;
+  }
+
+  .foundation-title {
+    font-size: 8px;
+    letter-spacing: 0.14em;
+    fill: rgba(237, 241, 247, 0.82);
+  }
+
+  .foundation-zh {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    fill: rgba(134, 147, 171, 0.92);
+    font-family: var(--font-sans) !important;
+  }
+
+  .foundation-note {
+    font-size: 7px;
+    letter-spacing: 0.1em;
+    fill: rgba(134, 147, 171, 0.9);
+  }
+
+  .hair {
+    stroke: rgba(255, 255, 255, 0.08);
+    stroke-width: 1;
+  }
+
+  .fade {
+    opacity: 0;
+    animation: net-fade 0.8s var(--ease-out) forwards;
+  }
+
+  @keyframes net-fade {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 1080px) {
+    .capability__head {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+
+    .capability__aside {
+      max-width: 640px;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .net--desktop {
+      display: none;
+    }
+
+    .net--mobile {
+      display: block;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .capability__title h2 {
+      font-size: 1.7rem;
+    }
+
+    .network__caption {
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.5625rem;
+    }
+
+    .network__caption span:last-child {
+      text-align: left;
+    }
+  }
+</style>

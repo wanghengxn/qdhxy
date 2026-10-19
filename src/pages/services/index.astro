@@ -1,0 +1,765 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import PageCTA from '../../components/PageCTA.astro';
+import FaqList from '../../components/FaqList.astro';
+import ArrowUpRight from '../../components/ArrowUpRight.astro';
+import { site } from '../../config/site';
+
+const description =
+  '程序化 SEO、GEO 与独立站建设如何协同：三项服务分别解决覆盖、可信与承载问题，可以根据业务阶段单独或组合使用。';
+
+const capabilityCards = [
+  {
+    index: '01',
+    en: 'Programmatic SEO',
+    zh: '程序化 SEO',
+    role: '覆盖',
+    line: '把真实存在的长尾需求，转化为可维护的页面系统。',
+    href: '/services/programmatic-seo/',
+  },
+  {
+    index: '02',
+    en: 'GEO',
+    zh: '生成式引擎优化',
+    role: '可信',
+    line: '让品牌与内容更容易被生成式引擎理解、检索与引用。',
+    href: '/services/geo/',
+  },
+  {
+    index: '03',
+    en: 'Website Development',
+    zh: '独立站建设',
+    role: '承载',
+    line: '用可抓取、可扩展的网站，承载内容策略与用户体验。',
+    href: '/services/website-development/',
+  },
+];
+
+const scenarios = [
+  {
+    label: '已有网站，流量长期停滞',
+    body: '通常先做技术审计与搜索需求诊断：确认抓取、索引与页面结构是否存在阻塞，再决定是扩展内容，还是重做信息架构。',
+    path: ['诊断', 'Programmatic SEO', '内容与内链迭代'],
+  },
+  {
+    label: '准备从 0 到 1 建立新站',
+    body: '先明确业务模型与搜索需求，再设计网站架构与内容系统。页面模板、技术底座与内容生产应该在同一套规划中完成。',
+    path: ['需求研究', '独立站建设', 'Programmatic SEO'],
+  },
+  {
+    label: '品牌在 AI 回答中缺位或被误述',
+    body: '先核对品牌实体与公开信息的一致性，再改善内容的可引用结构，并建立固定的观察问题集，持续验证变化。',
+    path: ['实体核对', 'GEO', '持续监测'],
+  },
+];
+
+const comparison = [
+  {
+    name: '程序化 SEO',
+    href: '/services/programmatic-seo/',
+    problem: '长尾需求无法被现有内容覆盖，或页面体系缺少可复用的结构。',
+    input: '关键词与搜索意图、业务数据、页面模板、现有站点结构。',
+    output: '页面模型、模板系统、内链与索引策略、质量检查机制。',
+    stage: '内容规模化阶段；已有产品或数据维度可以结构化时。',
+  },
+  {
+    name: 'GEO / 生成式引擎优化',
+    href: '/services/geo/',
+    problem: '品牌在生成式回答中缺少出现，或信息被错误描述。',
+    input: '品牌与实体资料、主题内容、竞品观察、现有引用情况。',
+    output: '实体一致性规范、可引用内容结构、监测问题集与复盘机制。',
+    stage: '已有一定内容基础；希望在 AI 搜索中建立稳定认知时。',
+  },
+  {
+    name: '独立站建设',
+    href: '/services/website-development/',
+    problem: '网站不可抓取、性能不足、内容无法扩展，或设计与工程脱节。',
+    input: '业务目标、信息架构、内容类型、品牌与设计资产。',
+    output: '页面设计与组件系统、前端实现、技术 SEO 基础、内容模型。',
+    stage: '新站建设、旧站重构，或现有技术无法支撑内容计划时。',
+  },
+];
+
+const process = [
+  {
+    index: '01',
+    title: '诊断',
+    body: '理解业务、网站现状与竞争环境，确认问题是否真实存在、是否值得解决。',
+  },
+  {
+    index: '02',
+    title: '确定范围',
+    body: '根据目标与约束，选择单独合作或组合服务，并明确阶段交付与验收方式。',
+  },
+  {
+    index: '03',
+    title: '实施与协作',
+    body: '设计与工程并行推进，内容与页面同步交付，减少上线后的返工。',
+  },
+  {
+    index: '04',
+    title: '监测与迭代',
+    body: '以索引、排名、引用与转化数据为依据，持续调整结构与内容。',
+  },
+];
+
+const faqs = [
+  {
+    q: '三项服务必须一起做吗？',
+    a: '不需要。每项服务都可以独立合作。不过在多数项目里，内容结构与网站架构会相互影响：如果先做规模化内容、再重构技术底座，返工成本通常更高。我们会先判断当前最关键的阻塞点，再建议切入顺序。',
+  },
+  {
+    q: '如何判断应该先做哪一项？',
+    a: '先看问题出在哪一层。如果页面无法被稳定抓取或性能明显不足，先处理网站；如果已有内容但没有覆盖长尾需求，先评估程序化 SEO 的前提；如果内容基础良好但 AI 回答中缺少品牌，先做实体与引用结构。诊断阶段会给出依据。',
+  },
+  {
+    q: '是否可以只做诊断，不立即执行？',
+    a: '可以。诊断本身是一个独立交付，包含现状分析、问题优先级与建议路径。你可以据此自行执行，也可以在后续选择合作范围。',
+  },
+  {
+    q: '你们会承诺排名或 AI 引用吗？',
+    a: '不会。搜索排名与生成式引用都受平台机制、竞争与外部因素影响，无法被任何机构保证。我们对判断方法、实施质量与可验证的交付负责，但不会用无法兑现的承诺换取合作。',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '服务',
+  itemListElement: capabilityCards.map((item, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: item.zh,
+    url: new URL(item.href, site.siteUrl).toString(),
+  })),
+};
+---
+
+<BaseLayout title="服务" description={description} jsonLd={jsonLd}>
+  <PageHero
+    eyebrow="SERVICES / 服务"
+    title="服务"
+    lede="程序化 SEO、生成式引擎优化与独立站建设，不是三个孤立的产品，而是同一套搜索增长系统的三个层面：覆盖需求、建立可信度、提供技术承载。"
+    crumbs={[
+      { label: '首页', href: '/' },
+      { label: '服务' },
+    ]}
+  >
+    <Fragment slot="title">
+      三条能力线，<br />同一个增长目标。
+    </Fragment>
+
+    <Fragment slot="aside">
+      <ol class="hero-index">
+        {capabilityCards.map((item) => (
+          <li>
+            <a href={item.href}>
+              <span class="hero-index__num">/ {item.index}</span>
+              <span class="hero-index__name">{item.zh}</span>
+              <span class="hero-index__role">{item.role}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </Fragment>
+  </PageHero>
+
+  <section class="section relationship">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">SYSTEM / 关系</p>
+        <h2>增长不是单点动作，<br />而是一条完整的链路。</h2>
+        <p class="section-lede">
+          需求决定内容，内容依赖结构，结构需要工程承载。三者的衔接方式，决定了投入能否形成积累。
+        </p>
+      </div>
+
+      <div class="system-map reveal">
+        {capabilityCards.map((item) => (
+          <a class="system-map__card" href={item.href}>
+            <div class="system-map__top">
+              <span class="system-map__index">/ {item.index}</span>
+              <span class="system-map__role">{item.role}</span>
+            </div>
+            <p class="system-map__en">{item.en}</p>
+            <h3>{item.zh}</h3>
+            <p class="system-map__line">{item.line}</p>
+            <span class="system-map__link">
+              查看服务
+              <ArrowUpRight />
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <div class="relationship__note reveal">
+        <p class="relationship__note-label">SHARED FOUNDATION</p>
+        <p>
+          三项服务共享同一套基础：搜索需求研究、信息架构、技术 SEO 与数据监测。这也是为什么，
+          我们不会把「写文章」「建网站」「做 AI 优化」当成互不相干的采购项。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section scenarios">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">STARTING POINT / 如何选择</p>
+        <h2>从你当前的问题出发。</h2>
+        <p class="section-lede">
+          不同阶段需要解决的核心问题不同。以下是最常见的三种起点，以及对应的建议路径。
+        </p>
+      </div>
+
+      <div class="scenarios__list">
+        {scenarios.map((item, i) => (
+          <article class="scenario reveal">
+            <div class="scenario__index" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </div>
+            <div class="scenario__body">
+              <h3>{item.label}</h3>
+              <p>{item.body}</p>
+            </div>
+            <ul class="scenario__path" aria-label="建议路径">
+              {item.path.map((step, j) => (
+                <li>
+                  <span class="scenario__step">{step}</span>
+                  {j < item.path.length - 1 && (
+                    <span class="scenario__arrow" aria-hidden="true">→</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section comparison">
+    <div class="shell">
+      <div class="comparison__head reveal">
+        <div>
+          <p class="eyebrow">COMPARISON / 服务对照</p>
+          <h2>同一套语言，<br />不同的切入点。</h2>
+        </div>
+        <p class="section-lede comparison__lede">
+          下面不是报价单，而是帮助判断合作范围的对照。具体的交付内容与周期，会在诊断后根据项目规模确定。
+        </p>
+      </div>
+
+      <p class="table-scroll-hint">表格可左右滑动查看。</p>
+      <div class="comparison__table-wrap reveal">
+        <table class="comparison__table">
+          <thead>
+            <tr>
+              <th scope="col">服务</th>
+              <th scope="col">解决的核心问题</th>
+              <th scope="col">主要输入</th>
+              <th scope="col">典型交付</th>
+              <th scope="col">适用阶段</th>
+            </tr>
+          </thead>
+          <tbody>
+            {comparison.map((row) => (
+              <tr>
+                <th scope="row">
+                  <a href={row.href}>{row.name}</a>
+                </th>
+                <td>{row.problem}</td>
+                <td>{row.input}</td>
+                <td>{row.output}</td>
+                <td>{row.stage}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section process">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">ENGAGEMENT / 合作方式</p>
+        <h2>先判断，再动手。</h2>
+      </div>
+
+      <div class="process__grid">
+        {process.map((step) => (
+          <article class="process__step reveal">
+            <span class="process__index">{step.index}</span>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section faq-section">
+    <div class="shell faq-section__inner">
+      <div class="faq-section__aside reveal">
+        <p class="eyebrow">FAQ / 常见问题</p>
+        <h2>关于合作范围。</h2>
+        <p class="faq-section__note">
+          其他问题，可以直接在
+          <a href="/contact/">联系页面</a>
+          说明你的情况。
+        </p>
+      </div>
+      <div class="reveal">
+        <FaqList items={faqs} />
+      </div>
+    </div>
+  </section>
+
+  <PageCTA
+    title="不确定从哪里开始？"
+    body="描述你的网站现状、目标与时间安排。我们会先判断最关键的阻塞点，再给出合作建议。"
+    secondaryLabel="查看成功案例"
+    secondaryHref="/work/"
+  />
+</BaseLayout>
+
+<style>
+  .hero-index {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--c-line-dark);
+  }
+
+  .hero-index li {
+    border-bottom: 1px solid var(--c-line-dark);
+  }
+
+  .hero-index a {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 12px 0;
+    transition: color 0.2s var(--ease);
+  }
+
+  .hero-index a:hover {
+    color: var(--c-accent);
+  }
+
+  .hero-index__num {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    color: var(--c-on-dark-muted);
+  }
+
+  .hero-index__name {
+    font-size: 0.875rem;
+    color: var(--c-on-dark-soft);
+  }
+
+  .hero-index__role {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.14em;
+    color: var(--c-accent);
+  }
+
+  .relationship {
+    background: var(--c-light);
+  }
+
+  .system-map {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: clamp(36px, 5vw, 64px);
+    background: var(--c-line);
+    border: 1px solid var(--c-line);
+  }
+
+  .system-map__card {
+    display: flex;
+    flex-direction: column;
+    min-height: 320px;
+    padding: clamp(24px, 3vw, 36px);
+    background: var(--c-white);
+    transition: background-color 0.25s var(--ease);
+  }
+
+  .system-map__card:hover {
+    background: #fbfdfe;
+  }
+
+  .system-map__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .system-map__index {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    color: var(--c-muted);
+  }
+
+  .system-map__role {
+    padding: 3px 9px;
+    border: 1px solid var(--c-line-strong);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.1em;
+    color: var(--c-accent-deep);
+  }
+
+  .system-map__en {
+    margin-top: 42px;
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+
+  .system-map__card h3 {
+    margin-top: 10px;
+    font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+    font-weight: 500;
+  }
+
+  .system-map__line {
+    margin-top: 14px;
+    font-size: 0.875rem;
+    line-height: 1.85;
+    color: var(--c-muted);
+  }
+
+  .system-map__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: auto;
+    padding-top: 28px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--c-ink);
+  }
+
+  .system-map__card:hover .system-map__link {
+    color: var(--c-accent-deep);
+  }
+
+  .relationship__note {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 24px clamp(24px, 5vw, 64px);
+    margin-top: 24px;
+    padding-top: 22px;
+    border-top: 1px solid var(--c-line-strong);
+  }
+
+  .relationship__note-label {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.14em;
+    color: var(--c-muted);
+  }
+
+  .relationship__note p:last-child {
+    max-width: 62em;
+    font-size: 0.875rem;
+    line-height: 1.9;
+    color: var(--c-ink-soft);
+  }
+
+  .scenarios {
+    background: var(--c-white);
+  }
+
+  .scenarios__list {
+    margin-top: clamp(32px, 4.5vw, 56px);
+    border-top: 1px solid var(--c-line-strong);
+  }
+
+  .scenario {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 24px clamp(24px, 5vw, 64px);
+    align-items: start;
+    padding-block: clamp(26px, 3.5vw, 40px);
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .scenario__index {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--c-accent-deep);
+  }
+
+  .scenario h3 {
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.2rem);
+    font-weight: 500;
+    line-height: 1.6;
+  }
+
+  .scenario__body p {
+    margin-top: 10px;
+    font-size: 0.875rem;
+    line-height: 1.85;
+    color: var(--c-muted);
+  }
+
+  .scenario__path {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding-top: 4px;
+  }
+
+  .scenario__path li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .scenario__step {
+    display: inline-block;
+    padding: 5px 10px;
+    border: 1px solid var(--c-line);
+    background: var(--c-light);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.06em;
+    color: var(--c-ink-soft);
+  }
+
+  .scenario__arrow {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    color: var(--c-muted);
+  }
+
+  .comparison {
+    background: var(--c-light);
+  }
+
+  .comparison__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    gap: clamp(24px, 5vw, 80px);
+    align-items: end;
+  }
+
+  .comparison__head h2 {
+    margin-top: 22px;
+    font-size: var(--text-h2);
+  }
+
+  .comparison__lede {
+    padding-bottom: 6px;
+    font-size: var(--text-base);
+  }
+
+  .comparison__table-wrap {
+    margin-top: clamp(32px, 4.5vw, 56px);
+    overflow-x: auto;
+    border-top: 1px solid var(--c-ink-soft);
+  }
+
+  .comparison__table {
+    width: 100%;
+    min-width: 960px;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+    line-height: 1.75;
+  }
+
+  .comparison__table th,
+  .comparison__table td {
+    padding: 18px 18px 18px 0;
+    border-bottom: 1px solid var(--c-line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .comparison__table thead th {
+    padding-block: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--c-muted);
+    white-space: nowrap;
+  }
+
+  .comparison__table tbody th {
+    width: 150px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .comparison__table tbody th a {
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+  }
+
+  .comparison__table tbody th a:hover {
+    color: var(--c-accent-deep);
+    border-color: var(--c-accent-deep);
+  }
+
+  .comparison__table td {
+    color: var(--c-muted);
+  }
+
+  .process {
+    background: var(--c-white);
+  }
+
+  .process__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(20px, 3vw, 40px);
+    margin-top: clamp(36px, 5vw, 60px);
+  }
+
+  .process__step {
+    padding-top: 18px;
+    border-top: 1px solid var(--c-line-strong);
+  }
+
+  .process__index {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    color: var(--c-accent-deep);
+  }
+
+  .process__step h3 {
+    margin-top: 16px;
+    font-size: 1.0625rem;
+    font-weight: 500;
+  }
+
+  .process__step p {
+    margin-top: 10px;
+    font-size: 0.8125rem;
+    line-height: 1.85;
+    color: var(--c-muted);
+  }
+
+  .faq-section {
+    background: var(--c-light);
+  }
+
+  .faq-section__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: clamp(32px, 6vw, 100px);
+    align-items: start;
+  }
+
+  .faq-section__aside {
+    position: sticky;
+    top: calc(var(--header-h) + 40px);
+  }
+
+  .faq-section__aside h2 {
+    margin-top: 22px;
+    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.1rem);
+  }
+
+  .faq-section__note {
+    margin-top: 20px;
+    font-size: 0.875rem;
+    line-height: 1.8;
+    color: var(--c-muted);
+  }
+
+  .faq-section__note a {
+    color: var(--c-ink);
+    border-bottom: 1px solid var(--c-line-strong);
+    transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+  }
+
+  .faq-section__note a:hover {
+    color: var(--c-accent-deep);
+    border-color: var(--c-accent-deep);
+  }
+
+  @media (max-width: 1000px) {
+    .process__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 900px) {
+    .system-map {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .system-map__card {
+      min-height: 0;
+    }
+
+    .system-map__en {
+      margin-top: 24px;
+    }
+
+    .relationship__note {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .scenario {
+      grid-template-columns: 52px minmax(0, 1fr);
+    }
+
+    .scenario__path {
+      grid-column: 2;
+    }
+
+    .comparison__head {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .faq-section__inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+
+    .faq-section__aside {
+      position: static;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .scenario {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .scenario__path {
+      grid-column: 1;
+    }
+
+    .process__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+
+    .process__step {
+      padding-block: 20px;
+    }
+  }
+</style>

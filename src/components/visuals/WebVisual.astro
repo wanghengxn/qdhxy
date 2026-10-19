@@ -1,0 +1,198 @@
+<svg
+  class="viz viz--web"
+  viewBox="0 0 440 300"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-label="独立站建设示意图：浏览器内的高性能页面结构与性能预算"
+>
+  <g class="frame">
+    <rect x="0.5" y="0.5" width="439" height="299" class="browser" />
+    <line x1="0" y1="38" x2="440" y2="38" class="hair" />
+    <circle cx="17" cy="19" r="2.2" class="dot dim" />
+    <circle cx="27" cy="19" r="2.2" class="dot dim" />
+    <circle cx="37" cy="19" r="2.2" class="dot dim" />
+    <rect x="56" y="10" width="260" height="18" rx="2" class="url" />
+    <text x="66" y="23" class="url-text">your-domain.com</text>
+    <text x="426" y="23" class="chrome-note" text-anchor="end">ASTRO / STATIC</text>
+
+    <rect x="24" y="54" width="10" height="10" class="mini-mark" />
+    <rect x="300" y="58" width="16" height="3" class="nav-bar" />
+    <rect x="324" y="58" width="16" height="3" class="nav-bar" />
+    <rect x="348" y="58" width="16" height="3" class="nav-bar" />
+    <rect x="374" y="52" width="42" height="15" class="mini-cta" />
+    <line x1="24" y1="76" x2="416" y2="76" class="hair" />
+
+    <rect x="24" y="96" width="220" height="12" rx="1" class="headline" />
+    <rect x="24" y="116" width="158" height="12" rx="1" class="headline" />
+    <rect x="24" y="142" width="238" height="4" rx="2" class="body-line" />
+    <rect x="24" y="152" width="204" height="4" rx="2" class="body-line" />
+
+    <g class="schema">
+      <rect x="292" y="90" width="124" height="82" />
+      <text x="304" y="106" class="schema-label">STRUCTURED DATA</text>
+      <rect x="304" y="116" width="60" height="3" class="code-line" />
+      <rect x="304" y="126" width="88" height="3" class="code-line" />
+      <rect x="304" y="136" width="72" height="3" class="code-line" />
+      <rect x="304" y="146" width="46" height="3" class="code-line accent" />
+      <text x="304" y="164" class="schema-note">JSON-LD</text>
+    </g>
+
+    <line x1="24" y1="190" x2="416" y2="190" class="hair" />
+
+    <g class="cards">
+      <rect x="24" y="204" width="118" height="48" class="card-frame" />
+      <rect x="36" y="216" width="52" height="4" class="body-line dark" />
+      <rect x="36" y="226" width="82" height="3" class="body-line" />
+      <rect x="36" y="234" width="64" height="3" class="body-line" />
+
+      <rect x="154" y="204" width="118" height="48" class="card-frame" />
+      <rect x="166" y="216" width="52" height="4" class="body-line dark" />
+      <rect x="166" y="226" width="82" height="3" class="body-line" />
+      <rect x="166" y="234" width="64" height="3" class="body-line" />
+
+      <rect x="284" y="204" width="132" height="48" class="card-frame card-accent" />
+      <rect x="296" y="216" width="52" height="4" class="body-line dark" />
+      <rect x="296" y="226" width="96" height="3" class="body-line" />
+      <rect x="296" y="234" width="70" height="3" class="body-line" />
+    </g>
+
+    <line x1="24" y1="266" x2="416" y2="266" class="hair" />
+    <text x="24" y="284" class="chrome-note">PERFORMANCE BUDGET</text>
+    <g class="budget">
+      <text x="242" y="284" class="budget-label">LCP</text>
+      <rect x="266" y="279" width="34" height="4" class="budget-track" />
+      <rect x="266" y="279" width="24" height="4" class="budget-fill" />
+      <text x="310" y="284" class="budget-label">CLS</text>
+      <rect x="334" y="279" width="34" height="4" class="budget-track" />
+      <rect x="334" y="279" width="28" height="4" class="budget-fill" />
+      <text x="378" y="284" class="budget-label">INP</text>
+      <rect x="402" y="279" width="14" height="4" class="budget-track" />
+    </g>
+  </g>
+</svg>
+
+<style>
+  .viz {
+    width: 100%;
+    height: auto;
+  }
+
+  text {
+    font-family: var(--font-mono);
+  }
+
+  .browser {
+    fill: var(--c-white);
+    stroke: var(--c-line-strong);
+    stroke-width: 1;
+  }
+
+  .hair {
+    stroke: var(--c-line);
+    stroke-width: 1;
+  }
+
+  .dot {
+    fill: var(--c-line-strong);
+  }
+
+  .dot.dim {
+    opacity: 0.8;
+  }
+
+  .url {
+    fill: var(--c-light);
+    stroke: var(--c-line);
+    stroke-width: 1;
+  }
+
+  .url-text {
+    font-size: 7.5px;
+    letter-spacing: 0.04em;
+    fill: var(--c-muted);
+  }
+
+  .chrome-note {
+    font-size: 7.5px;
+    letter-spacing: 0.12em;
+    fill: var(--c-muted);
+  }
+
+  .mini-mark {
+    fill: var(--c-ink);
+  }
+
+  .nav-bar {
+    fill: rgba(23, 32, 51, 0.3);
+  }
+
+  .mini-cta {
+    fill: rgba(85, 214, 210, 0.18);
+    stroke: rgba(31, 168, 164, 0.5);
+    stroke-width: 1;
+  }
+
+  .headline {
+    fill: rgba(23, 32, 51, 0.82);
+  }
+
+  .body-line {
+    fill: rgba(23, 32, 51, 0.16);
+  }
+
+  .body-line.dark {
+    fill: rgba(23, 32, 51, 0.45);
+  }
+
+  .schema rect {
+    fill: var(--c-light);
+    stroke: var(--c-line);
+    stroke-width: 1;
+  }
+
+  .schema-label {
+    font-size: 7px;
+    letter-spacing: 0.12em;
+    fill: var(--c-muted);
+  }
+
+  .schema-note {
+    font-size: 7px;
+    letter-spacing: 0.1em;
+    fill: var(--c-muted);
+  }
+
+  .code-line {
+    fill: rgba(23, 32, 51, 0.18);
+  }
+
+  .code-line.accent {
+    fill: rgba(31, 168, 164, 0.65);
+  }
+
+  .card-frame {
+    fill: var(--c-white);
+    stroke: var(--c-line);
+    stroke-width: 1;
+  }
+
+  .card-accent {
+    fill: rgba(85, 214, 210, 0.06);
+    stroke: rgba(31, 168, 164, 0.4);
+  }
+
+  .budget-label {
+    font-size: 7px;
+    letter-spacing: 0.1em;
+    fill: var(--c-muted);
+  }
+
+  .budget-track {
+    fill: var(--c-line);
+  }
+
+  .budget-fill {
+    fill: var(--c-accent-deep);
+  }
+</style>

@@ -1,0 +1,136 @@
+---
+const cols = 7;
+const rows = 4;
+---
+
+<svg
+  class="viz viz--program"
+  viewBox="0 0 440 280"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-label="程序化 SEO 示意图：多个维度组合生成结构化页面矩阵"
+>
+  <g class="cap-row">
+    <text x="0" y="10">TEMPLATE × DATA</text>
+    <text x="440" y="10" text-anchor="end">OUTPUT / PAGE SET</text>
+  </g>
+
+  <g class="facet">
+    <rect x="0" y="26" width="136" height="30" />
+    <rect x="12" y="39" width="4" height="4" class="tick" />
+    <text x="24" y="45">FACET / LOCATION</text>
+  </g>
+  <g class="facet">
+    <rect x="152" y="26" width="136" height="30" />
+    <rect x="164" y="39" width="4" height="4" class="tick" />
+    <text x="176" y="45">FACET / SERVICE</text>
+  </g>
+  <g class="facet">
+    <rect x="304" y="26" width="136" height="30" />
+    <rect x="316" y="39" width="4" height="4" class="tick" />
+    <text x="328" y="45">FACET / INTENT</text>
+  </g>
+
+  <path d="M68 56V68M220 56V68M372 56V68" class="hair" />
+  <path d="M68 68H372" class="hair" />
+  <path d="M220 68V80" class="hair" />
+
+  <g class="matrix">
+    {Array.from({ length: rows }).map((_, r) =>
+      Array.from({ length: cols }).map((_, c) => (
+        <rect
+          x={60 + c * 47}
+          y={82 + r * 33}
+          width="38"
+          height="24"
+          class:list={[
+            'cell',
+            r === 2 && c === 2 && 'cell--accent',
+            r === 1 && c === 5 && 'cell--signal',
+            r === 3 && c === 1 && 'cell--violet',
+          ]}
+        />
+      ))
+    )}
+  </g>
+
+  <rect x="150" y="111" width="187" height="65" class="crop" />
+  <text x="342" y="96" class="micro-note" text-anchor="end">QUALITY THRESHOLD</text>
+
+  <line x1="60" y1="224" x2="380" y2="224" class="hair" />
+  <text x="60" y="240" class="micro-note">QUALITY GATE</text>
+  <text x="380" y="240" class="micro-note" text-anchor="end">INTENT · UNIQUENESS · LINKS</text>
+</svg>
+
+<style>
+  .viz {
+    width: 100%;
+    height: auto;
+  }
+
+  text {
+    font-family: var(--font-mono);
+  }
+
+  .cap-row text {
+    font-size: 8px;
+    letter-spacing: 0.14em;
+    fill: var(--c-muted);
+  }
+
+  .facet rect:first-child {
+    fill: var(--c-white);
+    stroke: var(--c-line);
+    stroke-width: 1;
+  }
+
+  .facet .tick {
+    fill: var(--c-accent-deep);
+  }
+
+  .facet text {
+    font-size: 8px;
+    letter-spacing: 0.08em;
+    fill: var(--c-ink-soft);
+  }
+
+  .hair {
+    stroke: var(--c-line-strong);
+    stroke-width: 1;
+  }
+
+  .cell {
+    fill: var(--c-white);
+    stroke: #d8e0ec;
+    stroke-width: 1;
+    transition: fill 0.3s var(--ease);
+  }
+
+  .cell--accent {
+    fill: rgba(85, 214, 210, 0.32);
+    stroke: var(--c-accent-deep);
+  }
+
+  .cell--signal {
+    fill: var(--c-white);
+    stroke: var(--c-accent-deep);
+  }
+
+  .cell--violet {
+    fill: var(--c-violet-soft);
+    stroke: var(--c-violet);
+  }
+
+  .crop {
+    stroke: var(--c-accent-deep);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+  }
+
+  .micro-note {
+    font-size: 7.5px;
+    letter-spacing: 0.1em;
+    fill: var(--c-muted);
+  }
+</style>

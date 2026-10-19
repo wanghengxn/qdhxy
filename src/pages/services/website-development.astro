@@ -1,0 +1,1170 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import PageMeta from '../../components/PageMeta.astro';
+import PageCTA from '../../components/PageCTA.astro';
+import FaqList from '../../components/FaqList.astro';
+import ArrowUpRight from '../../components/ArrowUpRight.astro';
+import WebVisual from '../../components/visuals/WebVisual.astro';
+import { site } from '../../config/site';
+
+const description =
+  '独立站建设服务：以搜索增长为目标，完成信息架构、UI/UX、响应式前端、内容系统与技术 SEO，构建可抓取、高性能、可持续扩展的企业网站。';
+
+const pageUrl = new URL('/services/website-development/', site.siteUrl).toString();
+
+const heroMeta = [
+  { label: '适用对象', value: '新建品牌站、内容站与需要重构的旧站' },
+  { label: '核心输入', value: '业务目标、内容类型、品牌资产与现有技术' },
+  { label: '主要交付', value: '设计系统、前端实现、内容模型、技术 SEO' },
+  { label: '关联服务', value: '程序化 SEO / GEO', href: '/services/' },
+];
+
+const pillars = [
+  {
+    index: '01',
+    label: 'DESIGN',
+    title: '设计承担解释，而不是装饰',
+    body: '通过信息层级、版式与交互，让访客快速理解业务、建立信任并找到下一步。视觉系统与页面模板服务内容，而不是相反。',
+  },
+  {
+    index: '02',
+    label: 'ENGINEERING',
+    title: '工程保证可维护与可扩展',
+    body: '组件化实现、语义化结构、性能预算与可访问性标准，让网站在内容增长后仍然稳定，而不是每加一个页面就重新拼装。',
+  },
+  {
+    index: '03',
+    label: 'SEARCH',
+    title: '搜索增长从结构开始',
+    body: 'URL、导航、内链、结构化数据、索引策略与渲染方式在架构阶段确定，避免上线后再用补丁处理本应提前解决的问题。',
+  },
+];
+
+const projectTypes = [
+  {
+    title: '企业官网与品牌站',
+    body: '面向 B2B 或专业服务，需要清晰的业务表达、可信度建设与稳定的获客入口。',
+  },
+  {
+    title: '内容与媒体站',
+    body: '以文章、指南与专题为核心，需要良好的阅读体验、内容模型与长期可扩展的信息架构。',
+  },
+  {
+    title: '程序化页面系统',
+    body: '承载结构化数据与规模化页面，需要模板、数据、内链与索引治理在同一套系统中完成。',
+  },
+  {
+    title: '旧站重构与迁移',
+    body: '现有设计或技术无法支撑增长，需要在不损失已有资产的前提下重新组织网站。',
+  },
+];
+
+const layers = [
+  {
+    label: 'L1',
+    title: '信息架构',
+    items: '页面类型 · 层级 · URL · 导航 · 内链规则',
+  },
+  {
+    label: 'L2',
+    title: '内容模型',
+    items: '字段 · 集合 · 关系 · 复用规则 · 发布流程',
+  },
+  {
+    label: 'L3',
+    title: '设计与组件',
+    items: '设计令牌 · 组件 · 状态 · 响应式 · 可访问性',
+  },
+  {
+    label: 'L4',
+    title: '工程与渲染',
+    items: '静态生成 · 服务端渲染 · 图片管线 · 性能预算',
+  },
+  {
+    label: 'L5',
+    title: '发布与监测',
+    items: '构建部署 · 索引提交 · 分析 · 错误监测 · 迭代',
+  },
+];
+
+const budgets = [
+  { metric: 'LCP', target: '≤ 2.5 s', note: '主要内容渲染完成时间' },
+  { metric: 'INP', target: '≤ 200 ms', note: '交互响应延迟' },
+  { metric: 'CLS', target: '≤ 0.1', note: '布局意外偏移' },
+  { metric: '首屏 JS', target: '≤ 150 KB', note: '压缩后建议上限' },
+  { metric: '字体文件', target: '≤ 2 个', note: '限制字重与子集' },
+];
+
+const seoGroups = [
+  {
+    title: '抓取与索引',
+    items: [
+      'robots.txt 与 XML sitemap 策略',
+      'canonical、noindex 与分页处理',
+      '重定向与 404 规范',
+      '渲染方式与可抓取性验证',
+    ],
+  },
+  {
+    title: '结构与语义',
+    items: [
+      '唯一且层级正确的 H1–H3',
+      '语义化 landmarks 与按钮/链接语义',
+      '面包屑与内部链接结构',
+      '结构化数据与可见内容一致',
+    ],
+  },
+  {
+    title: '元数据与分享',
+    items: [
+      '每页独立 title 与 description',
+      'Open Graph / Twitter Card',
+      '多语言与 hreflang（如需要）',
+      '规范 URL 与站点域名统一',
+    ],
+  },
+  {
+    title: '性能与体验',
+    items: [
+      'Core Web Vitals 目标与监测',
+      '图片尺寸、格式与懒加载',
+      '字体加载与渲染阻塞',
+      '键盘操作、对比度与减少动态效果',
+    ],
+  },
+];
+
+const process = [
+  {
+    index: '01',
+    title: '审计与目标',
+    body: '了解业务、用户与现有网站，明确要解决的问题、成功标准与约束。',
+    output: '需求与范围文档',
+  },
+  {
+    index: '02',
+    title: '信息架构与原型',
+    body: '确定页面类型、层级与用户路径，验证关键页面在结构上能否完成目标。',
+    output: '站点地图与线框',
+  },
+  {
+    index: '03',
+    title: '视觉与设计系统',
+    body: '建立色彩、排版、间距与组件规范，覆盖核心页面与响应式状态。',
+    output: '设计系统与页面稿',
+  },
+  {
+    index: '04',
+    title: '开发与内容接入',
+    body: '实现组件、页面、内容模型与技术 SEO 基础，并完成性能与可访问性检查。',
+    output: '可测试站点',
+  },
+  {
+    index: '05',
+    title: '上线与迭代',
+    body: '内容迁移、重定向、索引提交与监测，上线后根据真实数据持续调整。',
+    output: '上线报告与迭代清单',
+  },
+];
+
+const faqs = [
+  {
+    q: '建一个网站需要多长时间？',
+    a: '取决于页面数量、内容准备的完整度、设计定制程度与是否需要迁移旧站，无法用一个固定天数回答。我们在范围确认后会给出分阶段计划与明确的交付节点，并说明哪些部分依赖客户提供的内容或决策。',
+  },
+  {
+    q: '你们使用什么技术？',
+    a: '以内容型网站为主的项目通常使用 Astro 做静态生成，需要复杂交互或服务端逻辑时使用 Next.js 等方案。技术选择服从页面类型、性能目标与后续维护方式，不会为了使用某个框架而增加不必要的复杂度。',
+  },
+  {
+    q: '可以只做设计，或只做前端开发吗？',
+    a: '可以，但需要明确交接方式与责任边界。设计与开发分开进行时，最容易出现的问题是设计稿无法落地、组件缺少状态定义，或技术 SEO 在最后阶段才被考虑。我们会尽量在项目开始时把这些接口说清楚。',
+  },
+  {
+    q: '是否包含内容撰写？',
+    a: '网站建设本身包含内容结构与页面信息设计，但不默认包含大批量文章撰写。内容策略、编辑与翻译可以作为独立范围协作，具体取决于团队现有能力与项目节奏。',
+  },
+  {
+    q: '旧站迁移会丢失流量吗？',
+    a: '任何迁移都存在风险，无法承诺流量完全不受影响。可以通过完整的 URL 映射、301 重定向、索引监控与分批上线来降低风险。迁移前需要盘点现有 URL、排名页面与外部链接，并制定回滚方案。',
+  },
+  {
+    q: '上线后是否提供维护？',
+    a: '可以根据需要安排持续的维护与迭代，包括依赖更新、性能监测、页面新增与技术问题处理。具体范围与响应方式在合作开始前明确，不承诺未定义的服务水平。',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: '独立站建设',
+    serviceType: 'Website Development',
+    description,
+    url: pageUrl,
+    provider: {
+      '@type': 'Organization',
+      name: site.brandName,
+      url: site.siteUrl,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout title="独立站建设服务" description={description} jsonLd={jsonLd}>
+  <PageHero
+    eyebrow="SERVICE 03 / WEBSITE DEVELOPMENT"
+    title="独立站建设"
+    lede="从信息架构到前端实现，构建以搜索增长为目标的企业网站。设计、工程与内容体系在同一套标准下完成，让网站可以承载下一阶段的增长，而不是成为瓶颈。"
+    crumbs={[
+      { label: '首页', href: '/' },
+      { label: '服务', href: '/services/' },
+      { label: '独立站建设' },
+    ]}
+  >
+    <Fragment slot="title">
+      把内容战略，<br />落在<em>可扩展的网站</em>上。
+    </Fragment>
+    <Fragment slot="aside">
+      <PageMeta items={heroMeta} />
+    </Fragment>
+  </PageHero>
+
+  <section class="section pillars">
+    <div class="shell">
+      <div class="pillars__head reveal">
+        <div>
+          <p class="eyebrow">APPROACH / 我们怎么做</p>
+          <h2>不是模板套壳，<br />是三件事同时成立。</h2>
+        </div>
+        <p class="section-lede">
+          一个看起来不错的网站，如果无法被搜索理解、无法承载新内容、无法持续维护，
+          很快就会变成下一次重构的对象。我们从一开始就避免这种割裂。
+        </p>
+      </div>
+
+      <div class="pillars__grid">
+        {pillars.map((pillar) => (
+          <article class="pillar reveal">
+            <div class="pillar__top">
+              <span class="pillar__index">/ {pillar.index}</span>
+              <span class="pillar__label">{pillar.label}</span>
+            </div>
+            <h3>{pillar.title}</h3>
+            <p>{pillar.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section project-types">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">PROJECT TYPES / 适合的项目</p>
+        <h2>不同类型的网站，<br />共享同一套底层逻辑。</h2>
+      </div>
+
+      <div class="project-types__grid">
+        {projectTypes.map((type, i) => (
+          <article class="project-type reveal">
+            <span class="project-type__index">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{type.title}</h3>
+            <p>{type.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section stack">
+    <div class="shell stack__inner">
+      <div class="stack__copy reveal">
+        <p class="eyebrow">ARCHITECTURE / 系统结构</p>
+        <h2>网站是系统，<br />不是一组页面。</h2>
+        <p>
+          页面只是最终呈现。真正决定网站能否长期使用的，是信息架构、内容模型、
+          组件系统与发布流程是否被设计成一个整体。
+        </p>
+        <p>
+          当内容团队需要新增一类页面时，应该复用已有模型与组件，而不是重新开发；
+          当搜索需求变化时，应该调整结构与内链，而不是只改标题。
+        </p>
+        <figure class="stack__figure">
+          <WebVisual />
+          <figcaption>图 01 / 页面、内容与技术基础</figcaption>
+        </figure>
+      </div>
+
+      <div class="stack__layers reveal" aria-label="网站系统分层">
+        {layers.map((layer) => (
+          <div class="stack__layer">
+            <span class="stack__layer-label">{layer.label}</span>
+            <div>
+              <p class="stack__layer-title">{layer.title}</p>
+              <p class="stack__layer-items">{layer.items}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section design">
+    <div class="shell">
+      <div class="design__grid">
+        <div class="design__copy reveal">
+          <p class="eyebrow">UI / UX / 界面与体验</p>
+          <h2>清晰的界面，本身就是可信度的一部分。</h2>
+          <p>
+            企业网站的视觉不需要喧宾夺主，但必须准确传达专业度、信息层级与行动路径。
+            每一屏都应该回答一个明确的问题：这是谁、能提供什么、下一步做什么。
+          </p>
+          <ul class="design__list">
+            <li>以内容阅读宽度与排版节奏为基础的页面系统</li>
+            <li>从 375px 起的响应式布局与触控目标</li>
+            <li>明确的焦点状态、键盘操作与色彩对比度</li>
+            <li>加载、空状态与错误状态的完整设计</li>
+            <li>尊重 prefers-reduced-motion 的动效策略</li>
+          </ul>
+        </div>
+
+        <div class="design__panel reveal">
+          <p class="design__panel-label">DESIGN SYSTEM / 设计系统</p>
+          <div class="design__tokens">
+            <div>
+              <span class="design__swatch design__swatch--deep"></span>
+              <span>Deep / #0B1020</span>
+            </div>
+            <div>
+              <span class="design__swatch design__swatch--light"></span>
+              <span>Light / #F7F9FC</span>
+            </div>
+            <div>
+              <span class="design__swatch design__swatch--accent"></span>
+              <span>Accent / #55D6D2</span>
+            </div>
+            <div>
+              <span class="design__swatch design__swatch--violet"></span>
+              <span>Secondary / #8B9CFF</span>
+            </div>
+          </div>
+          <div class="design__type">
+            <p class="design__type-label">TYPE SCALE</p>
+            <p class="design__type-display">Aa 标题层级</p>
+            <p class="design__type-body">
+              正文采用可读性优先的字号与行高，并使用流体排版适配不同宽度。
+            </p>
+            <p class="design__type-mono">MONO / 元信息与编号</p>
+          </div>
+          <p class="design__panel-note">
+            设计令牌在各页面与组件中复用，保证视觉一致与后续扩展效率。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section performance">
+    <div class="shell">
+      <div class="performance__head reveal">
+        <div>
+          <p class="eyebrow">PERFORMANCE / 性能</p>
+          <h2>把性能当作<br />设计约束。</h2>
+        </div>
+        <div class="performance__head-aside">
+          <p class="section-lede">
+            性能预算在架构阶段确定，并作为设计与开发的共同约束。
+            以下是我们采用的建议目标，具体项目会根据页面类型与业务环境调整。
+          </p>
+          <p class="performance__note">
+            参考值，不构成对所有网络环境与设备的保证。
+          </p>
+        </div>
+      </div>
+
+      <p class="table-scroll-hint">表格可左右滑动查看。</p>
+      <div class="performance__table-wrap reveal">
+        <table class="performance__table">
+          <thead>
+            <tr>
+              <th scope="col">指标</th>
+              <th scope="col">建议目标</th>
+              <th scope="col">说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            {budgets.map((row) => (
+              <tr>
+                <th scope="row">{row.metric}</th>
+                <td>{row.target}</td>
+                <td>{row.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section technical-seo">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">TECHNICAL SEO / 技术基础</p>
+        <h2>在上线之前，<br />把基础做对。</h2>
+        <p class="section-lede">
+          技术 SEO 不是上线后的检查清单，而是架构的一部分。
+          以下项目会在开发与验收阶段逐项确认。
+        </p>
+      </div>
+
+      <div class="technical-seo__grid">
+        {seoGroups.map((group) => (
+          <article class="technical-seo__group reveal">
+            <h3>{group.title}</h3>
+            <ul>
+              {group.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section process">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">PROCESS / 实施流程</p>
+        <h2>分阶段推进，<br />每一步都有明确产出。</h2>
+      </div>
+
+      <ol class="process__list">
+        {process.map((step) => (
+          <li class="process__step reveal">
+            <span class="process__index">{step.index}</span>
+            <div class="process__body">
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </div>
+            <span class="process__output">{step.output}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section faq-section">
+    <div class="shell faq-section__inner">
+      <div class="faq-section__aside reveal">
+        <p class="eyebrow">FAQ / 常见问题</p>
+        <h2>关于建站合作。</h2>
+        <a class="link-arrow faq-section__link" href="/insights/performance-budget-content/">
+          阅读：把性能预算纳入内容策略
+          <ArrowUpRight />
+        </a>
+      </div>
+      <div class="reveal">
+        <FaqList items={faqs} />
+      </div>
+    </div>
+  </section>
+
+  <section class="related">
+    <div class="shell related__inner">
+      <p class="related__label">RELATED / 关联服务</p>
+      <div class="related__links">
+        <a href="/services/programmatic-seo/">
+          <span>程序化 SEO</span>
+          <span class="related__sub">让网站结构承载规模化内容</span>
+          <ArrowUpRight />
+        </a>
+        <a href="/services/geo/">
+          <span>GEO / 生成式引擎优化</span>
+          <span class="related__sub">让内容更容易被理解与引用</span>
+          <ArrowUpRight />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <PageCTA
+    title="正在规划新站，或准备重构旧站？"
+    body="准备你的业务目标、内容类型与现有网站信息。我们会先判断问题的层级，再给出范围与路径建议。"
+    secondaryLabel="查看全部服务"
+    secondaryHref="/services/"
+  />
+</BaseLayout>
+
+<style>
+  .pillars {
+    background: var(--c-light);
+  }
+
+  .pillars__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    gap: clamp(24px, 6vw, 96px);
+    align-items: end;
+  }
+
+  .pillars__head h2 {
+    margin-top: 22px;
+    font-size: var(--text-h2);
+  }
+
+  .pillars__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: clamp(36px, 5vw, 64px);
+    background: var(--c-line);
+    border: 1px solid var(--c-line);
+  }
+
+  .pillar {
+    padding: clamp(24px, 3vw, 36px);
+    background: var(--c-white);
+  }
+
+  .pillar__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .pillar__index {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    color: var(--c-accent-deep);
+  }
+
+  .pillar__label {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.14em;
+    color: var(--c-muted);
+  }
+
+  .pillar h3 {
+    margin-top: 48px;
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.35rem);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .pillar p {
+    margin-top: 14px;
+    font-size: 0.875rem;
+    line-height: 1.9;
+    color: var(--c-muted);
+  }
+
+  .project-types {
+    background: var(--c-white);
+  }
+
+  .project-types__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(20px, 3vw, 36px);
+    margin-top: clamp(32px, 4.5vw, 56px);
+  }
+
+  .project-type {
+    padding-top: 16px;
+    border-top: 1px solid var(--c-line-strong);
+  }
+
+  .project-type__index {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    color: var(--c-muted);
+  }
+
+  .project-type h3 {
+    margin-top: 20px;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.55;
+  }
+
+  .project-type p {
+    margin-top: 10px;
+    font-size: 0.8125rem;
+    line-height: 1.9;
+    color: var(--c-muted);
+  }
+
+  .stack {
+    background: var(--c-deep);
+    color: var(--c-on-dark);
+  }
+
+  .stack .eyebrow {
+    color: var(--c-on-dark-muted);
+  }
+
+  .stack__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(36px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .stack__copy h2 {
+    margin-top: 22px;
+    font-size: var(--text-h2);
+  }
+
+  .stack__copy > p {
+    max-width: 34em;
+    margin-top: 18px;
+    font-size: 0.9375rem;
+    line-height: 1.9;
+    color: var(--c-on-dark-soft);
+  }
+
+  .stack__figure {
+    margin-top: 32px;
+    padding: 22px;
+    border: 1px solid var(--c-line-dark);
+    background: var(--c-deep-3);
+  }
+
+  .stack__figure figcaption {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid var(--c-line-dark);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.1em;
+    color: var(--c-on-dark-muted);
+  }
+
+  .stack__layers {
+    border-top: 1px solid var(--c-line-dark-strong);
+  }
+
+  .stack__layer {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 18px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--c-line-dark);
+  }
+
+  .stack__layer-label {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.1em;
+    line-height: 1.9;
+    color: var(--c-accent);
+  }
+
+  .stack__layer-title {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .stack__layer-items {
+    margin-top: 7px;
+    font-size: 0.8125rem;
+    line-height: 1.85;
+    color: var(--c-on-dark-soft);
+  }
+
+  .design {
+    background: var(--c-light);
+  }
+
+  .design__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    gap: clamp(36px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .design__copy h2 {
+    margin-top: 22px;
+    font-size: var(--text-h2);
+  }
+
+  .design__copy > p {
+    max-width: 38em;
+    margin-top: 18px;
+    font-size: 0.9375rem;
+    line-height: 1.9;
+    color: var(--c-muted);
+  }
+
+  .design__list {
+    margin-top: 28px;
+    border-top: 1px solid var(--c-line-strong);
+  }
+
+  .design__list li {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--c-line);
+    font-size: 0.875rem;
+    line-height: 1.8;
+    color: var(--c-ink-soft);
+  }
+
+  .design__list li::before {
+    content: "+";
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.9;
+    color: var(--c-accent-deep);
+  }
+
+  .design__panel {
+    padding: clamp(22px, 3vw, 32px);
+    border: 1px solid var(--c-line-strong);
+    background: var(--c-white);
+  }
+
+  .design__panel-label {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.12em;
+    color: var(--c-muted);
+  }
+
+  .design__tokens {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    margin-top: 18px;
+    background: var(--c-line);
+    border: 1px solid var(--c-line);
+  }
+
+  .design__tokens div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: var(--c-white);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.04em;
+    color: var(--c-muted);
+  }
+
+  .design__swatch {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    border: 1px solid var(--c-line);
+  }
+
+  .design__swatch--deep {
+    background: #0b1020;
+  }
+
+  .design__swatch--light {
+    background: #f7f9fc;
+  }
+
+  .design__swatch--accent {
+    background: #55d6d2;
+  }
+
+  .design__swatch--violet {
+    background: #8b9cff;
+  }
+
+  .design__type {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .design__type-label {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.12em;
+    color: var(--c-muted);
+  }
+
+  .design__type-display {
+    margin-top: 12px;
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--c-ink);
+  }
+
+  .design__type-body {
+    max-width: 34em;
+    margin-top: 10px;
+    font-size: 0.8125rem;
+    line-height: 1.85;
+    color: var(--c-muted);
+  }
+
+  .design__type-mono {
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.1em;
+    color: var(--c-accent-deep);
+  }
+
+  .design__panel-note {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid var(--c-line);
+    font-size: 0.75rem;
+    line-height: 1.8;
+    color: var(--c-muted);
+  }
+
+  .performance {
+    background: var(--c-white);
+  }
+
+  .performance__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    gap: clamp(24px, 6vw, 96px);
+    align-items: end;
+  }
+
+  .performance__head h2 {
+    margin-top: 22px;
+    font-size: var(--text-h2);
+  }
+
+  .performance__head-aside .section-lede {
+    font-size: var(--text-base);
+  }
+
+  .performance__note {
+    margin-top: 14px;
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.06em;
+    color: var(--c-muted);
+  }
+
+  .performance__table-wrap {
+    margin-top: clamp(32px, 4.5vw, 56px);
+    overflow-x: auto;
+    border-top: 1px solid var(--c-line-strong);
+  }
+
+  .performance__table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    line-height: 1.8;
+  }
+
+  .performance__table th,
+  .performance__table td {
+    padding: 14px 20px 14px 0;
+    border-bottom: 1px solid var(--c-line);
+    text-align: left;
+  }
+
+  .performance__table thead th {
+    padding-block: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--c-muted);
+  }
+
+  .performance__table tbody th {
+    width: 160px;
+    font-weight: 500;
+    color: var(--c-ink);
+    white-space: nowrap;
+  }
+
+  .performance__table tbody td:nth-child(2) {
+    width: 140px;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--c-accent-deep);
+  }
+
+  .performance__table tbody td:last-child {
+    color: var(--c-muted);
+  }
+
+  .technical-seo {
+    background: var(--c-light);
+  }
+
+  .technical-seo__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    margin-top: clamp(32px, 4.5vw, 56px);
+    background: var(--c-line);
+    border: 1px solid var(--c-line);
+  }
+
+  .technical-seo__group {
+    padding: clamp(22px, 3vw, 32px);
+    background: var(--c-white);
+  }
+
+  .technical-seo__group h3 {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .technical-seo__group ul {
+    margin-top: 16px;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .technical-seo__group li {
+    display: flex;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--c-line);
+    font-size: 0.8125rem;
+    line-height: 1.8;
+    color: var(--c-muted);
+  }
+
+  .technical-seo__group li::before {
+    content: "·";
+    color: var(--c-accent-deep);
+  }
+
+  .process {
+    background: var(--c-white);
+  }
+
+  .process__list {
+    margin-top: clamp(32px, 4.5vw, 56px);
+    border-top: 1px solid var(--c-line-strong);
+  }
+
+  .process__step {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1.3fr) minmax(0, 0.5fr);
+    gap: 20px clamp(24px, 4vw, 56px);
+    align-items: start;
+    padding-block: clamp(22px, 3vw, 34px);
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .process__index {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    color: var(--c-accent-deep);
+  }
+
+  .process__body h3 {
+    font-size: 1.0625rem;
+    font-weight: 500;
+  }
+
+  .process__body p {
+    margin-top: 8px;
+    max-width: 44em;
+    font-size: 0.875rem;
+    line-height: 1.85;
+    color: var(--c-muted);
+  }
+
+  .process__output {
+    justify-self: end;
+    padding: 4px 10px;
+    border: 1px solid var(--c-line-strong);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.06em;
+    line-height: 1.8;
+    color: var(--c-ink-soft);
+    text-align: right;
+  }
+
+  .faq-section {
+    background: var(--c-light);
+  }
+
+  .faq-section__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: clamp(32px, 6vw, 100px);
+    align-items: start;
+  }
+
+  .faq-section__aside {
+    position: sticky;
+    top: calc(var(--header-h) + 40px);
+  }
+
+  .faq-section__aside h2 {
+    margin-top: 22px;
+    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.1rem);
+  }
+
+  .faq-section__link {
+    margin-top: 22px;
+  }
+
+  .related {
+    background: var(--c-white);
+    border-top: 1px solid var(--c-line);
+  }
+
+  .related__inner {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 24px clamp(24px, 5vw, 64px);
+    padding-block: clamp(32px, 4vw, 48px);
+  }
+
+  .related__label {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.12em;
+    color: var(--c-muted);
+  }
+
+  .related__links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--c-line);
+    border: 1px solid var(--c-line);
+  }
+
+  .related__links a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 16px;
+    padding: 20px 22px;
+    background: var(--c-white);
+    transition: background-color 0.2s var(--ease);
+  }
+
+  .related__links a:hover {
+    background: var(--c-light);
+  }
+
+  .related__links span:first-child {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--c-ink);
+  }
+
+  .related__links svg {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    align-self: center;
+    color: var(--c-muted);
+  }
+
+  .related__sub {
+    font-size: 0.75rem;
+    line-height: 1.7;
+    color: var(--c-muted);
+  }
+
+  @media (max-width: 1000px) {
+    .pillars__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pillars__head,
+    .performance__head {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .project-types__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .stack__inner,
+    .design__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+    }
+
+    .stack__figure {
+      max-width: 520px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .technical-seo__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .process__step {
+      grid-template-columns: 52px minmax(0, 1fr);
+    }
+
+    .process__output {
+      grid-column: 2;
+      justify-self: start;
+    }
+
+    .faq-section__inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+
+    .faq-section__aside {
+      position: static;
+    }
+
+    .related__inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .project-types__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+
+    .project-type {
+      padding-block: 18px;
+    }
+
+    .design__tokens {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .related__links {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

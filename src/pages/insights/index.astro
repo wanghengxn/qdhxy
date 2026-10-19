@@ -1,0 +1,505 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import PageMeta from '../../components/PageMeta.astro';
+import PageCTA from '../../components/PageCTA.astro';
+import ArrowUpRight from '../../components/ArrowUpRight.astro';
+import { formatDate } from '../../lib/format';
+import { getAuthor } from '../../data/authors';
+
+const description =
+  '洞察文章：关于程序化 SEO、生成式引擎优化与网站工程的长期观察，讨论方法、边界与可执行的判断。';
+
+const posts = (await getCollection('insights'))
+  .filter((entry) => !entry.data.draft)
+  .sort(
+    (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf()
+  );
+
+const featured =
+  posts.find((entry) => entry.data.featured) ?? posts[0];
+const archive = posts.filter((entry) => entry.id !== featured?.id);
+const categories = Array.from(
+  new Set(posts.map((entry) => entry.data.category))
+);
+
+const latestUpdate = posts.reduce<Date | null>((latest, entry) => {
+  const date = entry.data.updatedAt ?? entry.data.publishedAt;
+  return !latest || date > latest ? date : latest;
+}, null);
+
+const featuredAuthor = featured ? getAuthor(featured.data.author) : null;
+---
+
+<BaseLayout title="洞察文章" description={description}>
+  <PageHero
+    eyebrow="INSIGHTS / 洞察文章"
+    title="洞察文章"
+    lede="关于搜索、生成式引擎与网站工程的长期观察。这里不追逐热点，而是记录能够解释清楚、可以执行、也愿意接受修正的方法与判断。"
+    crumbs={[
+      { label: '首页', href: '/' },
+      { label: '洞察文章' },
+    ]}
+  >
+    <Fragment slot="title">
+      关于搜索、AI 与网站的判断。
+    </Fragment>
+
+    <Fragment slot="aside">
+      <PageMeta
+        items={[
+          { label: '文章', value: `${posts.length} 篇` },
+          {
+            label: '最近更新',
+            value: latestUpdate ? formatDate(latestUpdate) : '暂无',
+          },
+          { label: '作者', value: featuredAuthor?.name ?? '王恒先' },
+          { label: '主题', value: categories.join(' · ') },
+        ]}
+      />
+    </Fragment>
+  </PageHero>
+
+  {featured && (
+    <section class="section featured">
+      <div class="shell">
+        <div class="featured__label-row reveal">
+          <p class="eyebrow">FEATURED / 本期推荐</p>
+          <p class="featured__note">
+            文章基于项目实践与公开资料整理。涉及数据的判断会说明口径与局限。
+          </p>
+        </div>
+
+        <a class="featured__card reveal" href={`/insights/${featured.id}/`}>
+          <div class="featured__main">
+            <div class="featured__meta">
+              <span class="featured__category">{featured.data.category}</span>
+              <time datetime={featured.data.publishedAt.toISOString()}>
+                {formatDate(featured.data.publishedAt)}
+              </time>
+            </div>
+            <h2>{featured.data.title}</h2>
+            <p class="featured__summary">{featured.data.summary}</p>
+            <span class="featured__cta">
+              阅读全文
+              <ArrowUpRight />
+            </span>
+          </div>
+
+          <div class="featured__aside">
+            <dl>
+              <div>
+                <dt>作者</dt>
+                <dd>{featuredAuthor?.name}</dd>
+              </div>
+              <div>
+                <dt>分类</dt>
+                <dd>{featured.data.category}</dd>
+              </div>
+              <div>
+                <dt>更新</dt>
+                <dd>
+                  {formatDate(
+                    featured.data.updatedAt ?? featured.data.publishedAt
+                  )}
+                </dd>
+              </div>
+            </dl>
+            <span class="featured__index" aria-hidden="true">01</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  )}
+
+  <section class="section archive">
+    <div class="shell">
+      <div class="archive__head reveal">
+        <div>
+          <p class="eyebrow">ARCHIVE / 全部文章</p>
+          <h2>按时间阅读。</h2>
+        </div>
+        <p class="archive__topics">
+          {categories.map((category) => (
+            <span>{category}</span>
+          ))}
+        </p>
+      </div>
+
+      <div class="archive__list">
+        {archive.map((post, i) => {
+          const author = getAuthor(post.data.author);
+          return (
+            <a class="archive__item reveal" href={`/insights/${post.id}/`}>
+              <span class="archive__index">
+                / {String(i + 2).padStart(2, '0')}
+              </span>
+              <div class="archive__body">
+                <h3>{post.data.title}</h3>
+                <p>{post.data.summary}</p>
+              </div>
+              <div class="archive__side">
+                <span class="archive__category">{post.data.category}</span>
+                <time datetime={post.data.publishedAt.toISOString()}>
+                  {formatDate(post.data.publishedAt)}
+                </time>
+                <span class="archive__author">{author.name}</span>
+              </div>
+              <span class="archive__arrow" aria-hidden="true">
+                <ArrowUpRight />
+              </span>
+            </a>
+          );
+        })}
+      </div>
+
+      <p class="archive__note reveal">
+        文章观点会随实践与平台变化更新。如发现事实性错误，欢迎通过
+        <a href="/contact/">联系页面</a>
+        指出。
+      </p>
+    </div>
+  </section>
+
+  <PageCTA
+    title="想把这些方法应用到你的项目？"
+    body="文章讨论的是原则与边界，具体项目仍需要结合数据与约束做判断。可以先从一次诊断开始。"
+    secondaryLabel="查看服务"
+    secondaryHref="/services/"
+  />
+</BaseLayout>
+
+<style>
+  .featured {
+    background: var(--c-light);
+    padding-bottom: clamp(40px, 6vw, 76px);
+  }
+
+  .featured__label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--c-line-strong);
+  }
+
+  .featured__note {
+    max-width: 34em;
+    font-size: 0.75rem;
+    line-height: 1.8;
+    color: var(--c-muted);
+    text-align: right;
+  }
+
+  .featured__card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.55fr);
+    gap: 1px;
+    margin-top: 24px;
+    background: var(--c-line);
+    border: 1px solid var(--c-line);
+    transition: border-color 0.25s var(--ease);
+  }
+
+  .featured__card:hover {
+    border-color: var(--c-accent-deep);
+  }
+
+  .featured__main {
+    padding: clamp(24px, 4vw, 48px);
+    background: var(--c-white);
+  }
+
+  .featured__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.1em;
+    color: var(--c-muted);
+  }
+
+  .featured__category {
+    color: var(--c-accent-deep);
+  }
+
+  .featured__main h2 {
+    max-width: 18em;
+    margin-top: clamp(30px, 4vw, 52px);
+    font-size: clamp(1.6rem, 1.15rem + 1.6vw, 2.35rem);
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: -0.02em;
+    transition: color 0.2s var(--ease);
+  }
+
+  .featured__card:hover h2 {
+    color: var(--c-accent-deep);
+  }
+
+  .featured__summary {
+    max-width: 44em;
+    margin-top: 18px;
+    font-size: 0.9375rem;
+    line-height: 1.9;
+    color: var(--c-muted);
+  }
+
+  .featured__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 32px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--c-ink);
+  }
+
+  .featured__aside {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(22px, 3vw, 32px);
+    background: #fbfcfe;
+  }
+
+  .featured__aside dl {
+    border-top: 1px solid var(--c-line);
+  }
+
+  .featured__aside dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .featured__aside dt {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.1em;
+    color: var(--c-muted);
+  }
+
+  .featured__aside dd {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--c-ink-soft);
+    text-align: right;
+  }
+
+  .featured__index {
+    align-self: flex-end;
+    font-family: var(--font-mono);
+    font-size: clamp(56px, 8vw, 96px);
+    font-weight: 300;
+    line-height: 0.8;
+    letter-spacing: -0.05em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(23, 32, 51, 0.18);
+  }
+
+  .archive {
+    background: var(--c-white);
+  }
+
+  .archive__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--c-line-strong);
+  }
+
+  .archive__head h2 {
+    margin-top: 22px;
+    font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.2rem);
+  }
+
+  .archive__topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: flex-end;
+  }
+
+  .archive__topics span {
+    padding: 4px 9px;
+    border: 1px solid var(--c-line-strong);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.06em;
+    color: var(--c-muted);
+  }
+
+  .archive__item {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) 170px 32px;
+    gap: 20px clamp(20px, 3vw, 40px);
+    align-items: start;
+    padding-block: clamp(24px, 3.2vw, 36px);
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .archive__index {
+    padding-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    color: var(--c-muted);
+  }
+
+  .archive__body h3 {
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+    font-weight: 500;
+    line-height: 1.55;
+    transition: color 0.2s var(--ease);
+  }
+
+  .archive__item:hover h3 {
+    color: var(--c-accent-deep);
+  }
+
+  .archive__body p {
+    max-width: 46em;
+    margin-top: 10px;
+    font-size: 0.875rem;
+    line-height: 1.85;
+    color: var(--c-muted);
+  }
+
+  .archive__side {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 3px;
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.08em;
+    color: var(--c-muted);
+  }
+
+  .archive__category {
+    color: var(--c-accent-deep);
+  }
+
+  .archive__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--c-line-strong);
+    color: var(--c-muted);
+    transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+
+  .archive__item:hover .archive__arrow {
+    border-color: var(--c-accent-deep);
+    color: var(--c-accent-deep);
+  }
+
+  .archive__note {
+    margin-top: 28px;
+    font-size: 0.75rem;
+    line-height: 1.9;
+    color: var(--c-muted);
+  }
+
+  .archive__note a {
+    color: var(--c-ink);
+    border-bottom: 1px solid var(--c-line-strong);
+    transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+  }
+
+  .archive__note a:hover {
+    color: var(--c-accent-deep);
+    border-color: var(--c-accent-deep);
+  }
+
+  @media (max-width: 900px) {
+    .featured__card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .featured__aside {
+      flex-direction: row;
+      align-items: flex-end;
+      gap: 24px;
+    }
+
+    .featured__aside dl {
+      flex: 1;
+    }
+
+    .archive__item {
+      grid-template-columns: 48px minmax(0, 1fr) 32px;
+    }
+
+    .archive__side {
+      grid-column: 2;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 0;
+    }
+
+    .archive__arrow {
+      grid-column: 3;
+      grid-row: 1;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .featured__label-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .featured__note {
+      text-align: left;
+    }
+
+    .featured__aside {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .featured__index {
+      align-self: flex-start;
+    }
+
+    .archive__head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .archive__topics {
+      justify-content: flex-start;
+    }
+
+    .archive__item {
+      grid-template-columns: minmax(0, 1fr) 32px;
+    }
+
+    .archive__index {
+      display: none;
+    }
+
+    .archive__side {
+      grid-column: 1;
+    }
+
+    .archive__arrow {
+      grid-column: 2;
+    }
+  }
+</style>

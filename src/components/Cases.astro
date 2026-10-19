@@ -1,0 +1,421 @@
+---
+import ArrowUpRight from './ArrowUpRight.astro';
+import { workCases } from '../data/work';
+
+const featured =
+  workCases.find((entry) => entry.slug === 'haiyongchang') ?? workCases[0];
+const sideCases = workCases
+  .filter((entry) => entry.slug !== featured.slug)
+  .slice(0, 2);
+---
+
+<section class="section cases" id="cases">
+  <div class="shell">
+    <div class="cases__head reveal">
+      <div>
+        <p class="eyebrow">SELECTED WORK / 成功案例</p>
+        <h2>以结构解决问题，<br />而不是堆叠页面。</h2>
+      </div>
+      <div class="cases__aside">
+        <p class="section-lede">
+          四个已上线的英文 SEO 站点，覆盖宠物护理、家居收纳、宠物纪念与电子连接器制造。
+          案例只描述可公开观察的页面结构与实施范围。
+        </p>
+        <p class="cases__hint">
+          <span class="cases__hint-dot" aria-hidden="true"></span>
+          公开案例 · {workCases.length} 个
+        </p>
+      </div>
+    </div>
+
+    <div class="cases__grid">
+      <a class="case case--featured reveal" href={`/work/${featured.slug}/`}>
+        <div class="case__top">
+          <span class="case__label">CASE {featured.index} / LIVE</span>
+          <span class="case__state">{featured.industry}</span>
+        </div>
+
+        <div class="case__visual" aria-hidden="true">
+          <div class="case__visual-top">
+            <span>PROJECT ARCHIVE</span>
+            <span>SEO / CONTENT</span>
+          </div>
+          <span class="case__ghost">{featured.index}</span>
+          <div class="case__visual-bottom">
+            <span>{featured.domain}</span>
+            <span>{featured.statusLabel}</span>
+          </div>
+        </div>
+
+        <div class="case__body">
+          <h3>{featured.title}</h3>
+          <p>{featured.summary}</p>
+          <dl class="case__meta">
+            <div><dt>行业</dt><dd>{featured.industry}</dd></div>
+            <div><dt>服务</dt><dd>{featured.services.slice(0, 2).join(' / ')}</dd></div>
+            <div><dt>状态</dt><dd>{featured.statusLabel}</dd></div>
+          </dl>
+        </div>
+      </a>
+
+      <div class="cases__side">
+        {sideCases.map((entry) => (
+          <a class="case case--compact reveal" href={`/work/${entry.slug}/`}>
+            <div class="case__top">
+              <span class="case__label">CASE {entry.index} / LIVE</span>
+              <span class="case__state">{entry.domain}</span>
+            </div>
+            <span class="case__ghost-sm">{entry.index}</span>
+            <h3>{entry.title}</h3>
+            <p class="case__compact-note">{entry.industry}</p>
+            <div class="case__chips">
+              <span>{entry.services[0]}</span>
+              <span>{entry.services[1]}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="cases__footer reveal">
+      <p>流量、排名与收入数据未经核对的不作展示。</p>
+      <a class="link-arrow" href="/work/">
+        查看案例目录
+        <ArrowUpRight />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cases {
+    background: var(--c-white);
+  }
+
+  .cases__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    gap: clamp(28px, 6vw, 96px);
+    align-items: end;
+    margin-bottom: clamp(40px, 5.5vw, 72px);
+  }
+
+  .cases__head h2 {
+    margin-top: 22px;
+    font-size: var(--text-h2);
+  }
+
+  .cases__aside {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-bottom: 6px;
+  }
+
+  .cases__hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+    color: var(--c-muted);
+  }
+
+  .cases__hint-dot {
+    width: 5px;
+    height: 5px;
+    background: var(--c-accent-deep);
+  }
+
+  .cases__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .case {
+    border: 1px solid var(--c-line);
+    background: #fbfcfe;
+    position: relative;
+  }
+
+  .case--featured {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+  }
+
+  .case__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .case__label {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    color: var(--c-muted);
+  }
+
+  .case__state {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.1em;
+    padding: 4px 8px;
+    border: 1px solid var(--c-line-strong);
+    color: var(--c-muted);
+  }
+
+  .case__visual {
+    position: relative;
+    margin-top: 20px;
+    min-height: clamp(260px, 30vw, 380px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 18px;
+    border: 1px solid var(--c-line);
+    background-color: #f5f8fc;
+    background-image:
+      linear-gradient(rgba(23, 32, 51, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(23, 32, 51, 0.045) 1px, transparent 1px);
+    background-size: 36px 36px;
+    overflow: hidden;
+  }
+
+  .case__visual::before {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border: 1px solid rgba(23, 32, 51, 0.08);
+    border-radius: 50%;
+    right: -48px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .case__visual::after {
+    content: "";
+    position: absolute;
+    width: 1px;
+    height: 44%;
+    left: 58%;
+    top: 28%;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(31, 168, 164, 0.4),
+      transparent
+    );
+  }
+
+  .case__visual-top,
+  .case__visual-bottom {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.12em;
+    color: var(--c-muted);
+  }
+
+  .case__ghost {
+    position: relative;
+    z-index: 1;
+    align-self: center;
+    font-family: var(--font-mono);
+    font-size: clamp(90px, 14vw, 176px);
+    font-weight: 300;
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(23, 32, 51, 0.22);
+    transform: translateX(-4%);
+  }
+
+  .case__body {
+    padding-top: 22px;
+  }
+
+  .case__body h3,
+  .case--compact h3 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--c-ink);
+  }
+
+  .case__body p {
+    margin-top: 10px;
+    max-width: 46em;
+    font-size: 0.8125rem;
+    line-height: 1.8;
+    color: var(--c-muted);
+  }
+
+  .case__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 0;
+    margin-top: 20px;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .case__meta div {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 10px 24px 0 0;
+  }
+
+  .case__meta div + div {
+    padding-left: 24px;
+    border-left: 1px solid var(--c-line);
+  }
+
+  .case__meta dt {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.12em;
+    color: var(--c-muted);
+  }
+
+  .case__meta dd {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--c-ink-soft);
+  }
+
+  .cases__side {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .case--compact {
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+    min-height: 220px;
+  }
+
+  .case__ghost-sm {
+    margin-top: 18px;
+    font-family: var(--font-mono);
+    font-size: 2.25rem;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: rgba(23, 32, 51, 0.2);
+  }
+
+  .case--compact h3 {
+    margin-top: 16px;
+    font-size: 1.0625rem;
+  }
+
+  .case__compact-note {
+    margin-top: 8px;
+    font-size: 0.75rem;
+    color: var(--c-muted);
+  }
+
+  .case__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 18px;
+  }
+
+  .case__chips span {
+    padding: 4px 9px;
+    border: 1px dashed var(--c-line-strong);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.06em;
+    color: var(--c-muted);
+  }
+
+  .cases__footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .cases__footer p {
+    font-size: 0.75rem;
+    color: var(--c-muted);
+  }
+
+  @media (max-width: 900px) {
+    .cases__head {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .cases__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cases__side {
+      grid-template-rows: auto;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .case__visual {
+      min-height: 300px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .case--featured {
+      padding: 18px;
+    }
+
+    .case__visual {
+      min-height: 240px;
+      padding: 14px;
+      background-size: 28px 28px;
+    }
+
+    .case__visual::before {
+      width: 170px;
+      height: 170px;
+    }
+
+    .case__visual-top,
+    .case__visual-bottom {
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .case__meta div + div {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .case__meta div {
+      padding-right: 18px;
+    }
+
+    .cases__side {
+      grid-template-columns: 1fr;
+    }
+
+    .case--compact {
+      min-height: 200px;
+    }
+  }
+</style>

@@ -1,0 +1,84 @@
+---
+import type { Crumb } from '../lib/types';
+
+interface Props {
+  items: Crumb[];
+  theme?: 'dark' | 'light';
+}
+
+const { items, theme = 'light' } = Astro.props;
+---
+
+<nav class:list={['crumbs', `crumbs--${theme}`]} aria-label="面包屑导航">
+  <ol>
+    {items.map((item, i) => (
+      <li>
+        {item.href && i < items.length - 1 ? (
+          <a href={item.href}>{item.label}</a>
+        ) : (
+          <span aria-current="page">{item.label}</span>
+        )}
+        {i < items.length - 1 && (
+          <span class="crumbs__sep" aria-hidden="true">/</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    line-height: 1.6;
+  }
+
+  .crumbs li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .crumbs__sep {
+    opacity: 0.45;
+  }
+
+  .crumbs--dark {
+    color: var(--c-on-dark-muted);
+  }
+
+  .crumbs--dark a {
+    color: var(--c-on-dark-muted);
+    transition: color 0.2s var(--ease);
+  }
+
+  .crumbs--dark a:hover {
+    color: var(--c-accent);
+  }
+
+  .crumbs--dark span[aria-current="page"] {
+    color: var(--c-on-dark-soft);
+  }
+
+  .crumbs--light {
+    color: var(--c-muted);
+  }
+
+  .crumbs--light a {
+    color: var(--c-muted);
+    transition: color 0.2s var(--ease);
+  }
+
+  .crumbs--light a:hover {
+    color: var(--c-accent-deep);
+  }
+
+  .crumbs--light span[aria-current="page"] {
+    color: var(--c-ink-soft);
+  }
+</style>

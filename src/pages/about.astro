@@ -1,0 +1,547 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import PageMeta from '../components/PageMeta.astro';
+import PageCTA from '../components/PageCTA.astro';
+import ArrowUpRight from '../components/ArrowUpRight.astro';
+
+const description =
+  '关于我们：王恒先，资深 SEO 专家与资深全栈开发，拥有 10 年以上搜索优化与网站工程经验。了解工作原则、技术立场与不做什么。';
+
+const principles = [
+  {
+    index: '01',
+    title: '先判断，后执行',
+    body: '不从关键词列表或页面数量开始。先确认需求是否真实、问题在哪一层、投入是否值得，再决定做什么。',
+  },
+  {
+    index: '02',
+    title: '少而正确',
+    body: '宁可少做几个页面，也不制造无法维护的内容资产。规模只有在信息真实、结构清晰时才有意义。',
+  },
+  {
+    index: '03',
+    title: '内容与工程同源',
+    body: '不把内容当作填充，也不把网站当作容器。信息架构、内容模型与前端实现应该在同一套规划里完成。',
+  },
+  {
+    index: '04',
+    title: '结论可被追问',
+    body: '每个判断都说明依据、口径与局限。无法验证的事情，不用确定性的语言表达。',
+  },
+];
+
+const workflow = [
+  {
+    index: '01',
+    title: '诊断先行',
+    body: '合作通常从现状分析开始。我们会先说明看到了什么、还缺什么信息，再讨论是否适合继续。',
+  },
+  {
+    index: '02',
+    title: '小步验证',
+    body: '大规模投入之前，先用小范围页面、内容或技术改动验证假设，减少方向错误带来的返工。',
+  },
+  {
+    index: '03',
+    title: '文档化交付',
+    body: '架构、规则、数据口径与决策原因会被记录。项目结束后，团队仍然能够理解并维护这套系统。',
+  },
+  {
+    index: '04',
+    title: '透明沟通',
+    body: '进展、风险与不确定性会被及时说明。我们不把问题留到交付前，也不用乐观叙事替代事实。',
+  },
+];
+
+const technical = [
+  {
+    title: '语义化优先',
+    body: '使用正确的 HTML 结构、标题层级与 landmarks，让内容对用户与机器都可理解。',
+  },
+  {
+    title: '性能预算',
+    body: '在架构阶段为脚本、图片、字体与第三方工具设定预算，并持续监测回退。',
+  },
+  {
+    title: '渐进增强',
+    body: '核心内容不依赖 JavaScript 才能阅读。交互作为增强，而不是阅读的前提。',
+  },
+  {
+    title: '可维护性',
+    body: '组件、内容模型与设计令牌保持一致。新增页面应该复用系统，而不是复制代码。',
+  },
+  {
+    title: '可访问性',
+    body: '键盘操作、对比度、焦点状态与减少动态效果，是基础要求，不是附加选项。',
+  },
+  {
+    title: '数据可迁移',
+    body: '内容与配置尽量结构化、可导出，避免把长期资产锁死在不可控的平台上。',
+  },
+];
+
+const boundaries = [
+  '不承诺搜索排名、AI 引用或具体流量结果。',
+  '不批量生产没有信息增量的页面。',
+  '不伪造客户、案例、数据或团队资历。',
+  '不使用黑帽手法、隐藏内容或操纵性链接。',
+  '不承接目标无法验证、或需要虚假承诺才能成立的项目。',
+];
+
+---
+
+<BaseLayout title="关于我们" description={description}>
+  <PageHero
+    eyebrow="ABOUT / 关于我们"
+    title="关于我们"
+    lede="我们专注于搜索增长、生成式引擎优化与网站工程。相比堆叠服务清单，我们更在意判断是否成立，以及交付的系统能否被长期维护。"
+    crumbs={[
+      { label: '首页', href: '/' },
+      { label: '关于我们' },
+    ]}
+  >
+    <Fragment slot="title">
+      我们不承诺结果，<br />只对判断和方法负责。
+    </Fragment>
+    <Fragment slot="aside">
+      <PageMeta
+        items={[
+          { label: '专注领域', value: '搜索增长 · GEO · 网站工程' },
+          { label: '工作方式', value: '研究与执行一体，诊断先行' },
+          { label: '协作原则', value: '清晰的范围、文档与边界' },
+          { label: '联系方式', value: '进入联系页面', href: '/contact/' },
+        ]}
+      />
+    </Fragment>
+  </PageHero>
+
+  <section class="section philosophy">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">PHILOSOPHY / 工作原则</p>
+        <h2>搜索增长是长期工程，<br />不是一次投放。</h2>
+        <p class="section-lede">
+          页面、内容与技术结构会长期存在，并在很长时间里影响网站的表现。
+          因此我们更愿意在前期慢一点，把基础判断和结构做对。
+        </p>
+      </div>
+
+      <div class="philosophy__grid">
+        {principles.map((item) => (
+          <article class="principle reveal">
+            <span class="principle__index">/ {item.index}</span>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section workflow">
+    <div class="shell workflow__inner">
+      <div class="workflow__aside reveal">
+        <p class="eyebrow">WORKING STYLE / 协作方式</p>
+        <h2>你可以期待<br />怎样的合作。</h2>
+        <p>
+          我们不是只交付一份报告或一组页面，而是把判断依据、实施过程与维护方式一起留下。
+        </p>
+        <a class="link-arrow workflow__link" href="/services/">
+          了解服务范围
+          <ArrowUpRight />
+        </a>
+      </div>
+
+      <ol class="workflow__list">
+        {workflow.map((step) => (
+          <li class="workflow__step reveal">
+            <span class="workflow__index">{step.index}</span>
+            <div>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section technical">
+    <div class="shell">
+      <div class="technical__head reveal">
+        <div>
+          <p class="eyebrow">TECHNICAL PRINCIPLES / 技术立场</p>
+          <h2>可抓取，可扩展，<br />可维护。</h2>
+        </div>
+        <p class="section-lede">
+          技术选择服从内容与业务目标。我们倾向于稳定、透明、容易交接的实现方式，
+          而不是为了短期效果增加长期债务。
+        </p>
+      </div>
+
+      <div class="technical__grid">
+        {technical.map((item, i) => (
+          <article class="technical__item reveal">
+            <span class="technical__index">/ {String(i + 1).padStart(2, '0')}</span>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section boundaries">
+    <div class="shell boundaries__inner">
+      <div class="boundaries__copy reveal">
+        <p class="eyebrow">BOUNDARIES / 边界</p>
+        <h2>有些事情，<br />我们不做。</h2>
+        <p>
+          明确不做什么，和说明能做什么同样重要。以下边界适用于所有合作，
+          不因项目规模或预算而改变。
+        </p>
+      </div>
+
+      <ul class="boundaries__list reveal">
+        {boundaries.map((item) => (
+          <li>
+            <span aria-hidden="true">—</span>
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section team">
+    <div class="shell">
+      <div class="team__panel reveal">
+        <div>
+          <p class="eyebrow">TEAM / 团队</p>
+          <h2>王恒先</h2>
+          <p class="team__role">
+            资深 SEO 专家 / 资深全栈开发<br />
+            10 年以上搜索与网站工程经验
+          </p>
+        </div>
+        <div class="team__copy">
+          <p>
+            从关键词研究、信息架构、内容策略到前端实现与上线，由同一人负责。
+            SEO 与工程在同一套方案里完成，减少策略在交接中的损耗。
+          </p>
+          <p>
+            公开案例覆盖英文 SEO 内容站与 B2B 制造商站点。你可以查看
+            <a href="/work/">成功案例</a>
+            了解实际页面结构，或阅读
+            <a href="/insights/">研究文章</a>
+            判断方法是否适合你的项目。
+          </p>
+          <p>
+            如果你希望先确认问题与边界，可以通过
+            <a href="/contact/">联系页面</a>
+            说明背景。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <PageCTA
+    title="先聊聊你正在面对的问题。"
+    body="不需要准备完整的方案。说明业务、网站现状与目标，我们会先判断问题是否清晰，以及是否需要进一步诊断。"
+    secondaryLabel="查看成功案例"
+    secondaryHref="/work/"
+  />
+</BaseLayout>
+
+<style>
+  .philosophy {
+    background: var(--c-light);
+  }
+
+  .philosophy__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    margin-top: clamp(32px, 4.5vw, 56px);
+    background: var(--c-line);
+    border: 1px solid var(--c-line);
+  }
+
+  .principle {
+    padding: clamp(24px, 3.4vw, 40px);
+    background: var(--c-white);
+  }
+
+  .principle__index {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    color: var(--c-accent-deep);
+  }
+
+  .principle h3 {
+    margin-top: 30px;
+    font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem);
+    font-weight: 500;
+  }
+
+  .principle p {
+    max-width: 36em;
+    margin-top: 12px;
+    font-size: 0.875rem;
+    line-height: 1.9;
+    color: var(--c-muted);
+  }
+
+  .workflow {
+    background: var(--c-white);
+  }
+
+  .workflow__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(36px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .workflow__aside {
+    position: sticky;
+    top: calc(var(--header-h) + 40px);
+  }
+
+  .workflow__aside h2 {
+    margin-top: 22px;
+    font-size: var(--text-h2);
+  }
+
+  .workflow__aside p {
+    max-width: 34em;
+    margin-top: 18px;
+    font-size: 0.9375rem;
+    line-height: 1.9;
+    color: var(--c-muted);
+  }
+
+  .workflow__link {
+    margin-top: 22px;
+  }
+
+  .workflow__list {
+    border-top: 1px solid var(--c-line-strong);
+  }
+
+  .workflow__step {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 18px;
+    padding-block: clamp(22px, 3vw, 32px);
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .workflow__index {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    line-height: 1.9;
+    color: var(--c-accent-deep);
+  }
+
+  .workflow__step h3 {
+    font-size: 1.0625rem;
+    font-weight: 500;
+  }
+
+  .workflow__step p {
+    margin-top: 9px;
+    max-width: 44em;
+    font-size: 0.875rem;
+    line-height: 1.9;
+    color: var(--c-muted);
+  }
+
+  .technical {
+    background: var(--c-deep);
+    color: var(--c-on-dark);
+  }
+
+  .technical .eyebrow {
+    color: var(--c-on-dark-muted);
+  }
+
+  .technical__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    gap: clamp(24px, 6vw, 96px);
+    align-items: end;
+  }
+
+  .technical__head h2 {
+    margin-top: 22px;
+    font-size: var(--text-h2);
+  }
+
+  .technical__head .section-lede {
+    color: var(--c-on-dark-soft);
+    font-size: var(--text-base);
+  }
+
+  .technical__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: clamp(32px, 4.5vw, 56px);
+    background: var(--c-line-dark);
+    border: 1px solid var(--c-line-dark);
+  }
+
+  .technical__item {
+    padding: clamp(22px, 2.8vw, 32px);
+    background: var(--c-deep-3);
+  }
+
+  .technical__index {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.1em;
+    color: var(--c-accent);
+  }
+
+  .technical__item h3 {
+    margin-top: 28px;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .technical__item p {
+    margin-top: 10px;
+    font-size: 0.8125rem;
+    line-height: 1.9;
+    color: var(--c-on-dark-soft);
+  }
+
+  .boundaries {
+    background: var(--c-light);
+  }
+
+  .boundaries__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(36px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .boundaries__copy h2 {
+    margin-top: 22px;
+    font-size: var(--text-h2);
+  }
+
+  .boundaries__copy p {
+    max-width: 32em;
+    margin-top: 18px;
+    font-size: 0.9375rem;
+    line-height: 1.9;
+    color: var(--c-muted);
+  }
+
+  .boundaries__list {
+    border-top: 1px solid var(--c-line-strong);
+  }
+
+  .boundaries__list li {
+    display: flex;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--c-line);
+    font-size: 0.9375rem;
+    line-height: 1.85;
+    color: var(--c-ink-soft);
+  }
+
+  .boundaries__list li span {
+    font-family: var(--font-mono);
+    color: var(--c-muted);
+  }
+
+  .team {
+    background: var(--c-white);
+  }
+
+  .team__panel {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(24px, 6vw, 96px);
+    padding: clamp(26px, 4vw, 48px);
+    border: 1px dashed var(--c-line-strong);
+    background: #fbfcfe;
+  }
+
+  .team__panel h2 {
+    margin-top: 18px;
+    font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.8rem);
+  }
+
+  .team__role {
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.9;
+    letter-spacing: 0.04em;
+    color: var(--c-muted);
+  }
+
+  .team__copy p {
+    font-size: 0.9375rem;
+    line-height: 1.9;
+    color: var(--c-muted);
+  }
+
+  .team__copy p + p {
+    margin-top: 14px;
+  }
+
+  .team__copy a {
+    color: var(--c-ink);
+    border-bottom: 1px solid var(--c-line-strong);
+    transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+  }
+
+  .team__copy a:hover {
+    color: var(--c-accent-deep);
+    border-color: var(--c-accent-deep);
+  }
+
+  @media (max-width: 900px) {
+    .workflow__inner,
+    .boundaries__inner,
+    .team__panel,
+    .technical__head {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+
+    .workflow__aside {
+      position: static;
+    }
+
+    .technical__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .philosophy__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .technical__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .workflow__step {
+      grid-template-columns: 40px minmax(0, 1fr);
+      gap: 12px;
+    }
+  }
+</style>

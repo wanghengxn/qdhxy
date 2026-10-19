@@ -1,0 +1,298 @@
+---
+import { services } from '../data/content';
+import ArrowUpRight from './ArrowUpRight.astro';
+import ProgrammaticVisual from './visuals/ProgrammaticVisual.astro';
+import GeoVisual from './visuals/GeoVisual.astro';
+import WebVisual from './visuals/WebVisual.astro';
+---
+
+<section class="section services" id="services">
+  <div class="shell">
+    <div class="services__head reveal">
+      <div class="services__head-main">
+        <p class="eyebrow">SERVICES / 核心服务</p>
+        <h2>三条能力线，<br />一套增长系统。</h2>
+      </div>
+      <div class="services__head-aside">
+        <p class="section-lede">
+          搜索增长不是单一动作。需求研究、内容架构与网站工程必须被一起设计，才能让每一个页面都成为可积累的资产。
+        </p>
+        <p class="services__range text-mono">SERVICES 01 — 03</p>
+      </div>
+    </div>
+
+    <div class="services__list">
+      {services.map((service, i) => (
+        <article
+          class:list={['service', i % 2 === 1 && 'service--flip', 'reveal']}
+          id={service.id}
+        >
+          <header class="service__meta">
+            <span class="service__index">/ {service.index}</span>
+            <span class="service__en">{service.en}</span>
+          </header>
+
+          <div class="service__body">
+            <h3>{service.zh}</h3>
+            <p class="service__problem">{service.problem}</p>
+            <p class="service__desc">{service.description}</p>
+
+            <ul class="service__bullets">
+              {service.bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+
+            <p class="service__scenario">
+              <span class="service__scenario-label">适用场景</span>
+              {service.scenario}
+            </p>
+
+            <a class="link-arrow service__link" href={`/services/${service.id}/`}>
+              {service.cta}
+              <ArrowUpRight />
+            </a>
+          </div>
+
+          <div class="service__visual" aria-hidden="false">
+            {i === 0 && <ProgrammaticVisual />}
+            {i === 1 && <GeoVisual />}
+            {i === 2 && <WebVisual />}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .services {
+    background: var(--c-light);
+    padding-top: var(--section-y);
+  }
+
+  .services__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    gap: clamp(28px, 6vw, 96px);
+    align-items: end;
+    margin-bottom: clamp(40px, 5.5vw, 76px);
+  }
+
+  .services__head h2 {
+    margin-top: 22px;
+    font-size: var(--text-h2);
+  }
+
+  .services__head-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-bottom: 6px;
+  }
+
+  .services__range {
+    color: var(--c-muted);
+    font-size: 0.625rem;
+    letter-spacing: 0.16em;
+  }
+
+  .services__list {
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .service {
+    display: grid;
+    grid-template-columns: 168px minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-areas: "meta body visual";
+    gap: clamp(24px, 4vw, 64px);
+    padding-block: clamp(44px, 6vw, 84px);
+    border-top: 1px solid var(--c-line);
+  }
+
+  .service--flip {
+    grid-template-areas: "meta visual body";
+  }
+
+  .service__meta {
+    grid-area: meta;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 7px;
+  }
+
+  .service__index {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    color: var(--c-accent-deep);
+  }
+
+  .service__en {
+    max-width: 11em;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.7;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+
+  .service__meta::after {
+    content: "";
+    width: 32px;
+    height: 1px;
+    margin-top: 10px;
+    background: var(--c-line-strong);
+  }
+
+  .service__body {
+    grid-area: body;
+  }
+
+  .service__body h3 {
+    font-size: clamp(1.5rem, 1.1rem + 1.1vw, 2rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .service__problem {
+    margin-top: 18px;
+    padding-left: 16px;
+    border-left: 1px solid var(--c-accent-deep);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--c-ink);
+  }
+
+  .service__desc {
+    margin-top: 20px;
+    font-size: 0.9375rem;
+    line-height: 1.85;
+    color: var(--c-muted);
+  }
+
+  .service__bullets {
+    margin-top: 26px;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .service__bullets li {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--c-line);
+    font-size: 0.875rem;
+    color: var(--c-ink-soft);
+  }
+
+  .service__bullets li::before {
+    content: "+";
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--c-accent-deep);
+  }
+
+  .service__scenario {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 10px;
+    margin-top: 20px;
+    font-size: 0.8125rem;
+    line-height: 1.8;
+    color: var(--c-muted);
+  }
+
+  .service__scenario-label {
+    flex: none;
+    padding: 2px 8px;
+    border: 1px solid var(--c-line-strong);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    color: var(--c-ink-soft);
+  }
+
+  .service__link {
+    margin-top: 26px;
+  }
+
+  .service__visual {
+    grid-area: visual;
+    align-self: center;
+    min-width: 0;
+  }
+
+  .service--flip .service__visual {
+    justify-self: start;
+    width: 100%;
+  }
+
+  @media (max-width: 1080px) {
+    .service,
+    .service--flip {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas:
+        "meta meta"
+        "body visual";
+      gap: 28px clamp(32px, 5vw, 64px);
+    }
+
+    .service--flip {
+      grid-template-areas:
+        "meta meta"
+        "visual body";
+    }
+
+    .service__meta {
+      flex-direction: row;
+      align-items: center;
+      gap: 16px;
+      padding-top: 0;
+    }
+
+    .service__meta::after {
+      display: none;
+    }
+
+    .service__en {
+      max-width: none;
+    }
+
+    .service__visual {
+      align-self: start;
+      padding-top: 8px;
+    }
+  }
+
+  @media (max-width: 780px) {
+    .services__head {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .service,
+    .service--flip {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "meta"
+        "body"
+        "visual";
+      gap: 28px;
+      padding-block: 44px;
+    }
+
+    .service__visual {
+      padding-top: 8px;
+      margin-top: 8px;
+      width: 100%;
+    }
+
+    .service__desc {
+      font-size: 0.9375rem;
+    }
+  }
+</style>

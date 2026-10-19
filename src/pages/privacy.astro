@@ -1,0 +1,505 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import PageMeta from '../components/PageMeta.astro';
+import { site } from '../config/site';
+
+const description =
+  '隐私政策：说明网站收集的信息、使用方式、180 天保留期限、Formspree 表单处理、Cloudflare 托管与访问统计，以及相关权利。';
+
+const { legal } = site;
+
+const legalValue = (value: string) => value || '待配置';
+const hasLegalValue = (value: string) => Boolean(value);
+---
+
+<BaseLayout title="隐私政策" description={description}>
+  <PageHero
+    eyebrow="LEGAL / 隐私政策"
+    title="隐私政策"
+    lede="本页说明你在使用联系表单、浏览页面或与我们沟通时，网站如何处理相关信息，以及你可以如何行使相关权利。"
+    crumbs={[
+      { label: '首页', href: '/' },
+      { label: '隐私政策' },
+    ]}
+  >
+    <Fragment slot="title">隐私政策</Fragment>
+    <Fragment slot="aside">
+      <PageMeta
+        items={[
+          {
+            label: '运营主体',
+            value: legalValue(legal.entityName),
+          },
+          {
+            label: '生效日期',
+            value: legalValue(legal.effectiveDate),
+          },
+          {
+            label: '适用地区',
+            value: legalValue(legal.jurisdiction),
+          },
+          {
+            label: '隐私联系',
+            value: legalValue(legal.privacyEmail),
+            href: legal.privacyEmail ? `mailto:${legal.privacyEmail}` : undefined,
+          },
+        ]}
+      />
+    </Fragment>
+  </PageHero>
+
+  <section class="privacy-section">
+    <div class="shell privacy-layout">
+      <aside class="privacy-aside">
+        <div class="privacy-notice" role="note">
+          <p class="privacy-notice__label">POLICY NOTICE / 政策说明</p>
+          <p>
+            本政策依据当前网站功能与实际配置编写：网站托管与访问统计由 Cloudflare 提供，
+            联系表单由 Formspree 接收。若上述配置发生变化，我们会同步更新本页并标注新的生效日期。
+          </p>
+        </div>
+
+        <nav class="privacy-toc" aria-label="隐私政策目录">
+          <p class="privacy-toc__label">CONTENTS / 目录</p>
+          <ol>
+            <li><a href="#scope">1. 适用范围</a></li>
+            <li><a href="#data">2. 我们收集的信息</a></li>
+            <li><a href="#purpose">3. 使用目的</a></li>
+            <li><a href="#basis">4. 处理依据</a></li>
+            <li><a href="#retention">5. 存储与保留</a></li>
+            <li><a href="#sharing">6. 共享与第三方</a></li>
+            <li><a href="#transfer">7. 跨境传输</a></li>
+            <li><a href="#rights">8. 你的权利</a></li>
+            <li><a href="#cookies">9. Cookie 与类似技术</a></li>
+            <li><a href="#minors">10. 未成年人</a></li>
+            <li><a href="#updates">11. 政策更新</a></li>
+            <li><a href="#contact">12. 联系方式</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <article class="privacy-main prose">
+        <p class="privacy-meta">
+          运营主体：
+          {hasLegalValue(legal.entityName) ? (
+            legal.entityName
+          ) : (
+            <span class="placeholder">待配置</span>
+          )}
+          <span aria-hidden="true"> · </span>
+          生效日期：
+          {hasLegalValue(legal.effectiveDate) ? (
+            legal.effectiveDate
+          ) : (
+            <span class="placeholder">待配置</span>
+          )}
+        </p>
+
+        <h2 id="scope">1. 适用范围</h2>
+        <p>
+          本政策适用于本网站及其联系表单。它不适用于通过链接访问的第三方网站或服务，
+          这些第三方有其各自的隐私政策。
+        </p>
+        <p>
+          如果具体业务、产品或其他渠道涉及不同的数据处理方式，我们会提供单独的政策或告知文本。
+        </p>
+
+        <h2 id="data">2. 我们收集的信息</h2>
+        <p>根据当前网站功能，可能涉及以下信息：</p>
+        <ul>
+          <li>
+            <strong>你主动提供的信息：</strong>
+            联系表单中的称呼、公司或网站、邮箱、希望了解的服务与项目描述。
+          </li>
+          <li>
+            <strong>通信内容：</strong>
+            你通过邮件或其他方式与我们沟通时提供的信息。
+          </li>
+          <li>
+            <strong>技术信息：</strong>
+            服务器或托管服务可能自动记录 IP 地址、浏览器类型、访问时间与请求路径等日志信息。
+          </li>
+          <li>
+            <strong>分析信息：</strong>
+            网站使用 Cloudflare Web Analytics 了解聚合访问情况，例如页面浏览量、来源与性能数据。
+            该工具不以跨站追踪或广告投放为目的，具体处理方式以 Cloudflare 的隐私说明为准。
+          </li>
+        </ul>
+        <p>
+          我们不会主动收集与业务沟通无关的敏感个人信息。请勿在表单或邮件中提交不必要的敏感数据。
+        </p>
+
+        <h2 id="purpose">3. 使用目的</h2>
+        <p>我们可能将上述信息用于：</p>
+        <ul>
+          <li>回复你的咨询，理解项目需求并评估是否适合合作；</li>
+          <li>在双方同意的情况下，提供报价、方案或项目沟通；</li>
+          <li>维护网站安全、排查错误与防止滥用；</li>
+          <li>在适用法律允许的范围内，改进网站内容与使用体验；</li>
+          <li>履行法律义务或回应有权机关的合法要求。</li>
+        </ul>
+        <p>
+          我们不会将联系表单信息用于与你的咨询无关的营销用途，除非事先取得你的同意
+          （如适用法律要求）。
+        </p>
+
+        <h2 id="basis">4. 处理依据</h2>
+        <p>
+          处理的合法性基础取决于你所在的司法辖区以及具体场景，可能包括：你的同意、
+          为回应你的请求所必需、履行合同、履行法律义务，以及我们的合法利益
+          （例如维护网站安全）。
+        </p>
+        <p>
+          在中国境内处理个人信息时，我们依据《中华人民共和国个人信息保护法》及相关法律法规，
+          在下列情形下处理信息：取得你的同意；为订立、履行你作为一方当事人的合同所必需；
+          为履行法定职责或义务所必需；以及法律法规规定的其他情形。
+        </p>
+        <p>
+          如你位于其他司法辖区，我们会在适用法律要求的范围内处理相关信息。
+          本政策不构成对特定司法辖区合规状态的单独声明。
+        </p>
+
+        <h2 id="retention">5. 存储与保留</h2>
+        <p>
+          联系表单及相关沟通信息自最后一次有效联系之日起保留
+          {legal.retentionPeriod || '180 天'}。超过保留期限后，我们会删除或匿名化处理相关信息。
+        </p>
+        <p>
+          访问日志由 Cloudflare 按其服务配置处理。如适用法律对网络日志留存另有最低期限要求，
+          我们会遵守相应规定，并在满足要求后删除或匿名化。
+        </p>
+        <p>
+          如法律法规要求更长的保留期限，或相关信息为处理争议、履行合同所必需，
+          我们会在必要范围内延长保留，并在相应目的完成后删除。
+          你也可以随时要求删除此前提供的沟通信息。
+        </p>
+
+        <h2 id="sharing">6. 共享与第三方</h2>
+        <p>
+          为运营网站与处理表单，我们可能使用第三方服务商。服务商仅在其提供服务所必需的范围内处理信息。
+          当前配置如下：
+        </p>
+
+        <div class="privacy-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">第三方类型</th>
+                <th scope="col">用途</th>
+                <th scope="col">服务商 / 状态</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>表单接收服务</td>
+                <td>接收并转发联系表单内容</td>
+                <td>{legal.formProcessor || 'Formspree'}</td>
+              </tr>
+              <tr>
+                <td>网站托管与日志</td>
+                <td>提供页面访问、安全与错误日志</td>
+                <td>{legal.hostingProvider || '待确认'}</td>
+              </tr>
+              <tr>
+                <td>访问分析</td>
+                <td>了解页面使用情况与性能</td>
+                <td>{legal.analytics || '不启用'}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          除表单接收服务外，网站托管与访问统计由 Cloudflare 提供；当前未接入广告或营销类第三方服务。
+          我们不会出售你的个人信息。如因法律程序、合并或资产转让需要披露信息，
+          我们会在适用法律允许的范围内进行。
+        </p>
+
+        <h2 id="transfer">7. 跨境传输</h2>
+        <p>
+          当前跨境处理状态：{legal.crossBorderTransfer || '是'}。
+          网站托管与访问统计由 Cloudflare 通过其全球网络提供，联系表单由 Formspree 接收；
+          相关技术信息与表单内容可能在中国境外处理。
+        </p>
+        <p>
+          我们会依据适用法律采取相应措施，并在服务商或处理地区发生变化时更新本政策。
+          如需了解具体机制，可通过第 12 节的隐私邮箱联系我们。
+        </p>
+
+        <h2 id="rights">8. 你的权利</h2>
+        <p>
+          根据《中华人民共和国个人信息保护法》及你所在地区的适用法律，你可能享有知情与决定、
+          查阅与复制、更正与补充、删除、撤回同意、限制或拒绝处理，以及在符合条件时转移个人信息的权利。
+          行使权利时，我们可能需要验证你的身份。
+        </p>
+        <p>
+          如需行使上述权利，请通过
+          <a href="#contact">第 12 节</a>
+          中的方式联系。具体权利范围与例外情形以适用法律为准。
+        </p>
+
+        <h2 id="cookies">9. Cookie 与类似技术</h2>
+        <p>
+          网站使用 Cloudflare Web Analytics 了解聚合访问情况。该工具不使用 Cookie 进行跨站追踪，
+          也不用于广告投放。
+        </p>
+        <p>
+          Cloudflare 可能为安全防护与基本运行使用必要的 Cookie 或技术日志（例如用于识别自动化流量的 Cookie）。
+          这类技术不用于分析你的浏览兴趣。网站不使用广告或营销 Cookie。
+          如果未来启用其他非必要 Cookie，我们会在启用前更新本页，并根据适用法律提供相应的告知与选择机制。
+        </p>
+
+        <h2 id="minors">10. 未成年人</h2>
+        <p>
+          本网站面向企业与合作方，不面向未成年人。我们不会有意收集未成年人的个人信息。
+          如你认为我们无意中收集了此类信息，请联系我们处理。
+        </p>
+
+        <h2 id="updates">11. 政策更新</h2>
+        <p>
+          本政策自 {legal.effectiveDate || '2020年3月6日'} 起生效。
+          当网站功能、服务商或法律要求发生变化时，本政策可能更新。
+          更新后的版本会发布在本页，并标注新的生效日期。
+        </p>
+        <p>
+          重大变更可能通过网站提示或其他适当方式告知。请定期查看本页以了解最新内容。
+        </p>
+
+        <h2 id="contact">12. 联系方式</h2>
+        <p>如对本政策或个人信息处理有疑问，可通过以下方式联系：</p>
+        <ul class="privacy-contact-list">
+          <li>
+            <span>运营主体</span>
+            {hasLegalValue(legal.entityName) ? (
+              legal.entityName
+            ) : (
+              <span class="placeholder">待配置</span>
+            )}
+          </li>
+          <li>
+            <span>注册信息</span>
+            {hasLegalValue(legal.registrationInfo) ? (
+              legal.registrationInfo
+            ) : (
+              <span class="placeholder">待配置</span>
+            )}
+          </li>
+          <li>
+            <span>地址</span>
+            {hasLegalValue(legal.address) ? (
+              legal.address
+            ) : (
+              <span class="placeholder">待配置</span>
+            )}
+          </li>
+          <li>
+            <span>隐私邮箱</span>
+            {hasLegalValue(legal.privacyEmail) ? (
+              <a href={`mailto:${legal.privacyEmail}`}>{legal.privacyEmail}</a>
+            ) : (
+              <span class="placeholder">待配置</span>
+            )}
+          </li>
+          <li>
+            <span>适用地区</span>
+            {hasLegalValue(legal.jurisdiction) ? (
+              legal.jurisdiction
+            ) : (
+              <span class="placeholder">待配置</span>
+            )}
+          </li>
+        </ul>
+
+        <p>
+          我们会在收到相关请求后的合理期限内回复。如对本政策或个人信息处理有疑问，
+          也可以通过上述隐私邮箱与我们联系。
+        </p>
+
+        <p class="privacy-final-note">
+          本政策适用于本网站当前提供的功能。若我们新增表单服务、访问分析、广告或其他
+          数据处理活动，会在启用前更新本页，并在必要时另行取得你的同意。
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .privacy-section {
+    background: var(--c-white);
+    padding-block: clamp(40px, 6vw, 80px);
+  }
+
+  .privacy-layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .privacy-aside {
+    position: sticky;
+    top: calc(var(--header-h) + 36px);
+  }
+
+  .privacy-notice {
+    padding: 16px 18px;
+    border: 1px solid var(--c-line-strong);
+    border-left: 2px solid var(--c-violet);
+    background: var(--c-light);
+  }
+
+  .privacy-notice__label {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.12em;
+    color: var(--c-muted);
+  }
+
+  .privacy-notice p:last-child {
+    margin-top: 8px;
+    font-size: 0.75rem;
+    line-height: 1.85;
+    color: var(--c-ink-soft);
+  }
+
+  .privacy-toc {
+    margin-top: 26px;
+    padding-top: 16px;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .privacy-toc__label {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.12em;
+    color: var(--c-muted);
+  }
+
+  .privacy-toc ol {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 14px;
+  }
+
+  .privacy-toc a {
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--c-ink-soft);
+    transition: color 0.2s var(--ease);
+  }
+
+  .privacy-toc a:hover {
+    color: var(--c-accent-deep);
+  }
+
+  .privacy-main {
+    max-width: 780px;
+  }
+
+  .privacy-meta {
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--c-line-strong);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.06em;
+    line-height: 1.9;
+    color: var(--c-muted);
+  }
+
+  .privacy-main h2 {
+    margin-top: 2.4em;
+  }
+
+  .privacy-main h2:first-of-type {
+    margin-top: 1.4em;
+  }
+
+  .placeholder {
+    display: inline-block;
+    padding: 0 5px;
+    border: 1px dashed var(--c-line-strong);
+    font-family: var(--font-mono);
+    font-size: 0.75em;
+    letter-spacing: 0.04em;
+    color: var(--c-muted);
+    white-space: nowrap;
+  }
+
+  .privacy-table-wrap {
+    margin-top: 1.2em;
+    overflow-x: auto;
+  }
+
+  .privacy-contact-list {
+    margin-top: 1em;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .privacy-contact-list li {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--c-line);
+    font-size: 0.875rem;
+    line-height: 1.8;
+  }
+
+  .privacy-contact-list li::before {
+    display: none;
+  }
+
+  .privacy-contact-list li > span:first-child {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.06em;
+    line-height: 2;
+    color: var(--c-muted);
+  }
+
+  .privacy-final-note {
+    margin-top: 2.4em;
+    padding: 16px 18px;
+    border: 1px solid var(--c-line-strong);
+    background: var(--c-light);
+    font-size: 0.8125rem;
+    line-height: 1.85;
+    color: var(--c-muted);
+  }
+
+  @media (max-width: 900px) {
+    .privacy-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+
+    .privacy-aside {
+      position: static;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 22px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--c-line);
+    }
+
+    .privacy-toc {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .privacy-aside {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .privacy-contact-list li {
+      grid-template-columns: 90px minmax(0, 1fr);
+      gap: 10px;
+    }
+  }
+</style>

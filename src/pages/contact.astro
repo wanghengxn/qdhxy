@@ -1,0 +1,866 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import PageMeta from '../components/PageMeta.astro';
+import ArrowRight from '../components/ArrowRight.astro';
+import { site } from '../config/site';
+
+const description =
+  '联系我们：说明你的网站现状、目标与希望了解的服务。表单在接收地址未配置时不会假装提交成功。';
+
+const hasEndpoint = Boolean(site.contact.formEndpoint);
+const email = site.contact.email;
+
+const serviceOptions = [
+  { value: 'programmatic-seo', label: '程序化 SEO' },
+  { value: 'geo', label: 'GEO / 生成式引擎优化' },
+  { value: 'website-development', label: '独立站建设' },
+  { value: 'diagnosis', label: '诊断与策略咨询' },
+  { value: 'other', label: '其他 / 还不确定' },
+];
+---
+
+<BaseLayout title="联系我们" description={description}>
+  <PageHero
+    eyebrow="CONTACT / 联系我们"
+    title="联系我们"
+    lede="告诉我们你正在面对的问题、网站现状与目标。我们会先判断问题是否清晰、机会是否成立，再讨论是否适合合作。"
+    crumbs={[
+      { label: '首页', href: '/' },
+      { label: '联系我们' },
+    ]}
+  >
+    <Fragment slot="title">
+      把问题说清楚，<br />再决定是否合作。
+    </Fragment>
+    <Fragment slot="aside">
+      <PageMeta
+        items={[
+          { label: '适合沟通', value: '网站增长、内容架构、SEO 与 GEO 相关问题' },
+          { label: '第一步', value: '说明现状与目标，不需要完整方案' },
+          { label: '回复方式', value: email ? email : '联系方式待配置', href: email ? `mailto:${email}` : undefined },
+          ...(site.contact.bookingUrl
+            ? [{ label: '预约', value: '打开预约页面', href: site.contact.bookingUrl }]
+            : []),
+        ]}
+      />
+    </Fragment>
+  </PageHero>
+
+  <section class="contact-section">
+    <div class="shell contact-layout">
+      <div class="contact-main">
+        <div class="contact-intro reveal">
+          <p class="eyebrow">PROJECT BRIEF / 项目说明</p>
+          <h2>越具体，越容易判断。</h2>
+          <p>
+            不需要写成正式提案。说明业务、网站现状与目标，以及你已经尝试过什么，
+            就足以开始一次有意义的沟通。
+          </p>
+        </div>
+
+        {!hasEndpoint && (
+          <div class="form-notice" role="note">
+            <p class="form-notice__label">FORM STATUS / 表单状态</p>
+            <p>
+              当前表单接收地址尚未配置，提交不会发送，也不会被保存。
+              我们不会把这种情况显示为提交成功。上线前需在站点配置中连接表单服务；
+              如页面已提供邮箱，也可以直接邮件联系。
+            </p>
+          </div>
+        )}
+
+        <form
+          class="contact-form reveal"
+          data-contact-form
+          data-endpoint={site.contact.formEndpoint}
+          data-email={email}
+          novalidate
+        >
+          <div class="contact-form__grid">
+            <div class="field">
+              <label for="name">
+                称呼
+                <span class="field__req" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                maxlength="80"
+                required
+                aria-required="true"
+                aria-describedby="name-error"
+              />
+              <p class="field__error" id="name-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="company">公司 / 网站</label>
+              <input
+                id="company"
+                name="company"
+                type="text"
+                autocomplete="organization"
+                aria-describedby="company-hint"
+              />
+              <p class="field__hint" id="company-hint">
+                可填写公司名称、网站域名，或留空。
+              </p>
+            </div>
+
+            <div class="field">
+              <label for="email">
+                邮箱
+                <span class="field__req" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                maxlength="254"
+                required
+                aria-required="true"
+                aria-describedby="email-error"
+              />
+              <p class="field__error" id="email-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="service">
+                希望了解的服务
+                <span class="field__req" aria-hidden="true">*</span>
+              </label>
+              <select
+                id="service"
+                name="service"
+                required
+                aria-required="true"
+                aria-describedby="service-error"
+              >
+                <option value="">请选择</option>
+                {serviceOptions.map((option) => (
+                  <option value={option.value}>{option.label}</option>
+                ))}
+              </select>
+              <p class="field__error" id="service-error" hidden></p>
+            </div>
+          </div>
+
+          <div class="field field--full">
+            <label for="message">
+              项目描述
+              <span class="field__req" aria-hidden="true">*</span>
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              rows="7"
+              maxlength="4000"
+              required
+              aria-required="true"
+              aria-describedby="message-hint message-error"
+            ></textarea>
+            <p class="field__hint" id="message-hint">
+              可以包括：业务与目标市场、网站现状、希望解决的问题、时间安排。
+            </p>
+            <p class="field__error" id="message-error" hidden></p>
+          </div>
+
+          <div class="field field--honeypot" aria-hidden="true">
+            <label for="website-check">Website check</label>
+            <input
+              id="website-check"
+              name="website_check"
+              type="text"
+              tabindex="-1"
+              autocomplete="off"
+            />
+          </div>
+
+          <div
+            class="form-summary"
+            data-form-summary
+            role="alert"
+            tabindex="-1"
+            hidden
+          ></div>
+
+          <div
+            class="form-status"
+            data-form-status
+            role="status"
+            aria-live="polite"
+            tabindex="-1"
+            hidden
+          ></div>
+
+          <div class="contact-form__actions">
+            <button class="btn btn--accent" type="submit" data-submit>
+              <span data-submit-label>发送项目说明</span>
+              <ArrowRight />
+            </button>
+            <p class="contact-form__note">
+              <span class="field__req" aria-hidden="true">*</span>
+              为必填项。提交前请确认邮箱正确。
+            </p>
+          </div>
+
+          <noscript>
+            <p class="contact-form__noscript">
+              当前表单需要 JavaScript 才能提交。请通过页面上的邮箱地址直接联系我们。
+            </p>
+          </noscript>
+        </form>
+      </div>
+
+      <aside class="contact-aside">
+        <div class="contact-aside__block reveal">
+          <p class="contact-aside__label">WHAT TO INCLUDE / 建议提供</p>
+          <ol>
+            <li>你希望解决的问题，以及为什么现在要处理。</li>
+            <li>网站地址、主要业务与目标市场。</li>
+            <li>已有的搜索、内容或技术基础。</li>
+            <li>时间安排与内部决策方式。</li>
+          </ol>
+        </div>
+
+        <div class="contact-aside__block reveal">
+          <p class="contact-aside__label">DIRECT / 直接联系</p>
+          <ul class="contact-details">
+            <li>
+              <span>EMAIL</span>
+              {email ? (
+                <a href={`mailto:${email}`}>{email}</a>
+              ) : (
+                <span class="contact-details__empty">待配置</span>
+              )}
+            </li>
+            <li>
+              <span>PHONE</span>
+              {site.contact.phone ? (
+                <a href={`tel:${site.contact.phone}`}>{site.contact.phone}</a>
+              ) : (
+                <span class="contact-details__empty">待配置</span>
+              )}
+            </li>
+            <li>
+              <span>LOCATION</span>
+              {site.contact.location ? (
+                <span>{site.contact.location}</span>
+              ) : (
+                <span class="contact-details__empty">待配置</span>
+              )}
+            </li>
+          </ul>
+          {site.contact.bookingUrl && (
+            <a class="btn btn--ghost-dark contact-aside__booking" href={site.contact.bookingUrl}>
+              预约沟通时间
+            </a>
+          )}
+        </div>
+
+        <div class="contact-aside__block reveal">
+          <p class="contact-aside__label">BEFORE YOU SEND / 请先了解</p>
+          <p class="contact-aside__note">
+            我们不会承诺搜索排名、AI 引用或具体流量结果。会在了解情况后，
+            明确说明哪些可以判断、哪些需要更多信息，以及哪些事情我们不做。
+          </p>
+          <a class="link-arrow" href="/about/">
+            了解我们的边界
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+
+  if (form) {
+    type FieldName = 'name' | 'email' | 'service' | 'message';
+
+    const summary = form.querySelector<HTMLElement>('[data-form-summary]');
+    const status = form.querySelector<HTMLElement>('[data-form-status]');
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]');
+    const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]');
+    const honeypot = form.querySelector<HTMLInputElement>(
+      'input[name="website_check"]'
+    );
+
+    const endpoint = (form.dataset.endpoint ?? '').trim();
+    const email = (form.dataset.email ?? '').trim();
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    const fieldConfig: Record<
+      FieldName,
+      { label: string; validate: (value: string) => string | null }
+    > = {
+      name: {
+        label: '称呼',
+        validate: (value) => {
+          if (!value) return '请填写你的称呼。';
+          if (value.length > 80) return '称呼请控制在 80 个字符以内。';
+          return null;
+        },
+      },
+      email: {
+        label: '邮箱',
+        validate: (value) => {
+          if (!value) return '请填写邮箱地址。';
+          if (!emailPattern.test(value)) return '邮箱格式看起来不正确。';
+          return null;
+        },
+      },
+      service: {
+        label: '希望了解的服务',
+        validate: (value) => (!value ? '请选择希望了解的服务。' : null),
+      },
+      message: {
+        label: '项目描述',
+        validate: (value) => {
+          if (!value) return '请简单描述你的项目。';
+          if (value.length < 20)
+            return '请至少写 20 个字符，说明项目背景与目标。';
+          if (value.length > 4000)
+            return '项目描述请控制在 4000 个字符以内。';
+          return null;
+        },
+      },
+    };
+
+    const getField = (name: FieldName) =>
+      form.elements.namedItem(name) as
+        | HTMLInputElement
+        | HTMLSelectElement
+        | HTMLTextAreaElement
+        | null;
+
+    const setError = (name: FieldName, message: string | null) => {
+      const field = getField(name);
+      const error = document.getElementById(`${name}-error`);
+      if (!field || !error) return;
+
+      if (message) {
+        field.setAttribute('aria-invalid', 'true');
+        error.textContent = message;
+        error.hidden = false;
+      } else {
+        field.removeAttribute('aria-invalid');
+        error.textContent = '';
+        error.hidden = true;
+      }
+    };
+
+    const validate = () => {
+      const errors: { label: string; message: string }[] = [];
+
+      (Object.keys(fieldConfig) as FieldName[]).forEach((name) => {
+        const config = fieldConfig[name];
+        const value = getField(name)?.value.trim() ?? '';
+        const message = config.validate(value);
+        setError(name, message);
+        if (message) errors.push({ label: config.label, message });
+      });
+
+      return errors;
+    };
+
+    const showStatus = (
+      kind: 'success' | 'warning' | 'error',
+      title: string,
+      body: string,
+      link?: { label: string; href: string }
+    ) => {
+      if (!status) return;
+
+      status.className = 'form-status';
+      if (kind === 'warning') status.classList.add('is-warning');
+      if (kind === 'error') status.classList.add('is-error');
+
+      status.textContent = '';
+
+      const heading = document.createElement('strong');
+      heading.textContent = title;
+
+      const paragraph = document.createElement('p');
+      paragraph.textContent = body;
+
+      if (link) {
+        paragraph.append(' ');
+        const anchor = document.createElement('a');
+        anchor.href = link.href;
+        anchor.textContent = link.label;
+        paragraph.append(anchor);
+      }
+
+      status.append(heading, paragraph);
+      status.hidden = false;
+      status.focus();
+    };
+
+    const showSummary = (errors: { label: string; message: string }[]) => {
+      if (!summary) return;
+
+      summary.textContent = '';
+
+      const heading = document.createElement('p');
+      heading.textContent = '请检查以下字段：';
+
+      const list = document.createElement('ul');
+      errors.forEach((error) => {
+        const item = document.createElement('li');
+        item.textContent = `${error.label}：${error.message}`;
+        list.append(item);
+      });
+
+      summary.append(heading, list);
+      summary.hidden = false;
+      summary.focus();
+    };
+
+    const clearFieldError = (target: EventTarget | null) => {
+      if (!(target instanceof HTMLElement)) return;
+      const name = target.getAttribute('name') as FieldName | null;
+      if (name && name in fieldConfig) setError(name, null);
+    };
+
+    form.addEventListener('input', (event) => clearFieldError(event.target));
+    form.addEventListener('change', (event) => clearFieldError(event.target));
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      if (summary) summary.hidden = true;
+      if (status) status.hidden = true;
+
+      const errors = validate();
+      if (errors.length > 0) {
+        showSummary(errors);
+        return;
+      }
+
+      if (!endpoint) {
+        showStatus(
+          'warning',
+          '表单尚未连接',
+          '当前提交不会发送，也不会被保存。我们不会把未发送的表单显示为提交成功。请先通过其他方式联系，或等待接收地址配置完成。',
+          email ? { label: '发送邮件', href: `mailto:${email}` } : undefined
+        );
+        return;
+      }
+
+      if (honeypot?.value) return;
+
+      if (submit) submit.disabled = true;
+      if (submitLabel) submitLabel.textContent = '正在提交…';
+
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+
+        if (!response.ok) {
+          throw new Error(`Request failed with status ${response.status}`);
+        }
+
+        form.reset();
+        (Object.keys(fieldConfig) as FieldName[]).forEach((name) =>
+          setError(name, null)
+        );
+
+        showStatus(
+          'success',
+          '已收到你的信息。',
+          '感谢你的说明。我们会通过你提供的邮箱回复。'
+        );
+      } catch {
+        showStatus(
+          'error',
+          '提交没有完成。',
+          '可能是网络或表单服务暂时不可用。请稍后重试。',
+          email ? { label: '改为发送邮件', href: `mailto:${email}` } : undefined
+        );
+      } finally {
+        if (submit) submit.disabled = false;
+        if (submitLabel) submitLabel.textContent = '发送项目说明';
+      }
+    });
+  }
+</script>
+
+<style>
+  .contact-section {
+    background: var(--c-light);
+    padding-block: clamp(40px, 6vw, 80px);
+  }
+
+  .contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    gap: clamp(36px, 6vw, 88px);
+    align-items: start;
+  }
+
+  .contact-main {
+    min-width: 0;
+  }
+
+  .contact-intro h2 {
+    margin-top: 20px;
+    font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.2rem);
+  }
+
+  .contact-intro > p {
+    max-width: 44em;
+    margin-top: 16px;
+    font-size: 0.9375rem;
+    line-height: 1.9;
+    color: var(--c-muted);
+  }
+
+  .form-notice {
+    margin-top: 28px;
+    padding: 18px 20px;
+    border: 1px solid var(--c-line-strong);
+    border-left: 2px solid var(--c-violet);
+    background: var(--c-white);
+  }
+
+  .form-notice__label {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.12em;
+    color: var(--c-muted);
+  }
+
+  .form-notice p:last-child {
+    margin-top: 8px;
+    font-size: 0.8125rem;
+    line-height: 1.85;
+    color: var(--c-ink-soft);
+  }
+
+  .contact-form {
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid var(--c-line-strong);
+  }
+
+  .contact-form__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .field--full {
+    margin-top: 22px;
+  }
+
+  .field label {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--c-ink);
+  }
+
+  .field__req {
+    color: var(--c-error);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid var(--c-line-strong);
+    border-radius: var(--radius-xs);
+    background: var(--c-white);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--c-ink);
+    transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+
+  .field textarea {
+    min-height: 170px;
+    resize: vertical;
+  }
+
+  .field select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--c-muted) 50%),
+      linear-gradient(135deg, var(--c-muted) 50%, transparent 50%);
+    background-position:
+      calc(100% - 17px) 50%,
+      calc(100% - 12px) 50%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 34px;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--c-accent-deep);
+    box-shadow: 0 0 0 3px var(--c-accent-soft);
+  }
+
+  .field input[aria-invalid="true"],
+  .field select[aria-invalid="true"],
+  .field textarea[aria-invalid="true"] {
+    border-color: var(--c-error);
+  }
+
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: #98a1b2;
+  }
+
+  .field__hint {
+    font-size: 0.6875rem;
+    line-height: 1.7;
+    color: var(--c-muted);
+  }
+
+  .field__error {
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--c-error);
+  }
+
+  .field--honeypot {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .form-summary {
+    margin-top: 22px;
+    padding: 13px 16px;
+    border: 1px solid var(--c-error);
+    background: #fdf5f4;
+    font-size: 0.8125rem;
+    line-height: 1.8;
+    color: var(--c-error);
+  }
+
+  .form-summary ul {
+    margin-top: 6px;
+    padding-left: 16px;
+  }
+
+  .form-summary li {
+    list-style: disc;
+  }
+
+  .form-status {
+    margin-top: 22px;
+    padding: 15px 18px;
+    border: 1px solid var(--c-line-strong);
+    border-left: 2px solid var(--c-accent-deep);
+    background: var(--c-white);
+    font-size: 0.875rem;
+    line-height: 1.85;
+    color: var(--c-ink-soft);
+  }
+
+  .form-status.is-warning {
+    border-left-color: var(--c-violet);
+  }
+
+  .form-status.is-error {
+    border-left-color: var(--c-error);
+  }
+
+  .form-status strong {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 500;
+    color: var(--c-ink);
+  }
+
+  .form-status a {
+    color: var(--c-ink);
+    border-bottom: 1px solid var(--c-line-strong);
+  }
+
+  .contact-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .contact-form__actions .btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+  }
+
+  .contact-form__note {
+    font-size: 0.6875rem;
+    line-height: 1.7;
+    color: var(--c-muted);
+  }
+
+  .contact-form__noscript {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border: 1px solid var(--c-line-strong);
+    font-size: 0.8125rem;
+    line-height: 1.8;
+    color: var(--c-muted);
+  }
+
+  .contact-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .contact-aside__block {
+    padding-top: 16px;
+    border-top: 1px solid var(--c-line-strong);
+  }
+
+  .contact-aside__label {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.12em;
+    color: var(--c-muted);
+  }
+
+  .contact-aside__block ol {
+    margin-top: 14px;
+    counter-reset: contact-list;
+  }
+
+  .contact-aside__block ol li {
+    counter-increment: contact-list;
+    position: relative;
+    padding: 8px 0 8px 26px;
+    border-bottom: 1px solid var(--c-line);
+    font-size: 0.8125rem;
+    line-height: 1.8;
+    color: var(--c-ink-soft);
+  }
+
+  .contact-aside__block ol li::before {
+    content: counter(contact-list, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    line-height: 2.1;
+    color: var(--c-accent-deep);
+  }
+
+  .contact-details {
+    margin-top: 14px;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .contact-details li {
+    display: grid;
+    grid-template-columns: 68px minmax(0, 1fr);
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--c-line);
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    color: var(--c-ink-soft);
+  }
+
+  .contact-details li > span:first-child {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.1em;
+    line-height: 2;
+    color: var(--c-muted);
+  }
+
+  .contact-details a {
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+  }
+
+  .contact-details a:hover {
+    color: var(--c-accent-deep);
+    border-color: var(--c-accent-deep);
+  }
+
+  .contact-details__empty {
+    color: var(--c-muted);
+  }
+
+  .contact-aside__booking {
+    margin-top: 18px;
+    width: 100%;
+  }
+
+  .contact-aside__note {
+    margin-top: 14px;
+    font-size: 0.8125rem;
+    line-height: 1.9;
+    color: var(--c-muted);
+  }
+
+  .contact-aside__block .link-arrow {
+    margin-top: 14px;
+  }
+
+  @media (max-width: 900px) {
+    .contact-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+
+    .contact-aside {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .contact-form__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contact-aside {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contact-form__actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .contact-form__actions .btn {
+      justify-content: center;
+    }
+  }
+</style>

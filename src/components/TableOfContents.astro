@@ -1,0 +1,72 @@
+---
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: Heading[];
+  label?: string;
+}
+
+const { headings, label = '本文目录' } = Astro.props;
+const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+{items.length > 1 && (
+  <nav class="toc" aria-label={label}>
+    <p class="toc__label">{label}</p>
+    <ol>
+      {items.map((item) => (
+        <li class:list={['toc__item', item.depth === 3 && 'toc__item--sub']}>
+          <a href={`#${item.slug}`}>{item.text}</a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}
+
+<style>
+  .toc {
+    border-top: 1px solid var(--c-line-strong);
+    padding-top: 16px;
+  }
+
+  .toc__label {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+
+  .toc ol {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 16px;
+  }
+
+  .toc__item a {
+    display: block;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--c-ink-soft);
+    transition: color 0.2s var(--ease);
+  }
+
+  .toc__item a:hover {
+    color: var(--c-accent-deep);
+  }
+
+  .toc__item--sub {
+    padding-left: 14px;
+    border-left: 1px solid var(--c-line);
+  }
+
+  .toc__item--sub a {
+    font-size: 0.75rem;
+    color: var(--c-muted);
+  }
+</style>

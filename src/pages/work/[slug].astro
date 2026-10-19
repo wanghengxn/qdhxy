@@ -1,0 +1,603 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import PageMeta from '../../components/PageMeta.astro';
+import PageCTA from '../../components/PageCTA.astro';
+import ArrowUpRight from '../../components/ArrowUpRight.astro';
+import { workCases, type WorkCase } from '../../data/work';
+import { site } from '../../config/site';
+
+export function getStaticPaths() {
+  return workCases.map((item) => ({
+    params: { slug: item.slug },
+    props: { item },
+  }));
+}
+
+interface Props {
+  item: WorkCase;
+}
+
+const { item } = Astro.props;
+const otherCases = workCases.filter((entry) => entry.slug !== item.slug);
+
+const pageUrl = new URL(`/work/${item.slug}/`, site.siteUrl).toString();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: item.title,
+  description: item.summary,
+  url: pageUrl,
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': pageUrl,
+  },
+  about: item.industry,
+  author: {
+    '@type': 'Organization',
+    name: site.brandName,
+    url: site.siteUrl,
+  },
+};
+---
+
+<BaseLayout title={item.title} description={item.summary} jsonLd={jsonLd}>
+  <PageHero
+    eyebrow={`CASE ${item.index} / ${item.statusLabel}`}
+    title={item.title}
+    lede={item.summary}
+    crumbs={[
+      { label: '首页', href: '/' },
+      { label: '成功案例', href: '/work/' },
+      { label: item.title },
+    ]}
+  >
+    <Fragment slot="title">{item.title}</Fragment>
+    <Fragment slot="aside">
+      <PageMeta
+        items={[
+          { label: '项目', value: item.client },
+          { label: '网站', value: item.domain, href: item.url },
+          { label: '行业', value: item.industry },
+          { label: '服务', value: item.services.join(' / ') },
+          { label: '周期', value: item.period },
+          { label: '状态', value: item.statusLabel },
+        ]}
+      />
+    </Fragment>
+  </PageHero>
+
+  <section class="case-body">
+    <div class="shell">
+      <div class="case-layout">
+        <aside class="case-aside">
+          <div class="case-aside__block">
+            <p class="case-aside__label">PROJECT OVERVIEW / 项目概览</p>
+            <dl class="case-aside__meta">
+              <div>
+                <dt>行业</dt>
+                <dd>{item.industry}</dd>
+              </div>
+              <div>
+                <dt>服务</dt>
+                <dd>{item.services.join(' / ')}</dd>
+              </div>
+              <div>
+                <dt>周期</dt>
+                <dd>{item.period}</dd>
+              </div>
+              <div>
+                <dt>状态</dt>
+                <dd>{item.statusLabel}</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="case-aside__block">
+            <p class="case-aside__label">CONTENTS / 本页内容</p>
+            <ol class="case-aside__toc">
+              <li><a href="#context">背景</a></li>
+              <li><a href="#diagnosis">诊断</a></li>
+              <li><a href="#strategy">策略</a></li>
+              <li><a href="#implementation">实施</a></li>
+              <li><a href="#results">结果</a></li>
+            </ol>
+          </div>
+
+          <a
+            class="case-aside__live"
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            访问网站
+            <ArrowUpRight />
+          </a>
+
+          <a class="case-aside__back" href="/work/">
+            返回案例目录
+            <ArrowUpRight />
+          </a>
+        </aside>
+
+        <div class="case-content">
+          <section id="context" class="case-section">
+            <p class="case-section__label">01 / CONTEXT</p>
+            <h2>项目背景</h2>
+            <div class="case-section__prose">
+              {item.context.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+          </section>
+
+          <section id="diagnosis" class="case-section">
+            <p class="case-section__label">02 / DIAGNOSIS</p>
+            <h2>问题诊断</h2>
+            <ol class="case-points">
+              {item.diagnosis.map((point, i) => (
+                <li>
+                  <span class="case-points__index">{String(i + 1).padStart(2, '0')}</span>
+                  <p>{point}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section id="strategy" class="case-section">
+            <p class="case-section__label">03 / STRATEGY</p>
+            <h2>策略</h2>
+            <div class="case-strategy">
+              {item.strategy.map((block) => (
+                <article>
+                  <h3>{block.title}</h3>
+                  <p>{block.body}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section id="implementation" class="case-section">
+            <p class="case-section__label">04 / IMPLEMENTATION</p>
+            <h2>实施</h2>
+            <ol class="case-timeline">
+              {item.implementation.map((step) => (
+                <li>
+                  <span class="case-timeline__phase">{step.phase}</span>
+                  <div>
+                    <h3>{step.title}</h3>
+                    <p>{step.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section id="results" class="case-section">
+            <p class="case-section__label">05 / RESULTS</p>
+            <h2>结果</h2>
+            <div class="case-results">
+              {item.results.map((result) => (
+                <div class="case-result">
+                  <p class="case-result__label">{result.label}</p>
+                  <p class="case-result__value">{result.value}</p>
+                  <p class="case-result__note">{result.note}</p>
+                </div>
+              ))}
+            </div>
+            <p class="case-disclaimer">{item.disclaimer}</p>
+          </section>
+
+          {otherCases.length > 0 && (
+            <div class="case-next">
+              <p class="case-next__label">NEXT / 其他案例</p>
+              <ul>
+                {otherCases.map((entry) => (
+                  <li>
+                    <a href={`/work/${entry.slug}/`}>
+                      <span>{entry.title}</span>
+                      <span>{entry.statusLabel}</span>
+                      <ArrowUpRight />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div class="case-back">
+            <a class="link-arrow" href="/work/">
+              返回案例目录
+              <ArrowUpRight />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <PageCTA
+    title="想做一个类似的英文内容站？"
+    body="每个细分领域的起点不同。先说明目标市场、现有站点或选题方向，我们会判断页面结构是否成立，以及需要多少内容支撑。"
+    secondaryLabel="了解服务"
+    secondaryHref="/services/"
+  />
+</BaseLayout>
+
+<style>
+  .case-body {
+    background: var(--c-white);
+    padding-block: clamp(36px, 5vw, 64px) clamp(56px, 8vw, 96px);
+  }
+
+  .case-layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .case-aside {
+    position: sticky;
+    top: calc(var(--header-h) + 36px);
+  }
+
+  .case-aside__block + .case-aside__block {
+    margin-top: 28px;
+  }
+
+  .case-aside__label {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.12em;
+    color: var(--c-muted);
+  }
+
+  .case-aside__meta {
+    margin-top: 12px;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .case-aside__meta div {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .case-aside__meta dt {
+    flex: none;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    color: var(--c-muted);
+  }
+
+  .case-aside__meta dd {
+    margin: 0;
+    font-size: 0.75rem;
+    overflow-wrap: anywhere;
+    color: var(--c-ink-soft);
+    text-align: right;
+  }
+
+  .case-aside__toc {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .case-aside__toc a {
+    font-size: 0.8125rem;
+    color: var(--c-ink-soft);
+    transition: color 0.2s var(--ease);
+  }
+
+  .case-aside__toc a:hover {
+    color: var(--c-accent-deep);
+  }
+
+  .case-aside__live {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 28px;
+    padding: 12px 14px;
+    border: 1px solid var(--c-line-strong);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--c-ink);
+    transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+
+  .case-aside__live:hover {
+    border-color: var(--c-accent-deep);
+    color: var(--c-accent-deep);
+  }
+
+  .case-aside__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 18px;
+    font-size: 0.75rem;
+    color: var(--c-muted);
+    transition: color 0.2s var(--ease);
+  }
+
+  .case-aside__back:hover {
+    color: var(--c-accent-deep);
+  }
+
+  .case-content {
+    min-width: 0;
+  }
+
+  .case-section {
+    padding-bottom: clamp(40px, 5vw, 64px);
+    margin-bottom: clamp(40px, 5vw, 64px);
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .case-section:last-of-type {
+    border-bottom: 0;
+  }
+
+  .case-section__label {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    color: var(--c-accent-deep);
+  }
+
+  .case-section h2 {
+    margin-top: 12px;
+    font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  }
+
+  .case-section__prose {
+    max-width: 48em;
+    margin-top: 22px;
+  }
+
+  .case-section__prose p {
+    font-size: 1rem;
+    line-height: 1.95;
+    color: var(--c-ink-soft);
+  }
+
+  .case-section__prose p + p {
+    margin-top: 1em;
+  }
+
+  .case-points {
+    max-width: 48em;
+    margin-top: 24px;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .case-points li {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .case-points__index {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    line-height: 2.1;
+    color: var(--c-muted);
+  }
+
+  .case-points p {
+    font-size: 0.9375rem;
+    line-height: 1.9;
+    color: var(--c-ink-soft);
+  }
+
+  .case-strategy {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: 24px;
+    background: var(--c-line);
+    border: 1px solid var(--c-line);
+  }
+
+  .case-strategy article {
+    padding: clamp(18px, 2.4vw, 26px);
+    background: var(--c-light);
+  }
+
+  .case-strategy h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.55;
+  }
+
+  .case-strategy p {
+    margin-top: 10px;
+    font-size: 0.8125rem;
+    line-height: 1.9;
+    color: var(--c-muted);
+  }
+
+  .case-timeline {
+    max-width: 50em;
+    margin-top: 24px;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .case-timeline li {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 18px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .case-timeline__phase {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    line-height: 1.9;
+    color: var(--c-accent-deep);
+  }
+
+  .case-timeline h3 {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .case-timeline p {
+    margin-top: 8px;
+    font-size: 0.875rem;
+    line-height: 1.9;
+    color: var(--c-muted);
+  }
+
+  .case-results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: 24px;
+    background: var(--c-line);
+    border: 1px solid var(--c-line);
+  }
+
+  .case-result {
+    padding: clamp(20px, 2.6vw, 28px);
+    background: var(--c-light);
+  }
+
+  .case-result__label {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.1em;
+    color: var(--c-muted);
+  }
+
+  .case-result__value {
+    margin-top: 20px;
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+    font-weight: 500;
+    color: var(--c-ink);
+  }
+
+  .case-result__note {
+    margin-top: 8px;
+    font-size: 0.75rem;
+    line-height: 1.8;
+    color: var(--c-muted);
+  }
+
+  .case-disclaimer {
+    max-width: 54em;
+    margin-top: 20px;
+    padding-left: 14px;
+    border-left: 1px solid var(--c-line-strong);
+    font-size: 0.75rem;
+    line-height: 1.85;
+    color: var(--c-muted);
+  }
+
+  .case-next {
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px solid var(--c-line-strong);
+  }
+
+  .case-next__label {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.12em;
+    color: var(--c-muted);
+  }
+
+  .case-next ul {
+    margin-top: 14px;
+  }
+
+  .case-next a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--c-line);
+    font-size: 0.875rem;
+  }
+
+  .case-next a span:first-child {
+    font-weight: 500;
+    color: var(--c-ink);
+  }
+
+  .case-next a span:nth-child(2) {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.08em;
+    color: var(--c-muted);
+  }
+
+  .case-next a svg {
+    color: var(--c-muted);
+  }
+
+  .case-back {
+    margin-top: 32px;
+  }
+
+  @media (max-width: 900px) {
+    .case-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+
+    .case-aside {
+      position: static;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--c-line);
+    }
+
+    .case-aside__block + .case-aside__block {
+      margin-top: 0;
+    }
+
+    .case-aside__live,
+    .case-aside__back {
+      grid-column: 1 / -1;
+      margin-top: 0;
+    }
+
+    .case-strategy {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .case-aside {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
+    }
+
+    .case-results {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .case-next a {
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+
+    .case-next a span:nth-child(2) {
+      margin-left: 0;
+    }
+  }
+</style>

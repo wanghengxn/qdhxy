@@ -1,0 +1,372 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import PageMeta from '../../components/PageMeta.astro';
+import PageCTA from '../../components/PageCTA.astro';
+import ArrowUpRight from '../../components/ArrowUpRight.astro';
+import { workCases } from '../../data/work';
+
+const description =
+  '成功案例：四个已上线的英文 SEO 站点，覆盖宠物护理、家居收纳、宠物纪念与电子连接器制造。以公开可观察的站点结构说明选题、内容架构与实施范围。';
+
+const caseStructure = [
+  {
+    index: '01',
+    title: '背景',
+    body: '客户所处的阶段、目标与约束。先说明问题发生在什么环境里。',
+  },
+  {
+    index: '02',
+    title: '诊断',
+    body: '进入项目时发现的关键阻塞点，以及当时可核对的数据基线。',
+  },
+  {
+    index: '03',
+    title: '策略',
+    body: '为什么选择这条路径，如何在多个方向中取舍。',
+  },
+  {
+    index: '04',
+    title: '实施',
+    body: '实际完成了什么，遇到了什么问题，如何调整。',
+  },
+  {
+    index: '05',
+    title: '结果',
+    body: '只呈现可核对的事实与数据，并说明口径与统计周期。',
+  },
+];
+
+const principles = [
+  {
+    title: '事实优先',
+    body: '客户名称、Logo、业务数据与截图，均需在获得明确授权后发布。自有项目也只描述可以公开访问的页面与实施范围。',
+  },
+  {
+    title: '数据可核对',
+    body: '结果数据必须说明来源、口径与统计周期，并区分项目动作、季节性因素与外部变化。无法核对的数据不展示。',
+  },
+  {
+    title: '不美化过程',
+    body: '真实项目通常包含试错与调整。我们不会把实施过程写成一次成功的直线，也不会隐藏影响结论的限制条件。',
+  },
+];
+
+const publishedCases = workCases;
+---
+
+<BaseLayout title="成功案例" description={description}>
+  <PageHero
+    eyebrow="SELECTED WORK / 成功案例"
+    title="成功案例"
+    lede="以下四个英文 SEO 站点覆盖宠物护理、家居收纳、宠物纪念与电子连接器制造。案例只描述可公开观察的页面结构与实施范围；流量、排名、收入与询盘数据未经核对的不作展示。"
+    crumbs={[
+      { label: '首页', href: '/' },
+      { label: '成功案例' },
+    ]}
+  >
+    <Fragment slot="title">
+      用结构解决问题，<br />用证据说明结果。
+    </Fragment>
+    <Fragment slot="aside">
+      <PageMeta
+        items={[
+          { label: '已发布案例', value: `${publishedCases.length} 个` },
+          { label: '案例类型', value: 'SEO 内容站 / B2B 站点' },
+          { label: '变现方式', value: 'Affiliate / B2B 询盘' },
+          { label: '展示原则', value: '不虚构流量、排名与收入' },
+        ]}
+      />
+    </Fragment>
+  </PageHero>
+
+  <section class="section structure">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">CASE STRUCTURE / 案例结构</p>
+        <h2>一个案例，<br />应该经得起追问。</h2>
+        <p class="section-lede">
+          我们不把案例写成成功学。每一个项目页面都按同一套结构组织，
+          让读者可以判断方法是否适用于自己的情况。
+        </p>
+      </div>
+
+      <ol class="structure__list">
+        {caseStructure.map((item) => (
+          <li class="structure__item reveal">
+            <span class="structure__index">{item.index}</span>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section case-list">
+    <div class="shell">
+      <div class="case-list__head reveal">
+        <div>
+          <p class="eyebrow">ARCHIVE / 案例目录</p>
+          <h2>{publishedCases.length > 0 ? '已发布案例' : '案例目录准备中'}</h2>
+        </div>
+        <p class="case-list__note">
+          当前公开案例：{publishedCases.length} 个，均为已上线的英文 SEO 站点。
+          点击进入案例，查看选题判断、内容架构与实施范围。
+        </p>
+      </div>
+
+      <div class="case-grid">
+        {publishedCases.map((item) => (
+          <a class="case-card reveal" href={`/work/${item.slug}/`}>
+            <div class="case-card__top">
+              <span>CASE / {item.index}</span>
+              <span>{item.industry}</span>
+            </div>
+            <h3>{item.title}</h3>
+            <p>{item.summary}</p>
+            <div class="case-card__footer">
+              <span class="case-card__domain">{item.domain}</span>
+              <span class="case-card__link">
+                阅读案例
+                <ArrowUpRight />
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section principles">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">PRINCIPLES / 发布原则</p>
+        <h2>宁可少一个案例，<br />不编一个故事。</h2>
+      </div>
+
+      <div class="principles__grid">
+        {principles.map((item, i) => (
+          <article class="principle reveal">
+            <span class="principle__index">/ {String(i + 1).padStart(2, '0')}</span>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <PageCTA
+    title="你的业务，适合做哪种搜索增长？"
+    body="无论是英文内容站还是 B2B 制造商站点，都可以先从选题、意图分组与页面地图开始判断。"
+    secondaryLabel="了解服务"
+    secondaryHref="/services/"
+  />
+</BaseLayout>
+
+<style>
+  .structure {
+    background: var(--c-light);
+  }
+
+  .structure__list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: clamp(32px, 4.5vw, 56px);
+    background: var(--c-line);
+    border: 1px solid var(--c-line);
+  }
+
+  .structure__item {
+    padding: clamp(20px, 2.6vw, 30px);
+    background: var(--c-white);
+  }
+
+  .structure__index {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    color: var(--c-accent-deep);
+  }
+
+  .structure__item h3 {
+    margin-top: 30px;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .structure__item p {
+    margin-top: 10px;
+    font-size: 0.78125rem;
+    line-height: 1.9;
+    color: var(--c-muted);
+  }
+
+  .case-list {
+    background: var(--c-white);
+  }
+
+  .case-list__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    gap: clamp(24px, 6vw, 96px);
+    align-items: end;
+  }
+
+  .case-list__head h2 {
+    margin-top: 22px;
+    font-size: var(--text-h2);
+  }
+
+  .case-list__note {
+    max-width: 36em;
+    padding-bottom: 6px;
+    font-size: 0.8125rem;
+    line-height: 1.9;
+    color: var(--c-muted);
+  }
+
+  .case-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: clamp(32px, 4.5vw, 56px);
+  }
+
+  .case-card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(24px, 3vw, 32px);
+    border: 1px solid var(--c-line);
+    color: inherit;
+    transition: border-color 0.25s var(--ease);
+  }
+
+  .case-card:hover {
+    border-color: var(--c-accent-deep);
+  }
+
+  .case-card__top {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.1em;
+    color: var(--c-muted);
+  }
+
+  .case-card h3 {
+    margin-top: 32px;
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+
+  .case-card p {
+    margin-top: 12px;
+    font-size: 0.875rem;
+    line-height: 1.9;
+    color: var(--c-muted);
+  }
+
+  .case-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: auto;
+    padding-top: 24px;
+  }
+
+  .case-card__domain {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.06em;
+    color: var(--c-muted);
+  }
+
+  .case-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .principles {
+    background: var(--c-light);
+  }
+
+  .principles__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 4vw, 56px);
+    margin-top: clamp(32px, 4.5vw, 56px);
+  }
+
+  .principle {
+    padding-top: 16px;
+    border-top: 1px solid var(--c-line-strong);
+  }
+
+  .principle__index {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    color: var(--c-accent-deep);
+  }
+
+  .principle h3 {
+    margin-top: 20px;
+    font-size: 1.0625rem;
+    font-weight: 500;
+  }
+
+  .principle p {
+    margin-top: 10px;
+    font-size: 0.875rem;
+    line-height: 1.9;
+    color: var(--c-muted);
+  }
+
+  @media (max-width: 1000px) {
+    .structure__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .structure__item:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .case-list__head {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .principles__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .structure__list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .structure__item:last-child {
+      grid-column: auto;
+    }
+
+    .case-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,63 @@
+---
+interface MetaItem {
+  label: string;
+  value: string;
+  href?: string;
+}
+
+interface Props {
+  items: MetaItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<dl class="page-meta">
+  {items.map((item) => (
+    <div class="page-meta__row">
+      <dt>{item.label}</dt>
+      <dd>
+        {item.href ? <a href={item.href}>{item.value}</a> : item.value}
+      </dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .page-meta {
+    border-top: 1px solid var(--c-line-dark);
+  }
+
+  .page-meta__row {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 14px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--c-line-dark);
+  }
+
+  .page-meta dt {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.12em;
+    line-height: 1.9;
+    color: var(--c-on-dark-muted);
+  }
+
+  .page-meta dd {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.75;
+    color: var(--c-on-dark-soft);
+  }
+
+  .page-meta dd a {
+    border-bottom: 1px solid rgba(85, 214, 210, 0.4);
+    color: var(--c-accent);
+    transition: border-color 0.2s var(--ease);
+  }
+
+  .page-meta dd a:hover {
+    border-color: var(--c-accent);
+  }
+</style>

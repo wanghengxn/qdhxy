@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArrowUpRight from '../components/ArrowUpRight.astro';
+
+const description = '页面不存在或已被移动。你可以返回首页，或继续浏览服务与洞察文章。';
+
+const routes = [
+  {
+    label: '返回首页',
+    href: '/',
+    note: '从网站结构与服务概览开始。',
+  },
+  {
+    label: '查看服务',
+    href: '/services/',
+    note: '程序化 SEO、GEO 与独立站建设。',
+  },
+  {
+    label: '阅读洞察文章',
+    href: '/insights/',
+    note: '关于搜索、AI 引用与网站工程的判断。',
+  },
+];
+---
+
+<BaseLayout title="页面不存在" description={description} noindex>
+  <section class="not-found">
+    <div class="shell not-found__inner">
+      <p class="not-found__code" aria-hidden="true">404</p>
+      <p class="eyebrow">NOT FOUND / 页面不存在</p>
+      <h1>这个地址没有对应的页面。</h1>
+      <p class="not-found__lede">
+        链接可能已经失效，或者地址输入有误。网站目前仍在建设中，部分内容可能尚未发布。
+        你可以从下面的入口继续浏览。
+      </p>
+
+      <ul class="not-found__routes">
+        {routes.map((route) => (
+          <li>
+            <a href={route.href}>
+              <span class="not-found__route-main">
+                {route.label}
+                <ArrowUpRight />
+              </span>
+              <span class="not-found__route-note">{route.note}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <p class="not-found__hint">
+        如果你是从站内链接来到这里的，欢迎通过
+        <a href="/contact/">联系页面</a>
+        告诉我们具体地址，我们会尽快修正。
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    background: var(--c-light);
+    padding-block: clamp(56px, 10vw, 132px);
+  }
+
+  .not-found__inner {
+    max-width: 760px;
+  }
+
+  .not-found__code {
+    font-family: var(--font-mono);
+    font-size: clamp(72px, 14vw, 148px);
+    font-weight: 300;
+    line-height: 0.85;
+    letter-spacing: -0.06em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(23, 32, 51, 0.22);
+  }
+
+  .not-found__inner .eyebrow {
+    margin-top: clamp(28px, 4vw, 44px);
+    color: var(--c-accent-deep);
+  }
+
+  .not-found h1 {
+    margin-top: 18px;
+    font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.6rem);
+    font-weight: 500;
+    line-height: 1.32;
+    letter-spacing: -0.025em;
+  }
+
+  .not-found__lede {
+    max-width: 40em;
+    margin-top: 18px;
+    font-size: 0.9375rem;
+    line-height: 1.9;
+    color: var(--c-muted);
+  }
+
+  .not-found__routes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: clamp(32px, 5vw, 52px);
+    background: var(--c-line);
+    border: 1px solid var(--c-line);
+  }
+
+  .not-found__routes a {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%;
+    padding: clamp(20px, 3vw, 28px);
+    background: var(--c-white);
+    transition: background-color 0.2s var(--ease);
+  }
+
+  .not-found__routes a:hover {
+    background: #fbfdfe;
+  }
+
+  .not-found__route-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--c-ink);
+    transition: color 0.2s var(--ease);
+  }
+
+  .not-found__routes a:hover .not-found__route-main {
+    color: var(--c-accent-deep);
+  }
+
+  .not-found__route-note {
+    font-size: 0.75rem;
+    line-height: 1.75;
+    color: var(--c-muted);
+  }
+
+  .not-found__hint {
+    margin-top: 26px;
+    font-size: 0.75rem;
+    line-height: 1.9;
+    color: var(--c-muted);
+  }
+
+  .not-found__hint a {
+    color: var(--c-ink);
+    border-bottom: 1px solid var(--c-line-strong);
+    transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+  }
+
+  .not-found__hint a:hover {
+    color: var(--c-accent-deep);
+    border-color: var(--c-accent-deep);
+  }
+
+  @media (max-width: 700px) {
+    .not-found__routes {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
