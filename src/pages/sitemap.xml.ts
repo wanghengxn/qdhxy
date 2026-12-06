@@ -18,6 +18,10 @@ const staticPaths = [
   '/services/website-development/',
   '/work/',
   '/insights/',
+  '/global/',
+  '/global/tools/',
+  '/global/tools/us-address-generator/',
+  '/global/tutorials/',
   '/about/',
   '/contact/',
   '/privacy/',
@@ -34,11 +38,20 @@ export const GET: APIRoute = async () => {
   const posts = (await getCollection('insights')).filter(
     (post) => !post.data.draft
   );
+  const globalPosts = (await getCollection('goingGlobal')).filter(
+    (post) => !post.data.draft
+  );
 
   const urls: SitemapUrl[] = [
     ...staticPaths.map((path) => ({ loc: `${base}${path}` })),
     ...posts.map((post) => ({
       loc: `${base}/insights/${post.id}/`,
+      lastmod: (post.data.updatedAt ?? post.data.publishedAt)
+        .toISOString()
+        .slice(0, 10),
+    })),
+    ...globalPosts.map((post) => ({
+      loc: `${base}/global/tutorials/${post.id}/`,
       lastmod: (post.data.updatedAt ?? post.data.publishedAt)
         .toISOString()
         .slice(0, 10),

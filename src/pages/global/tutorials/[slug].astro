@@ -1,0 +1,595 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import PageMeta from '../../../components/PageMeta.astro';
+import PageCTA from '../../../components/PageCTA.astro';
+import TableOfContents from '../../../components/TableOfContents.astro';
+import ArrowUpRight from '../../../components/ArrowUpRight.astro';
+import { formatDate } from '../../../lib/format';
+import { getAuthor } from '../../../data/authors';
+import { site } from '../../../config/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('goingGlobal');
+  return posts
+    .filter((post) => !post.data.draft)
+    .map((post) => ({
+      params: { slug: post.id },
+      props: { post },
+    }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const author = getAuthor(post.data.author);
+
+const allPosts = await getCollection('goingGlobal');
+const related: CollectionEntry<'goingGlobal'>[] = [];
+for (const id of post.data.related) {
+  const found = allPosts.find(
+    (entry) => entry.id === id && !entry.data.draft && entry.id !== post.id
+  );
+  if (found) related.push(found);
+}
+for (const entry of allPosts) {
+  if (related.length >= 2) break;
+  if (
+    entry.id !== post.id &&
+    !entry.data.draft &&
+    !related.some((item) => item.id === entry.id)
+  ) {
+    related.push(entry);
+  }
+}
+const relatedPosts = related.slice(0, 2);
+
+const plainBody = (post.body ?? '')
+  .replace(/```[\s\S]*?```/g, '')
+  .replace(/[#>*`|\-\[\]()]/g, '')
+  .replace(/\s/g, '');
+const readingMinutes = Math.max(1, Math.round(plainBody.length / 400));
+
+const canonical = new URL(
+  `/global/tutorials/${post.id}/`,
+  site.siteUrl
+).toString();
+const updatedAt = post.data.updatedAt ?? post.data.publishedAt;
+
+const articleJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.data.title,
+    description: post.data.summary,
+    datePublished: post.data.publishedAt.toISOString(),
+    dateModified: updatedAt.toISOString(),
+    articleSection: post.data.category,
+    inLanguage: 'zh-CN',
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': canonical,
+    },
+    url: canonical,
+    author: {
+      '@type': 'Person',
+      name: author.name,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: site.brandName,
+      url: site.siteUrl,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: '首页',
+        item: new URL('/', site.siteUrl).toString(),
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: '企业出海',
+        item: new URL('/global/', site.siteUrl).toString(),
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: '出海教程',
+        item: new URL('/global/tutorials/', site.siteUrl).toString(),
+      },
+      {
+        '@type': 'ListItem',
+        position: 4,
+        name: post.data.title,
+        item: canonical,
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.summary}
+  ogType="article"
+  publishedTime={post.data.publishedAt.toISOString()}
+  modifiedTime={updatedAt.toISOString()}
+  jsonLd={articleJsonLd}
+>
+  <PageHero
+    eyebrow={`GLOBAL / TUTORIALS / ${post.data.category}`}
+    title={post.data.title}
+    lede={post.data.summary}
+    crumbs={[
+      { label: '首页', href: '/' },
+      { label: '企业出海', href: '/global/' },
+      { label: '出海教程', href: '/global/tutorials/' },
+      { label: post.data.title },
+    ]}
+  >
+    <Fragment slot="title">{post.data.title}</Fragment>
+    <Fragment slot="aside">
+      <PageMeta
+        items={[
+          { label: '作者', value: author.name },
+          { label: '发布', value: formatDate(post.data.publishedAt) },
+          {
+            label: '更新',
+            value: post.data.updatedAt
+              ? formatDate(post.data.updatedAt)
+              : '与发布时间一致',
+          },
+          { label: '阅读', value: `约 ${readingMinutes} 分钟` },
+        ]}
+      />
+    </Fragment>
+  </PageHero>
+
+  <section class="article-section">
+    <div class="shell article-layout">
+      <aside class="article-aside">
+        <TableOfContents headings={headings} />
+
+        <div class="article-author">
+          <p class="article-author__label">WRITTEN BY / 作者</p>
+          <div class="article-author__row">
+            <span class="article-author__mark" aria-hidden="true">
+              {author.name.slice(0, 1)}
+            </span>
+            <div>
+              <p class="article-author__name">{author.name}</p>
+              <p class="article-author__role">{author.role}</p>
+            </div>
+          </div>
+          <p class="article-author__note">
+            本文基于公开资料与可复核的操作流程整理。平台规则会变化，执行前请以官方页面为准。
+          </p>
+        </div>
+
+        <a class="article-back" href="/global/tutorials/">
+          返回教程列表
+          <ArrowUpRight />
+        </a>
+      </aside>
+
+      <article class="article-main">
+        <div class="article-meta-row">
+          <span>{post.data.category}</span>
+          <time datetime={post.data.publishedAt.toISOString()}>
+            {formatDate(post.data.publishedAt)}
+          </time>
+          {post.data.updatedAt && (
+            <span>更新于 {formatDate(post.data.updatedAt)}</span>
+          )}
+        </div>
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        <div class="article-tool">
+          <div>
+            <p class="article-tool__label">TOOL / 配套工具</p>
+            <p class="article-tool__title">需要对齐美国地址格式？</p>
+            <p class="article-tool__body">
+              美国地址生成器可以按州生成街道、城市、州名、邮编与虚构电话号码，适合表单测试与字段对照。
+            </p>
+          </div>
+          <a class="btn btn--ghost-dark" href="/global/tools/us-address-generator/">
+            打开工具
+            <ArrowUpRight />
+          </a>
+        </div>
+
+        <footer class="article-footer">
+          <div class="article-footer__author">
+            <span class="article-footer__mark" aria-hidden="true">
+              {author.name.slice(0, 1)}
+            </span>
+            <div>
+              <p>{author.name} · {author.role}</p>
+              <p>
+                关注搜索、生成式引擎与网站工程的交叉问题。文章欢迎讨论与更正。
+              </p>
+            </div>
+          </div>
+          <a class="link-arrow" href="/global/tutorials/">
+            返回教程列表
+            <ArrowUpRight />
+          </a>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  {relatedPosts.length > 0 && (
+    <section class="section related">
+      <div class="shell">
+        <div class="related__head reveal">
+          <p class="eyebrow">RELATED / 相关教程</p>
+          <h2>继续阅读。</h2>
+        </div>
+
+        <div class="related__grid">
+          {relatedPosts.map((entry) => (
+            <a
+              class="related__card reveal"
+              href={`/global/tutorials/${entry.id}/`}
+            >
+              <div class="related__top">
+                <span>{entry.data.category}</span>
+                <time datetime={entry.data.publishedAt.toISOString()}>
+                  {formatDate(entry.data.publishedAt)}
+                </time>
+              </div>
+              <h3>{entry.data.title}</h3>
+              <p>{entry.data.summary}</p>
+              <span class="related__link">
+                阅读教程
+                <ArrowUpRight />
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <PageCTA
+    title="说出海项目，其实也是搜索项目。"
+    body="如果你正在规划面向海外市场的网站，需要先判断搜索需求、内容结构与站点技术是否成立，可以带着背景来聊。"
+    secondaryLabel="查看服务"
+    secondaryHref="/services/"
+  />
+</BaseLayout>
+
+<style>
+  .article-section {
+    background: var(--c-white);
+    padding-block: clamp(40px, 6vw, 80px);
+  }
+
+  .article-layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .article-aside {
+    position: sticky;
+    top: calc(var(--header-h) + 36px);
+  }
+
+  .article-author {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .article-author__label {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.12em;
+    color: var(--c-muted);
+  }
+
+  .article-author__row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .article-author__mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex: none;
+    border: 1px solid var(--c-line-strong);
+    font-size: 0.875rem;
+    color: var(--c-accent-deep);
+  }
+
+  .article-author__name {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--c-ink);
+  }
+
+  .article-author__role {
+    margin-top: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.06em;
+    color: var(--c-muted);
+  }
+
+  .article-author__note {
+    margin-top: 14px;
+    font-size: 0.6875rem;
+    line-height: 1.8;
+    color: var(--c-muted);
+  }
+
+  .article-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 26px;
+    font-size: 0.75rem;
+    color: var(--c-muted);
+    transition: color 0.2s var(--ease);
+  }
+
+  .article-back:hover {
+    color: var(--c-accent-deep);
+  }
+
+  .article-main {
+    min-width: 0;
+    max-width: 780px;
+  }
+
+  .article-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--c-line-strong);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.08em;
+    color: var(--c-muted);
+  }
+
+  .article-meta-row span:first-child {
+    color: var(--c-accent-deep);
+  }
+
+  .article-main .prose {
+    margin-top: clamp(28px, 3.5vw, 40px);
+  }
+
+  .article-tool {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-top: clamp(36px, 4vw, 52px);
+    padding: clamp(22px, 3vw, 30px);
+    background: var(--c-light);
+    border: 1px solid var(--c-line);
+  }
+
+  .article-tool__label {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.12em;
+    color: var(--c-accent-deep);
+  }
+
+  .article-tool__title {
+    margin-top: 10px;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    color: var(--c-ink);
+  }
+
+  .article-tool__body {
+    max-width: 36em;
+    margin-top: 6px;
+    font-size: 0.8125rem;
+    line-height: 1.8;
+    color: var(--c-muted);
+  }
+
+  .article-tool .btn {
+    min-height: 42px;
+    font-size: 0.8125rem;
+  }
+
+  .article-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    margin-top: clamp(40px, 5vw, 64px);
+    padding-top: 24px;
+    border-top: 1px solid var(--c-line-strong);
+  }
+
+  .article-footer__author {
+    display: flex;
+    gap: 14px;
+    max-width: 34em;
+  }
+
+  .article-footer__mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border: 1px solid var(--c-line-strong);
+    font-size: 0.9375rem;
+    color: var(--c-accent-deep);
+  }
+
+  .article-footer__author p:first-child {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--c-ink);
+  }
+
+  .article-footer__author p:last-child {
+    margin-top: 4px;
+    font-size: 0.75rem;
+    line-height: 1.8;
+    color: var(--c-muted);
+  }
+
+  .related {
+    background: var(--c-light);
+  }
+
+  .related__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--c-line-strong);
+  }
+
+  .related__head h2 {
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  }
+
+  .related__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    margin-top: 24px;
+    background: var(--c-line);
+    border: 1px solid var(--c-line);
+  }
+
+  .related__card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(22px, 3vw, 32px);
+    background: var(--c-white);
+    transition: background-color 0.2s var(--ease);
+  }
+
+  .related__card:hover {
+    background: #fbfdfe;
+  }
+
+  .related__top {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.08em;
+    color: var(--c-muted);
+  }
+
+  .related__top span {
+    color: var(--c-accent-deep);
+  }
+
+  .related__card h3 {
+    margin-top: 26px;
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.6;
+    transition: color 0.2s var(--ease);
+  }
+
+  .related__card:hover h3 {
+    color: var(--c-accent-deep);
+  }
+
+  .related__card p {
+    margin-top: 10px;
+    font-size: 0.8125rem;
+    line-height: 1.85;
+    color: var(--c-muted);
+  }
+
+  .related__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: auto;
+    padding-top: 22px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--c-ink);
+  }
+
+  @media (max-width: 900px) {
+    .article-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+    }
+
+    .article-aside {
+      position: static;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--c-line);
+    }
+
+    .article-author {
+      margin-top: 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--c-line-strong);
+    }
+
+    .article-back {
+      grid-column: 1 / -1;
+      margin-top: 0;
+    }
+
+    .article-main {
+      max-width: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .article-aside {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .related__head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .related__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .article-footer {
+      flex-direction: column;
+    }
+  }
+</style>

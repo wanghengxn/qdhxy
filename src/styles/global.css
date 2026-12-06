@@ -490,6 +490,20 @@ p {
   background: var(--c-accent-deep);
 }
 
+.prose ul.contains-task-list li {
+  padding-left: 0;
+}
+
+.prose ul.contains-task-list li::before {
+  display: none;
+}
+
+.prose ul.contains-task-list input[type="checkbox"] {
+  margin-right: 0.55em;
+  accent-color: var(--c-accent-deep);
+  transform: translateY(2px);
+}
+
 .prose ol {
   counter-reset: prose-ol;
 }

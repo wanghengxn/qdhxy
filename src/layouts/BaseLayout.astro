@@ -86,6 +86,8 @@ const ogImageAlt = `${site.brandName} — ${title}`;
     </main>
     <Footer />
 
+    <slot name="scripts" />
+
     <script>
       const header = document.querySelector<HTMLElement>('[data-header]');
       const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');

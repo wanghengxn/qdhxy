@@ -1,0 +1,264 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import PageMeta from '../../../components/PageMeta.astro';
+import PageCTA from '../../../components/PageCTA.astro';
+import ArrowUpRight from '../../../components/ArrowUpRight.astro';
+
+const description =
+  '企业出海小工具：美国地址生成器，支持 50 个州、免税州标注与一键复制，适合表单测试、字段对照与产品演示。';
+
+const tools = [
+  {
+    href: '/global/tools/us-address-generator/',
+    index: '01',
+    title: '美国地址生成器',
+    summary:
+      '按州生成格式规范的美国地址样例，同时给出州名、邮编与虚构电话号码，方便你在开发、测试或填写演示表单时对齐字段。',
+    tags: ['50 个州', '免税州', '一键复制', '测试数据'],
+    status: '可用',
+  },
+];
+---
+
+<BaseLayout title="出海工具" description={description}>
+  <PageHero
+    eyebrow="GLOBAL / TOOLS"
+    title="小而具体的出海工具。"
+    lede="先把格式、字段与区域规则对齐，再去处理真实的注册与运营问题。工具生成的内容仅用于测试与演示，不代表真实可用的个人信息。"
+    crumbs={[
+      { label: '首页', href: '/' },
+      { label: '企业出海', href: '/global/' },
+      { label: '出海工具' },
+    ]}
+  >
+    <Fragment slot="aside">
+      <PageMeta
+        items={[
+          { label: '工具', value: `${tools.length} 个` },
+          { label: '覆盖', value: '美国 · 地址与表单' },
+          { label: '费用', value: '免费使用' },
+        ]}
+      />
+    </Fragment>
+  </PageHero>
+
+  <section class="section">
+    <div class="shell">
+      <div class="tools-head reveal">
+        <div>
+          <p class="eyebrow">AVAILABLE / 当前可用</p>
+          <h2>选择一个工具开始。</h2>
+        </div>
+        <p class="tools-head__note">
+          工具在浏览器本地运行，不会上传或保存你输入的内容。
+        </p>
+      </div>
+
+      <div class="tool-list">
+        {tools.map((tool) => (
+          <a class="tool-row reveal" href={tool.href}>
+            <span class="tool-row__index">{tool.index}</span>
+            <div class="tool-row__body">
+              <div class="tool-row__title">
+                <h3>{tool.title}</h3>
+                <span class="tool-row__status">{tool.status}</span>
+              </div>
+              <p>{tool.summary}</p>
+              <ul class="tool-row__tags">
+                {tool.tags.map((tag) => (
+                  <li>{tag}</li>
+                ))}
+              </ul>
+            </div>
+            <span class="tool-row__arrow" aria-hidden="true">
+              <ArrowUpRight />
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <div class="tools-note reveal">
+        <p class="tools-note__label">为什么只做小工具</p>
+        <p>
+          出海流程里的问题往往不是缺少“大而全”的平台，而是某个字段不知道该怎么填、某个格式不确定是否正确。我们优先把这类具体问题做成可以直接使用的页面，再把背景知识放进教程。
+        </p>
+        <a class="link-arrow" href="/global/tutorials/">
+          查看出海教程
+          <ArrowUpRight />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <PageCTA
+    title="需要一个能承接海外搜索流量的网站？"
+    body="工具页和教程页只是起点。真正决定出海项目上限的，是网站结构、内容覆盖与搜索策略是否能一起成立。"
+    secondaryLabel="查看服务"
+    secondaryHref="/services/"
+  />
+</BaseLayout>
+
+<style>
+  .section {
+    background: var(--c-white);
+  }
+
+  .tools-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--c-line-strong);
+  }
+
+  .tools-head h2 {
+    margin-top: 18px;
+    font-size: clamp(1.6rem, 1.15rem + 1.8vw, 2.5rem);
+  }
+
+  .tools-head__note {
+    max-width: 26em;
+    font-size: 0.75rem;
+    line-height: 1.8;
+    color: var(--c-muted);
+    text-align: right;
+  }
+
+  .tool-row {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) 40px;
+    gap: 20px clamp(20px, 3vw, 40px);
+    align-items: start;
+    padding-block: clamp(26px, 3.4vw, 40px);
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .tool-row__index {
+    padding-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    color: var(--c-muted);
+  }
+
+  .tool-row__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .tool-row__title h3 {
+    font-size: clamp(1.2rem, 1rem + 0.7vw, 1.55rem);
+    font-weight: 500;
+    transition: color 0.2s var(--ease);
+  }
+
+  .tool-row:hover .tool-row__title h3 {
+    color: var(--c-accent-deep);
+  }
+
+  .tool-row__status {
+    padding: 3px 8px;
+    border: 1px solid var(--c-accent-deep);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.08em;
+    color: var(--c-accent-deep);
+  }
+
+  .tool-row__body p {
+    max-width: 46em;
+    margin-top: 12px;
+    font-size: 0.9375rem;
+    line-height: 1.9;
+    color: var(--c-muted);
+  }
+
+  .tool-row__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 18px;
+  }
+
+  .tool-row__tags li {
+    padding: 4px 9px;
+    border: 1px solid var(--c-line-strong);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.06em;
+    color: var(--c-muted);
+  }
+
+  .tool-row__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--c-line-strong);
+    color: var(--c-muted);
+    transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+
+  .tool-row:hover .tool-row__arrow {
+    border-color: var(--c-accent-deep);
+    color: var(--c-accent-deep);
+  }
+
+  .tools-note {
+    max-width: 760px;
+    margin-top: clamp(40px, 5vw, 64px);
+    padding: clamp(24px, 3.5vw, 36px);
+    background: var(--c-light);
+  }
+
+  .tools-note__label {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.12em;
+    color: var(--c-accent-deep);
+  }
+
+  .tools-note p:not(.tools-note__label) {
+    margin-top: 14px;
+    font-size: 0.9375rem;
+    line-height: 1.9;
+    color: var(--c-muted);
+  }
+
+  .tools-note .link-arrow {
+    margin-top: 22px;
+    font-size: 0.8125rem;
+  }
+
+  @media (max-width: 900px) {
+    .tools-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .tools-head__note {
+      text-align: left;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .tool-row {
+      grid-template-columns: minmax(0, 1fr) 36px;
+    }
+
+    .tool-row__index {
+      display: none;
+    }
+
+    .tool-row__arrow {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+</style>

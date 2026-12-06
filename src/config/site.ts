@@ -66,6 +66,7 @@ export const site = {
     { label: '服务', href: '/services/' },
     { label: '成功案例', href: '/work/' },
     { label: '洞察文章', href: '/insights/' },
+    { label: '企业出海', href: '/global/' },
     { label: '关于我们', href: '/about/' },
   ],
 
