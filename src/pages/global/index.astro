@@ -55,7 +55,14 @@ const articleListJsonLd = {
 };
 ---
 
-<BaseLayout title="企业出海" description={description} jsonLd={articleListJsonLd}>
+<BaseLayout
+  title="企业出海"
+  description={description}
+  jsonLd={articleListJsonLd}
+  image={site.shareImage}
+  imageWidth={800}
+  imageHeight={800}
+>
   <PageHero
     eyebrow="GLOBAL / 企业出海"
     title="出海之前，先把账号、地址与支付准备好。"

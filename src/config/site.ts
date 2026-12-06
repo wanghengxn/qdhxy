@@ -16,6 +16,9 @@ export const site = {
   siteUrl: 'https://qdhxy.tech',
   locale: 'zh-CN',
 
+  /** 企业出海栏目的方形分享图（微信等平台的缩略图，800×800） */
+  shareImage: '/images/global/share-global.png',
+
   seo: {
     title: '搜索增长、GEO 与独立站建设',
     description:

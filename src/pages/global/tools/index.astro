@@ -4,6 +4,7 @@ import PageHero from '../../../components/PageHero.astro';
 import PageMeta from '../../../components/PageMeta.astro';
 import PageCTA from '../../../components/PageCTA.astro';
 import ArrowUpRight from '../../../components/ArrowUpRight.astro';
+import { site } from '../../../config/site';
 
 const description =
   '企业出海小工具：美国地址生成器，支持 50 个州、免税州标注与一键复制，适合表单测试、字段对照与产品演示。';
@@ -21,7 +22,13 @@ const tools = [
 ];
 ---
 
-<BaseLayout title="出海工具" description={description}>
+<BaseLayout
+  title="出海工具"
+  description={description}
+  image={site.shareImage}
+  imageWidth={800}
+  imageHeight={800}
+>
   <PageHero
     eyebrow="GLOBAL / TOOLS"
     title="小而具体的出海工具。"

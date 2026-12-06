@@ -121,6 +121,9 @@ const articleJsonLd = [
   publishedTime={post.data.publishedAt.toISOString()}
   modifiedTime={updatedAt.toISOString()}
   jsonLd={articleJsonLd}
+  image={site.shareImage}
+  imageWidth={800}
+  imageHeight={800}
 >
   <PageHero
     eyebrow={`GLOBAL / TUTORIALS / ${post.data.category}`}
